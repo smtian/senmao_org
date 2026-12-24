@@ -1,7 +1,7 @@
 # 技术架构、版本锁定与原型验证（`ARCHITECTURE.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–2 已全部通过 — **待确认启动 Phase 3（首页 3D B-DNA WebGL）**  
+**当前状态：** Phase 0–4 已全部通过 — **待确认启动 Phase 5（`/lab` Canvas2D 蛋白质家族网络与子域名共享 Tokens）**  
 **部署目标：** **Cloudflare Workers Static Assets**（纯静态 `output: 'static'`，零后端脚本）
 
 ---

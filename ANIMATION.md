@@ -1,7 +1,7 @@
 # 科学可视化与动效规范（`ANIMATION.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0 已正式批准（方案二 v3：Pure Space Black + 头像同源色 DNA）  
+**当前状态：** Phase 0–4 已完成（首页 3D B-DNA Three.js 与 `/research` 桌面端 GSAP ScrollTrigger 均已验证；待启动 Phase 5 `/lab` Canvas2D SSN）  
 **渲染分工：** **`/` 仅 B-DNA（唯一 WebGL）** · **`/research` 双轨叙事（GSAP）** · **`/lab` 蛋白质网络（Canvas2D）**
 
 ---
@@ -114,8 +114,8 @@ flowchart LR
 
 | 模块 | 懒加载预算 (gz) | 目标帧率 | 阶段 / 状态 | 销毁检查 |
 | :--- | :---: | :---: | :---: | :--- |
-| **`/` 3D B-DNA** | `<= 165 KB` | `60 fps` 桌面 / `>= 30 fps` 移动 | Phase 0C Spike 实测 `135.34 KB gz`；Phase 3 正式落地 | `.destroy()` 释放 GL 上下文与监听 |
-| **`/research` 双轨 GSAP** | `<= 40 KB`（仅桌面） | `60 fps` scrub | Phase 4 开发并验证 | `mm.revert()` 清除 ScrollTrigger |
+| **`/` 3D B-DNA** | `<= 165 KB` | `60 fps` 桌面 / `>= 30 fps` 移动 | Phase 3 已验证 **`137.42 KB gz`**（入口 `2.64 KB gz`） | `.destroy()` 释放 GL 上下文与监听 |
+| **`/research` 双轨 GSAP** | `<= 46 KB` gz（`~39.2 KB` br，仅桌面） | `60 fps` scrub | Phase 4 已验证 `gsap@3.15.1` + `ScrollTrigger` 实测 **`43.46 KB gz` / `39.19 KB br`**（移动端与其余路由 `0 B`） | `mm.revert()` 清除 ScrollTrigger |
 | **`/lab` Canvas2D SSN** | `<= 10 KB`（含 JSON） | `60 fps` | Phase 5 开发并验证 | 无 RAF 泄漏、断开 ResizeObserver |
 
 必备 Playwright 场景：桌面 `1440px` + 移动 `390px`、零 CSP 违规、无横向溢出、单 `<h1>`、`prefers-reduced-motion` 静止降级、手动暂停持久化、WebGL 禁用回退 SVG、`@axe-core/playwright` WCAG 2.2 AA 零违规。

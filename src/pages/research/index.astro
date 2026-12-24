@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EcoScalePlates from '../../components/svg/EcoScalePlates.astro';
+import MotionToggle from '../../components/MotionToggle.astro';
 import { buildBreadcrumbJsonLd } from '../../lib/seo';
 import { siteConfig } from '../../config/site';
 
@@ -18,14 +19,17 @@ const jsonLd = buildBreadcrumbJsonLd([
   jsonLd={jsonLd}
 >
   <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-16">
-    <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
-      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Research</p>
-      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
-        Ecosystem-to-Genome 双轨研究框架
-      </h1>
-      <p class="max-w-[68ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-        严格区分<strong class="font-medium text-[var(--color-ink)]">物理空间尺度（m → Å）</strong>与<strong class="font-medium text-[var(--color-ink)]">计算生物学分析流程（无米制单位）</strong>——绝不将 reads、contigs、MAGs 或 HMM 等信息概念错误标注为米制长度。桌面端将在 Phase 4 渐进增强 GSAP ScrollTrigger 滚动画卷。
-      </p>
+    <header class="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--color-rule)] pb-8">
+      <div class="space-y-4">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Research</p>
+        <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
+          Ecosystem-to-Genome 双轨研究框架
+        </h1>
+        <p class="max-w-[68ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+          严格区分<strong class="font-medium text-[var(--color-ink)]">物理空间尺度（m → Å）</strong>与<strong class="font-medium text-[var(--color-ink)]">计算生物学分析流程（无米制单位）</strong>——绝不将 reads、contigs、MAGs 或 HMM 等信息概念错误标注为米制长度。桌面端（<code class="font-mono text-xs text-[var(--color-ink)]">&gt;= 1024px</code>）随滚动同步双轨进度与读数，移动端与减弱动效下保持清晰静态堆叠。
+        </p>
+      </div>
+      <MotionToggle />
     </header>
 
     <section aria-labelledby="dual-track-heading" class="space-y-8">
@@ -75,4 +79,57 @@ const jsonLd = buildBreadcrumbJsonLd([
       </div>
     </section>
   </section>
+
+  <script>
+    import { canAnimateAmbient } from '../../lib/motion';
+
+    const journey = document.querySelector<HTMLElement>('[data-eco-journey]');
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let controller: { destroy: () => void } | null = null;
+    let epoch = 0;
+
+    async function syncEco(): Promise<void> {
+      if (!journey) return;
+      const myEpoch = ++epoch;
+
+      if (!desktopMq.matches || !canAnimateAmbient()) {
+        controller?.destroy();
+        controller = null;
+        journey.dataset.ecoMode = 'static';
+        return;
+      }
+
+      if (controller && journey.dataset.ecoMode === 'gsap') {
+        return;
+      }
+      if (controller) {
+        controller.destroy();
+        controller = null;
+      }
+
+      try {
+        const { mountEcoJourney } = await import('../../visualizations/eco-journey');
+        if (myEpoch !== epoch || !desktopMq.matches || !canAnimateAmbient()) {
+          return;
+        }
+        controller = mountEcoJourney(journey);
+      } catch {
+        controller?.destroy();
+        controller = null;
+        journey.dataset.ecoMode = 'static';
+      }
+    }
+
+    void syncEco();
+
+    desktopMq.addEventListener('change', () => void syncEco());
+    reducedMq.addEventListener('change', () => void syncEco());
+    window.addEventListener('senmao:motion-change', () => void syncEco());
+    window.addEventListener('pagehide', () => {
+      epoch++;
+      controller?.destroy();
+      controller = null;
+    });
+  </script>
 </BaseLayout>

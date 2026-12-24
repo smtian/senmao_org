@@ -96,7 +96,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         <div
           id="dna-stage"
           data-renderer="svg"
-          class="relative h-[340px] sm:h-[380px] w-full max-w-[440px]"
+          class="relative h-[340px] sm:h-[380px] w-full max-w-[440px] bg-[radial-gradient(ellipse_at_center,rgba(235,240,242,0.05)_0%,transparent_66%)] [&>#dna-fallback-svg]:transition-opacity [&>#dna-fallback-svg]:duration-300"
         >
           <DnaFallback />
         </div>
@@ -335,4 +335,61 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
       </div>
     </div>
   </section>
+
+  <script>
+    import { canAnimateAmbient, supportsWebGL2 } from '../lib/motion';
+
+    const stage = document.getElementById('dna-stage');
+    let controller: { destroy: () => void } | null = null;
+    let epoch = 0;
+
+    async function syncHelix(): Promise<void> {
+      if (!stage) return;
+      const myEpoch = ++epoch;
+
+      if (!canAnimateAmbient() || !supportsWebGL2()) {
+        controller?.destroy();
+        controller = null;
+        stage.dataset.renderer = 'svg';
+        return;
+      }
+
+      if (controller && stage.dataset.renderer === 'webgl') {
+        return;
+      }
+      if (controller) {
+        controller.destroy();
+        controller = null;
+      }
+
+      try {
+        const { mountDnaHelix } = await import('../visualizations/dna-helix');
+        if (myEpoch !== epoch || !canAnimateAmbient()) {
+          return;
+        }
+        controller = mountDnaHelix(stage);
+      } catch {
+        controller?.destroy();
+        controller = null;
+        stage.dataset.renderer = 'svg';
+      }
+    }
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      win.requestIdleCallback(() => void syncHelix(), { timeout: 250 });
+    } else {
+      window.setTimeout(() => void syncHelix(), 0);
+    }
+
+    window.addEventListener('senmao:motion-change', () => void syncHelix());
+    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => void syncHelix());
+    window.addEventListener('pagehide', () => {
+      epoch++;
+      controller?.destroy();
+      controller = null;
+    });
+  </script>
 </BaseLayout>

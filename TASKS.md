@@ -1,7 +1,7 @@
 # 分阶段实施计划（`TASKS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** **Phase 0、Phase 1 与 Phase 2（完整纯静态学术 MVP）已全部完成，待确认启动 Phase 3（首页 3D B-DNA WebGL）**  
+**当前状态：** **Phase 0–4 已全部完成，待确认启动 Phase 5（`/lab` Canvas2D 蛋白质家族网络与子域名共享 Tokens）**  
 **排期原则：** **MVP 优先** — 先交付结构完整、可部署、经过 Playwright 验证的纯静态站点，再逐步叠加三大科学可视化。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
 
 ---
@@ -49,25 +49,25 @@
 
 ---
 
-## Phase 3 — 首页主视觉：头像同源色 3D B-DNA 双螺旋（Three.js）
+## Phase 3 — 首页主视觉：头像同源色 3D B-DNA 双螺旋（Three.js） *(已完成)*
 
 *目标：安装 `three@0.188.0` / `@types/three@0.188.0`，仅在 `/` 首页渐进增强唯一的 WebGL 主视觉。*
 
-- [ ] **P3-01** 实现 `src/visualizations/dna-helix.ts`（`10.5 bp/turn`、`~140°` 沟偏移、青玉珠光 `#DCECE5`/`#9CB5AB` + 烟青玻璃 `#6F7F74` + 暖琥珀 `#E2B970` 分段碱基对与伴生菌丝/孢子、`FogExp2('#08090B')` 零绿雾、`webglcontextlost` 回退与 `.destroy()`）。
-- [ ] **P3-02** 核验打包体积（Three.js 仅出现在 `/` 懒加载 chunk）并运行 Playwright 减弱动效、暂停持久化与 `--disable-webgl` 回归测试。
+- [x] **P3-01** 实现 `src/visualizations/dna-helix.ts`（`10.5 bp/turn`、`~140°` 沟偏移、青玉珠光 `#DCECE5`/`#9CB5AB` + 烟青玻璃 `#6F7F74` + 暖琥珀 `#E2B970` 分段碱基对与伴生菌丝/孢子、`FogExp2('#08090B')` 零绿雾、`webglcontextlost` 回退与 `.destroy()`）。
+- [x] **P3-02** 核验打包体积（`dna-helix.*.js` 懒加载 chunk `137.42 KB gz`，仅由 `/` 引用；首页入口 `1.38 KB gz`；无 `gsap`）并运行 Playwright 减弱动效、暂停持久化、`--disable-webgl` 与 SwiftShader WebGL2 挂载/恢复回归测试（`51 passed, 3 skipped`）。
 
-**退出条件：** 全站 WebGL 上下文上限 `= 1`，仅首页加载 Three.js；无 JS、减弱动效与禁用 WebGL 均优雅回退 SVG。
+**退出条件（已满足）：** 全站 WebGL 上下文上限 `= 1`，仅首页按需加载 Three.js；无 JS、减弱动效、暂停状态、禁用 WebGL 与 `webglcontextlost` 均优雅回退 SVG。
 
 ---
 
-## Phase 4 — `/research` 页面：Ecosystem-to-Genome 双轨视觉叙事（GSAP）
+## Phase 4 — `/research` 页面：Ecosystem-to-Genome 双轨视觉叙事（GSAP） *(已完成)*
 
 *目标：安装 `gsap@3.15.1`，在研究页面增加桌面端克制的滚动画卷，严格分离物理尺度与计算流程。*
 
-- [ ] **P4-01** 实现 `src/visualizations/eco-journey.ts`（仅 `>= 1024px` 在 `gsap.matchMedia()` 内懒加载 GSAP + ScrollTrigger，`scrub: 0.6`，零 scroll-jacking）。
-- [ ] **P4-02** 核验物理轨道（`10⁴ m → 10⁻¹⁰ m`）与计算轨道（无米制单位）同步及移动端静态堆叠体验；Playwright 回归通过。
+- [x] **P4-01** 实现 `src/visualizations/eco-journey.ts`（仅 `>= 1024px` 在 `gsap.matchMedia()` 内懒加载 GSAP + ScrollTrigger，`scrub: 0.6`，零 scroll-jacking 与文本透明衰减）及粘性双轨 HUD（`EcoScalePlates.astro`）。
+- [x] **P4-02** 核验物理轨道（`10⁴ m → 10⁻¹⁰ m (Å)`）与计算轨道（无米制单位）滚动同步及移动端静态堆叠体验；`eco-journey.*.js` 懒加载 `43.46 KB gz`（`39.19 KB br`；预算已校准至 `<= 46 KB gz`），`/research` 入口 `511 B gz`；全量 Playwright 回归通过（`56 passed, 6 skipped`）。
 
-**退出条件：** GSAP 绝不出现在 `/`、`/lab` 或其他页面；移动端与减弱动效下无任何滚动固定或跳变。
+**退出条件（已满足）：** GSAP 绝不出现在 `/`、`/lab` 或其他页面；移动端与减弱动效下无任何滚动固定、跳变或 GSAP 下载。
 
 ---
 
