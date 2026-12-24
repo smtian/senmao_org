@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo';
+import { siteConfig } from '../config/site';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', url: siteConfig.siteUrl },
+  { name: 'Publications', url: `${siteConfig.siteUrl}/publications` },
+]);
+---
+<BaseLayout
+  title="Publications"
+  description="Academic publications index with zero-backend filtering, BibTeX export, and Zotero offline import."
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-8">
+    <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Publications</p>
+      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
+        Publications
+      </h1>
+      <p class="max-w-[64ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        论文目录骨架已就绪（<code class="font-mono text-xs text-[var(--color-ink)]">openAccess</code> 默认 <code class="font-mono text-xs text-[var(--color-ink)]">false</code>，支持完整结构化 BibTeX 字段）。Phase 2 将接入示例清单、零后端多维筛选、一键 BibTeX 复制与 Zotero/Better BibTeX 离线导入脚本。
+      </p>
+    </header>
+    <p class="text-sm text-[var(--color-ink-muted)]">[Phase 1 骨架] 暂无已导入论文条目；等待 Phase 2 加载示例 Fixture 或真实 Zotero <code class="font-mono text-xs">.bib</code> 文件。</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="404 Not Found"
+  description="The requested page could not be found."
+>
+  <section class="mx-auto max-w-3xl px-6 sm:px-10 py-24 sm:py-32 space-y-5">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-ink-muted)] tabular-nums">HTTP 404</p>
+    <h1 class="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-light tracking-[-0.035em] text-[var(--color-ink)]">
+      Page not found
+    </h1>
+    <p class="max-w-[52ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+      访问的路径不存在或已迁移。您可以返回首页，或前往论文与工具门户继续浏览。
+    </p>
+    <div class="flex flex-wrap gap-5 pt-3">
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-6 text-[13.5px] font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+      >
+        Return Home
+      </a>
+      <a
+        href="/publications"
+        class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-accent)] hover:underline underline-offset-4"
+      >
+        Publications
+      </a>
+      <a
+        href="/lab"
+        class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+      >
+        Lab Tools
+      </a>
+    </div>
+  </section>
+</BaseLayout>

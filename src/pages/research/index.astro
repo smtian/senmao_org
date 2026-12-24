@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+import { siteConfig } from '../../config/site';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', url: siteConfig.siteUrl },
+  { name: 'Research', url: `${siteConfig.siteUrl}/research` },
+]);
+---
+<BaseLayout
+  title="Research"
+  description="Research projects and Ecosystem-to-Genome dual-track synthesis separating physical spatial scale from computational pipelines."
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-12">
+    <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Research</p>
+      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
+        Ecosystem-to-Genome 双轨研究框架
+      </h1>
+      <p class="max-w-[65ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        严格区分<strong class="font-medium text-[var(--color-ink)]">物理空间尺度（m → Å）</strong>与<strong class="font-medium text-[var(--color-ink)]">计算生物学分析流程（无米制单位）</strong>。完整双轨 SVG 图板将在 Phase 2 上线，桌面端 GSAP ScrollTrigger 编排将在 Phase 4 渐进增强。
+      </p>
+    </header>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-6 space-y-3">
+        <p class="font-mono text-xs text-[var(--color-accent)]">轨道 1 · 物理空间尺度 (Physical Spatial Scale)</p>
+        <p class="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+          10⁴–10⁰ m 生态系统与生境 → 10⁻⁴–10⁻⁶ m 微生物群落与细胞 → 10⁻⁸–10⁻⁹ m 核酸大分子构象 → 10⁻⁹–10⁻¹⁰ m（Å）蛋白质结构域与催化位点。
+        </p>
+      </div>
+      <div class="rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-6 space-y-3">
+        <p class="font-mono text-xs text-[var(--color-amber)]">轨道 2 · 计算分析流程 (No Metric Units)</p>
+        <p class="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+          Sampling &amp; Metadata → Reads / Contigs / MAGs（bp → kb → Mb）→ ORFs / Clustering / Profile HMM（aa → Domain → Family）→ SSN / Phylogeny / Niche。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

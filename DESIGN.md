@@ -1,260 +1,129 @@
-# Design System & Visual Direction (`DESIGN.md`)
+# 视觉设计系统规范（`DESIGN.md`）
 
-**Project:** Personal Academic Research Hub (`senmao.org` — Repository: `smtian/senmao_org`)  
-**Status:** Draft for Approval (Phase 0 — Pre-Implementation)  
-**Recommended Direction:** **Concept A — "Naturalist Monograph"** (augmented with Concept B's logarithmic scale bar & tabular index precision)
-
----
-
-## 1. Design Philosophy & Brand Voice
-
-The visual language fuses **minimalist editorial publishing**, **computational biology**, and **natural ecosystems**. It should feel closer to a classic *natural history monograph*, an archival botanical plate, or a finely typeset scientific journal (*Nature* / *eLife* editorial essays, Swiss monograph typography) than to a modern tech startup landing page.
-
-Core aesthetic principles:
-
-1. **Paper & Ink over Chrome & Glow**: Warm off-white archival paper backgrounds (`#F8F6F1`), subtle limestone tonal shifts (`#EFECE4`), deep forest green accents (`#1B4332`), and charcoal-pine ink (`#1A1F1C`).
-2. **Whitespace as Scientific Clarity**: Generous vertical breathing room and disciplined reading widths (`65–70ch`) let dense concepts (phylogenetics, metagenomic assembly, HMM profiles, equations) feel approachable and authoritative.
-3. **Structure via Typography & Hairlines, Not Boxes**: Content hierarchy is built through font scale, serif/sans/mono pairing, marginalia alignment, and `1px` hairline rules — avoiding repetitive rectangular cards and nested borders.
-4. **Authentic Computational Biology Imagery**: Every visual (3D B-DNA double helix, Ecosystem-to-Genome scale progression, Protein Family Sequence Similarity Network) communicates a real biological concept rather than acting as decorative background wallpaper.
-5. **Timeless Restraint**: Built to look dignified and current 8 years from now with minimal aesthetic churn.
+**项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
+**当前状态：** **已正式批准 — Premium Scientific Minimalism: Pure Space Black（方案二 v3）**  
+**最后更新：** 2026-12-23
 
 ---
 
-## 2. Explicit Anti-Patterns Watchlist
+## 1. 设计理念与品牌视觉 DNA
 
-Implementation reviews MUST reject the following patterns:
+整体视觉采用 **Premium Scientific Minimalism（高级科学极简主义）**：以 Apple 式的高级中性色、精密留白与现代无衬线排版层级为基础，融合用户头像中的**半透明荧光菌丝树、有机分支网络、青玉珠光与稀疏暖琥珀孢子**，形成克制而极具个人辨识度的学术品牌。
 
-- **No Generic SaaS Dashboards**: No KPI stat tile grids, metric counters with sparklines, sidebar admin shells, or dark telemetry panels.
-- **No Excessive Gradients**: No multi-stop neon/rainbow meshes, linear-gradient headline text fills, or glowing radial background blobs.
-- **No Glassmorphism**: No `backdrop-filter: blur()` frosted cards floating over colored shapes (exception: a subtle opaque or nearly-opaque hairline header background on scroll for legibility).
-- **No Unnecessary or Nested Cards**: Never wrap every publication, project, or blog post in bordered, drop-shadowed rounded rectangles, and never nest cards inside cards.
-- **No Icon-Stuffed Bento Grids**: No decorative Lucide icons beside every label or asymmetric icon-box mosaics.
-- **No Pulsing Status Pills / Headline Biscuits**: No floating pill badge with a blinking dot directly above the main `<h1>`.
-- **No Purple-on-Dark AI/Tech Clichés**: Strictly warm light archival ground and botanical green/ochre mineral accents.
-- **No Generic Particle Meshes**: No random floating canvas dots connected by lines pretending to be science — networks must represent real homology/cluster topology.
-- **No Unstyled Third-Party Embeds**: No raw white Google Calendar iframes jumping abruptly into the page layout on initial load.
+核心设计原则：
+
+1. **纯中性星空黑底色（0% Green Background Wash）**：页面背景与次级表面严格使用纯中性 **Apple Space Black `#08090B`** 与 **Titanium Graphite `#111216`**，绝不叠加绿色雾气或青色底洗。
+2. **现代无衬线光学层级**：使用自托管 **`Manrope`** + **`Inter`** + **`JetBrains Mono`**，通过字号、字重（`300 / 400 / 500 / 600`）、紧字距（`-0.04em`）与充足留白建立秩序，彻底告别复古衬线排版。
+3. **头像同源的克制生物色彩**：仅在 **3D B-DNA 双螺旋、菌丝分枝、孢子微粒与极少数交互强调点**中引入头像采样色（青玉珠光 `#DCECE5` / `#9CB5AB`、烟青玻璃 `#6F7F74`、冰珠青 `#A6D8DC` 与暖琥珀 `#E2B970` / `#DEC088`）。
+4. **全站图像统一圆角无痕融合（`.media-seamless`）**：头像及全站任意配图（显微图、研究示意图、网络图）一律大圆角裁剪并通过平滑径向/四边羽化渐隐融入 `#08090B`，消除锐利矩形硬边与背景色差。
+5. **以细线和空间组织信息，而非盒子**：采用 `1px rgba(255,255,255,0.08)` 极细中性分割线，避免泛滥的 SaaS 卡片与玻璃拟态弹窗。
 
 ---
 
-## 3. Alternative Design Concepts (Evaluation & Proposals)
+## 2. 视觉演进与决策记录
 
-Three distinct, viable directions satisfy the user's requirements (*minimalism, warm off-white, deep forest green, generous whitespace, refined typography, computational biology × natural ecosystems*). Below is an objective comparison to inform Phase 0 approval.
-
-### Concept A — "Naturalist Monograph" *(Recommended Foundation)*
-
-- **Reference World**: 19th-century botanical herbarium plates and field notebooks re-interpreted through contemporary Swiss editorial typography.
-- **Palette**:
-  - Ground: Warm Parchment `#F8F6F1`
-  - Surface: Soft Limestone `#EFECE4`
-  - Hairline Rule: `#DDD8CC`
-  - Ink Primary: `#1A1F1C` (**15.47:1 AAA** on `#F8F6F1`)
-  - Accent Primary: Deep Forest Green `#1B4332` (**10.26:1 AAA** on `#F8F6F1`)
-  - Secondary Accent: Moss `#2D5A43` (**7.32:1 AAA**)
-  - Biological Highlight: Mineral Ochre `#8A4F2B` (**6.01:1 AA+**)
-- **Typography**: `Newsreader` (optical-size variable serif with true italic for taxonomic binomials) + `Source Sans 3` (calm humanist UI/body) + `IBM Plex Mono` (DOIs, sequences, scale bars, code).
-- **Layout Grammar**: Asymmetric 12-column desktop editorial grid with a subtle left **marginalia rail** (years, section tags, plate numbers, footnotes) paired with a spacious primary column.
-- **Visual Character**: Ink-engraved topographic isolines, matte botanical-green & ochre B-DNA double helix, crisp scientific vector plates.
-- **Strengths**: Effortless longevity; warm and distinctive; handles long-form writing, LaTeX math, and biological nomenclature superbly.
-- **Trade-offs**: Less overtly "technical/computational" on first glance unless paired with crisp monospaced indices and precision scale markers.
-
-### Concept B — "Field Station Cartography"
-
-- **Reference World**: Alpine ecological survey atlas, topographic USGS maps, and Swiss modernist technical manuals.
-- **Palette**:
-  - Ground: Warm Chalk `#F6F5F0`
-  - Surface: Sage-Stone `#E8ECE8`
-  - Ink Primary: Deep Pine-Slate `#151B18`
-  - Accent Primary: Deep Spruce `#143A2B` (**11.52:1 AAA** on `#F6F5F0`)
-  - Secondary Accent: Pine `#2D6A4F`
-  - Coordinate Marker: Terracotta Rust `#A4452F` (**5.54:1 AA** on `#F6F5F0`)
-- **Typography**: `IBM Plex Sans` (headings & body) + prominent `IBM Plex Mono` (indices, coordinate labels, tables, badges). Minimal or zero serif.
-- **Layout Grammar**: Strict architectural grid with thin visible structural rules, numbered ledger indices (`01 / RESEARCH`, `02 / PUBLICATIONS`, `03 / LAB`), crisp datum ticks, and precision tabular data rows.
-- **Visual Character**: Technical wireframe/contour overlays, crisp metric coordinate frames, instrument-grade scale bars.
-- **Strengths**: Signals computational rigor, bioinformatics precision, and reproducibility immediately.
-- **Trade-offs**: Can lean slightly utilitarian/sterile on long-form academic essays compared to a serif monograph.
-
-### Concept C — "Living Archive"
-
-- **Reference World**: Quiet architectural exhibition catalog (Muji editorial books, serene Japanese paper printmaking).
-- **Palette**:
-  - Ground: Warm Alabaster / Washi `#FAF8F4`
-  - Surface: Sand Wash `#F2EEE6`
-  - Ink Primary: Soft Charcoal `#1F2420`
-  - Accent Primary: Cypress Green `#1F3D2B` (**11.24:1 AAA** on `#FAF8F4`)
-  - Secondary Accent: Eucalyptus `#6B8E78` *(large elements / accents only; never small text on light ground)*
-  - Highlight: Amber-Pollen `#C28B4E` *(graphical strokes/fills only; darken for small text)*
-- **Typography**: `Fraunces` or `Lora` (warm, expressive serif headings) + `DM Sans` (clean airy body) + sparing monospace only inside code blocks.
-- **Layout Grammar**: Ultra-spacious single-column centered gallery pacing with expansive negative-space voids and understated horizontal hairlines.
-- **Visual Character**: Soft atmospheric silhouettes, whisper-quiet fading motion, organic curves with minimal annotations.
-- **Strengths**: Exceptional serenity, visual calmness, and high artistic distinction.
-- **Trade-offs**: Lower information density makes scanning large publication lists (40+ papers) and technical tool matrices slower; `Eucalyptus`/`Amber-Pollen` need darker variants for WCAG AA small text.
-
-### Concept Comparison Matrix
-
-| Criterion | Concept A: Naturalist Monograph | Concept B: Field Station Cartography | Concept C: Living Archive |
-| :--- | :---: | :---: | :---: |
-| **Long-Term Academic Gravitas** | Excellent | Very Good | Good |
-| **Computational Biology Signal** | Very Good | Excellent | Moderate |
-| **Ecosystem / Natural Warmth** | Excellent | Good | Excellent |
-| **Long-Form Blog & Math Readability** | Excellent | Very Good | Very Good |
-| **High-Density Publication / Lab Scanning** | Very Good | Excellent | Moderate |
-| **WCAG Contrast Headroom** | AAA across core inks | AAA/AA across core inks | Needs darkened accents for small text |
-| **5–10 Year Timelessness** | Highest | High | High |
-
-### Recommendation
-
-Adopt **Concept A — "Naturalist Monograph"** as the primary design system, and selectively borrow two precision strengths from **Concept B**:
-1. The **logarithmic scale bar & plate numbering** (`Fig. 01 — 10⁴ m` → `10⁻¹⁰ m`) in the Ecosystem-to-Genome journey.
-2. Clean **tabular metadata rows** (`tabular-nums`, crisp monospaced year/DOI/status columns) in `/publications` and `/lab`.
-
----
-
-## 4. Canonical Design System Tokens (Concept A — CSS `@theme` Ready)
-
-Tailwind CSS v4 uses CSS-first configuration (`src/styles/tokens.css`). All component templates reference semantic tokens rather than raw hex codes.
-
-### 4.1 Color Palette & Verified WCAG 2.2 Contrast Ratios
-
-All ratios below were mathematically verified against sRGB relative luminance equations (WCAG 2.2).
-
-| Token Name | Hex | Role / Usage | Contrast on `#F8F6F1` (Paper) | Contrast on `#EFECE4` (Stone) | WCAG Rating |
-| :--- | :--- | :--- | :---: | :---: | :---: |
-| `--color-paper` | `#F8F6F1` | Primary page canvas (warm parchment) | — | — | Ground |
-| `--color-surface` | `#EFECE4` | Subtle tonal band, code block bg, active filter tint, print-safe offset | — | — | Surface |
-| `--color-rule` | `#DDD8CC` | `1px` hairline dividers, subtle structural lines | Decorative | Decorative | Hairline |
-| `--color-ink` | `#1A1F1C` | Primary body copy, display headings, core labels | **15.47:1** | **14.16:1** | **AAA** |
-| `--color-ink-secondary` | `#4A554E` | Secondary prose, abstracts, captions, nav links | **7.20:1** | **6.59:1** | **AAA / AA+** |
-| `--color-ink-muted` | `#5C6860` | Metadata, dates, footnotes, plate credits, placeholders | **5.39:1** | *Verify if used on Stone* | **AA** |
-| `--color-forest` | `#1B4332` | Primary accent, links, active markers, primary buttons, focus rings | **10.26:1** | **9.38:1** | **AAA** |
-| `--color-forest-deep` | `#122E22` | Hover/active states for forest accents and buttons | **13.51:1** | — | **AAA** |
-| `--color-moss` | `#2D5A43` | Secondary botanical accent, secondary DNA strand, graph edges/nodes | **7.32:1** | — | **AAA** |
-| `--color-ochre` | `#8A4F2B` | Biological highlight: G-C base-pair tint, active network node, key callout marker | **6.01:1** | — | **AA+** |
-| `--color-on-forest` | `#F8F6F1` | Text placed on solid `#1B4332` primary buttons | **10.26:1** (on `#1B4332`) | — | **AAA** |
-
-> **Rule:** Never place `--color-ink-muted` text directly on `--color-surface` without verifying ≥ 4.5:1 contrast; use `--color-ink-secondary` (6.59:1) for secondary text inside tinted bands. Reserve `--color-ochre` sparingly (< 5% of visual area) so forest green remains unmistakable.
-
-### 4.2 Typography System
-
-All fonts are **self-hosted** via `@fontsource` packages (zero runtime Google Fonts requests, zero CLS flash via matched fallbacks).
-
-| Role | Font Family | Package | Notes |
-| :--- | :--- | :--- | :--- |
-| **Display & Headings** | `Newsreader` | `@fontsource-variable/newsreader` | Optical sizing (`opsz`), true italic for taxonomic Latin binomials (e.g., *Candidatus* Pelagibacter, *Escherichia coli*). |
-| **Body & UI** | `Source Sans 3` *(alt: `Inter`)* | `@fontsource-variable/source-sans-3` | Humanist clarity, high legibility at small sizes, supports `font-variant-numeric: tabular-nums`. |
-| **Scientific / Mono** | `IBM Plex Mono` | `@fontsource/ibm-plex-mono` | DOIs, sequences, genomic coordinates, version tags, scale bars, code blocks, plate numbers. |
-
-#### Fluid Type Scale
-
-| Style Token | CSS Size (`clamp()`) | Line Height | Tracking | Font Family & Weight |
-| :--- | :--- | :---: | :---: | :--- |
-| `Display / Hero H1` | `clamp(2.5rem, 5vw, 4.25rem)` | `1.06` | `-0.025em` | Newsreader 400–500 |
-| `Page H1` | `clamp(2.125rem, 4vw, 3.25rem)` | `1.10` | `-0.02em` | Newsreader 400–500 |
-| `Section H2` | `clamp(1.625rem, 2.8vw, 2.25rem)` | `1.18` | `-0.015em` | Newsreader 400–500 |
-| `Subsection H3` | `clamp(1.25rem, 2vw, 1.5rem)` | `1.28` | `-0.01em` | Newsreader 500 |
-| `Lead Prose` | `clamp(1.125rem, 1.5vw, 1.25rem)` | `1.58` | `0` | Source Sans 3 400 |
-| `Body` | `1.0625rem` (`17px`) | `1.68` | `0` | Source Sans 3 400 |
-| `Marginalia / Caption` | `0.875rem` (`14px`) | `1.55` | `0.005em` | Source Sans 3 400 |
-| `Mono Metadata / Plate` | `0.75rem–0.8125rem` (`12–13px`) | `1.45` | `0.04em` | IBM Plex Mono 400–500 (uppercase optional for small section indices only) |
-
-#### Scientific Typography Conventions
-
-- **Reading Measure**: Max `65ch–70ch` on prose and blog article bodies (`max-w-[68ch]`).
-- **Tabular Numerals**: `font-variant-numeric: tabular-nums` on publication years, version numbers, citation counts (if any), CV dates, and scale bars.
-- **Taxonomic Italicization**: Genus/species binomials italicized in `Newsreader Italic` or `Source Sans 3 Italic` without faux-oblique synthesis.
-- **Mathematical Symbols**: True Unicode minus (`−`), en-dash (`–`) for ranges (`2022–2026`), and superscript exponents (`10⁻⁶ m`) in UI labels; full KaTeX for formulas inside MDX.
-
-### 4.3 Spacing, Grid & Hairline System
-
-- **Outer Container**: `max-w-[78rem]` (`1248px`) centered with fluid horizontal padding (`clamp(1.25rem, 4vw, 3rem)`).
-- **Desktop Editorial Grid (≥ 1024px)**: 12 columns, `2rem` column gap:
-  - Columns 1–3: Marginalia rail (section indices, publication years, project periods, blog Table of Contents, scale-bar annotations).
-  - Columns 4–12 (or 4–11 for prose reading width): Primary editorial content.
-- **Section Vertical Rhythm**: `clamp(4.5rem, 9vw, 7.5rem)` between major sections on Home; tighter (`2.5rem–4rem`) inside archive pages.
-- **Elevation & Borders**: Flat archival hierarchy. Use `1px solid var(--color-rule)` horizontal dividers for separation; avoid drop shadows completely (subtle `box-shadow` forbidden except optional keyboard focus rings). Corner radius: `2px–4px` maximum on buttons/inputs/code blocks — no pill-bloated `24px` card corners.
-
----
-
-## 5. Core Component Specifications (Card-Free Editorial Patterns)
-
-### 5.1 Site Header & Navigation
-- Single-row, uncluttered hairline bar (`border-b border-[var(--color-rule)]`), opaque `#F8F6F1` (or 96% opacity with hairline on sticky scroll).
-- Left: Minimalist researcher wordmark (`Newsreader`, no logo gimmick).
-- Right: `Research`, `Publications`, `Blog`, `Lab`, `CV`, `Contact` (6 concise top-level items).
-- Active route indicated via a crisp `1.5px` deep-forest bottom underline (`--color-forest`), never a colored button pill.
-- Below `768px`: accessible mobile menu drawer with keyboard Escape close and `aria-expanded` state.
-
-### 5.2 Hero Section (Home)
-- Split asymmetric composition on desktop (`>= 1024px`):
-  - Left (Cols 1–7): Disciplined researcher title/domain eyebrow (plain small-caps or mono text, **no blinking pill**), `Newsreader` Display `<h1>`, 2-sentence academic introduction, primary solid `#1B4332` action + quiet underlined secondary links (`Publications`, `Download CV`, `Book a Meeting`).
-  - Right (Cols 8–12): **3D B-DNA Double Helix** container (reserved aspect ratio preventing CLS) showing a crisp inline SVG elevation instantly, cross-fading to WebGL after load. Beneath it sits a minimal plate caption (`Fig. 01 — B-form DNA, 10.5 bp/turn`) and a subtle `Pause motion` / `Play motion` button.
-- Mobile (`< 1024px`): Text stacks first above a compact static/lightweight visual frame so the introduction and CTAs remain immediately visible above the fold.
-
-### 5.3 Editorial Publication Row (`/publications` & Home Highlights)
-- **Zero card wrapper**: Rows separated exclusively by `1px solid var(--color-rule)` bottom hairlines.
-- Desktop layout:
-  - Col 1–2 (Marginalia): Right- or left-aligned mono year/status marker (grouped with sticky year header).
-  - Col 3–12: Title (`Newsreader` or strong `Source Sans 3`, clickable to expand/open DOI), author string with researcher name bolded, venue in italics + terse uppercase status label (`PREPRINT`, `OPEN ACCESS`), concise inline action links (`DOI`, `PDF`, `Code`, `Data`, `Takeaway`, `BibTeX`).
-- Clicking `Takeaway` or `BibTeX` expands a soft limestone (`#EFECE4`) inline panel directly beneath the row with a `Copy BibTeX` button and `Copied` confirmation.
-
-### 5.4 Research Project Entry (`/research` & `/research/[id]`)
-- Editorial ledger entry: marginalia shows period (`2024–Present`) & status (`Active`); main column displays domain label, `Newsreader` H2/H3 title, 2–3 line biological question summary, and subtle link (`Read monograph →`).
-- Detail page (`/research/[id]`) opens with a clean 2-column metadata strip (Status, Timeframe, Domains, Collaborators, Code/Data), followed by crisp narrative sections, figures, and auto-linked publications & Lab tools.
-
-### 5.5 Lab Tool Specimen Entry (`/lab` & `/lab/[id]`)
-- Restrained hairline-separated index row (or single hairline-bordered top/bottom editorial band on `/lab/[id]`) featuring:
-  - Tool Name (`Newsreader` + version mono tag, e.g., `v1.4.0`)
-  - Single-line functional description
-  - Subtle text metadata pair for `Status` (`Active`, `Beta`, `Prototype`, `Archived`) and `Runtime` (`Client-Side / WebAssembly`, `Static SPA`, `External Compute`, `CLI / Library`) using quiet typographic tags (`1px solid var(--color-rule)`, zero glowing pills)
-  - Direct actions: `Launch App ↗` (`#1B4332` underline or solid button pointing to `<tool>.senmao.org`), `Overview`, `Source`, `Paper / DOI`.
-
-### 5.6 Academic Blog Article Layout (`/blog/[id]`)
-- Centered or marginalia-aligned wide header block: category, publication/updated date, reading time, `Newsreader` H1, concise abstract/summary deck.
-- Body grid: main prose (`max-w-[68ch]`) + sticky right or left desktop Table of Contents (`hidden xl:block` / `>= 1024px`).
-- **KaTeX Display Equations**: Generous vertical padding (`1.5rem 0`), `overflow-x: auto` wrapper preventing mobile horizontal overflow, slightly crisp dark ink matching `#1A1F1C`.
-- **Code Blocks (Shiki)**: `#EFECE4` soft limestone background, `1px solid var(--color-rule)` border, language label + subtle Copy button in top right, accessible light syntax theme (forest greens, mineral ochre, slate blues — ≥ 4.5:1 contrast).
-- **Footnotes & Marginalia**: Clean horizontal divider and numbered back-links (`↩`) at article footer (optional desktop side-note styling for short MDX annotations).
-
-### 5.7 Contact & Google Calendar Facade (`/contact`)
-- Two-column editorial layout:
-  - Left column: Meeting types (durations + focus), primary time zone, preparation etiquette, direct academic profile links (Email, ORCID, Google Scholar, GitHub).
-  - Right column: Reserved-height limestone frame (`#EFECE4`, `1px solid var(--color-rule)`, `min-h-[420px]`) displaying a calm prompt (*"Interactive scheduler loads from Google Calendar when requested — keeping this page cookie-free until you open it."*), solid `#1B4332` `Load Calendar Scheduler` button, and a plain fallback link (`Open directly in Google Calendar ↗`). Clicking the button injects the sandboxed responsive `<iframe>`.
-
-### 5.8 CV Web & Print Layout (`/cv`)
-- Clean single-axis typographic dossier with hairline dividers between sections (Appointment, Education, Publications, Software, Grants, Teaching, Service).
-- Top utility bar: `Download PDF (updated YYYY-MM, ~XX KB)` + `Print View` (`window.print()`).
-- `@media print` rules: pure `#FFFFFF` ground, `#000000` ink, hides `<header>`, `<footer>`, buttons, and decorative elements, sets `break-after: avoid` on headings and `break-inside: avoid` on individual entries, appends URLs only where useful.
-
----
-
-## 6. Responsive Breakpoints, Accessibility States & Theme Strategy
-
-### 6.1 Breakpoints
-
-| Breakpoint | Width | Key Layout Adaptations |
+| 阶段 / 方案 | 核心风格 | 评审结论 |
 | :--- | :--- | :--- |
-| Base (Mobile) | `< 640px` | Single-column stack; mobile nav drawer; stacked Ecosystem-to-Genome static plates; horizontally scrollable KaTeX math. |
-| `sm` | `640px` | Comfortable horizontal gutters; 2-column compact metadata pairs. |
-| `md` | `768px` | Full inline navigation bar; expanded filter bar on `/publications` & `/lab`; side-by-side highlight lists. |
-| `lg` | `1024px` | 12-column editorial grid with marginalia rail; Hero 3D B-DNA side-by-side; Ecosystem-to-Genome sticky scroll plate (`gsap.matchMedia()`). |
-| `xl` | `1280px` | Sticky blog Table of Contents rail; full `78rem` container breathing room. |
-
-### 6.2 Interactive & Focus States
-
-- **Links**: `#1B4332` with thin `1px` underline offset (`text-underline-offset: 0.2em`), thickening or darkening to `#122E22` on hover.
-- **Keyboard Focus (`:focus-visible`)**: Unmistakable `2px solid #1B4332` outline with `3px` offset (`outline-offset: 3px`). Never suppress focus rings.
-- **Touch Targets**: All buttons, nav links, disclosure triggers, filter controls, and cluster selectors enforce `min-height: 44px` on touch viewports.
-- **Disabled / Empty Filter States**: Quiet italic message in `--color-ink-secondary` with an instant `Clear all filters` action.
-
-### 6.3 Light-Mode-First Recommendation
-
-This design system explicitly ships **Warm Paper Light Mode only for v1**. Academic papers, botanical monographs, KaTeX equations, print styles, and warm parchment + deep forest aesthetics achieve maximum craft coherence in a single tuned light polarity. All colors live inside semantic CSS custom properties (`--color-paper`, `--color-ink`, `--color-forest`, etc.), keeping the codebase cleanly prepared if an optional archival dark theme (e.g., deep botanical slate `#121814`) is ever requested later.
+| v1 *Naturalist Monograph* | 暖黄复古纸底 `#F8F6F1` + 衬线 `Newsreader` + 森林绿 `#1B4332` | 已否决：过于复古博物学，缺乏现代感与个人头像特征融合 |
+| v2 方案一 *Cryo-Glass Specimen* | 光学瓷白 `#FBFBFD` + 磨砂玻璃 DNA | 备选未采纳：通透干净，但沉浸感与头像暗林气质契合度弱于方案二 |
+| v2 方案三 *Living Canopy & Mineral* | 冷矿石白 `#F3F4F0` + 深植物灰带 `#131B19` | 备选未采纳：双极性节奏独特，但用户更倾向深色沉浸方向 |
+| **v2→v3 方案二 *Pure Space Black*（已批准）** | **纯中性 `#08090B` + Starlight `#F5F5F7` + 头像同源青玉/琥珀 DNA + 全站 `.media-seamless` 圆角无痕图像** | **正式采纳**：去除初代深色版过重背景绿雾，DNA 色板贴近头像本体，全站图像平滑圆角融合 |
 
 ---
 
-## 7. Cross-References
+## 3. 明确禁止的反模式清单
 
-- Product scope, routes & WCAG/performance targets: [`PRD.md`](./PRD.md)
-- Technical stack, Tailwind CSS v4 tokens setup & deployment: [`ARCHITECTURE.md`](./ARCHITECTURE.md)
-- Scientific visualization engineering & motion restraint: [`ANIMATION.md`](./ANIMATION.md)
-- Contributor & AI agent rules for visual consistency: [`AGENTS.md`](./AGENTS.md)
-- Phase 0 design approval gate & implementation checklist: [`TASKS.md`](./TASKS.md)
+- **禁止绿色/青色背景雾气**：禁止在全局背景、容器或 Canvas 外围光晕铺设绿色或深青渐变。
+- **禁止赛博朋克与紫色霓虹**：无紫/品红发光、无强烈 Bloom 过曝、无扫描线与廉价炫彩渐变。
+- **禁止复古纸张与衬线专著风**：禁止恢复米黄纸底或 `Newsreader` 衬线标题。
+- **禁止锐利直角与硬边图片**：头像与所有配图禁止无圆角硬框贴图（须使用 `.media-seamless`）。
+- **禁止泛滥卡片与 SaaS 仪表盘**：无多层嵌套卡片、无无意义 KPI 瓦片、无闪烁药丸徽章。
+- **禁止直接暴露未封装第三方日历 iframe**：始终使用暗色圆角 click-to-load 门面。
+
+---
+
+## 4. 规范 Design Tokens（Tailwind CSS v4 `@theme`）
+
+### 4.1 核心界面色彩与已验证 WCAG 2.2 对比度
+
+对比度已按 sRGB 相对亮度公式精确验证：
+
+| Token 名称 | HEX / 值 | 用途 | 对比 `#08090B` | 对比 `#111216` | WCAG 等级 |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| `--color-bg` | `#08090B` | 全局主背景（Apple Space Black） | — | — | 底色 |
+| `--color-surface` | `#111216` | 次级表面（代码块、展开区、日历门面、面板） | — | — | 表面 |
+| `--color-rule` | `rgba(255, 255, 255, 0.08)` | `1px` 极细中性分割线 | 装饰性 | 装饰性 | 细线 |
+| `--color-ink` | `#F5F5F7` | 主文字、标题、Starlight 主按钮底色 | **18.29:1** | **17.19:1** | **AAA** |
+| `--color-ink-secondary` | `#A1A1A6` | 次级正文、摘要、导航默认态 | **7.74:1** | **7.28:1** | **AAA** |
+| `--color-ink-muted` | `#7D7E84` | 元数据、日期、图注、页脚 | **4.92:1** | *Surface 上请改用 Secondary* | **AA** |
+| `--color-accent` | `#A6D8DC` | 克制的冰珠青链接、高亮、`:focus-visible` 焦点环 | **12.78:1** | — | **AAA** |
+| `--color-amber` | `#DEC088` | 暖孢子金微点缀（计算轨道标、桥接节点） | **11.38:1** | — | **AAA** |
+| `--color-on-starlight` | `#08090B` | Starlight 白主按钮上文字 | **18.29:1**（对 `#F5F5F7`） | — | **AAA** |
+
+### 4.2 头像采样生物色板（仅用于 B-DNA、菌丝、孢子与科学图版）
+
+直接采样自真实上传的头像 `src/assets/avatar.jpg`：
+
+| Token 名称 | HEX | 对应头像视觉元素 / 科学视觉用途 |
+| :--- | :--- | :--- |
+| `--color-bio-crown` | `#DCECE5` | 顶冠半透明青玉珠光高光、主骨架核心、菌丝发光末梢 |
+| `--color-bio-opal` | `#9CB5AB` | 半透明菌盖中调、B-DNA 主骨架与碱基对 |
+| `--color-bio-stem` | `#6F7F74` | 烟青半透明茎秆、反向骨架与分枝主干 |
+| `--color-bio-amber` | `#E2B970` | 暖琥珀荧光孢子微粒、少量 G–C 碱基对高光 |
+| `--color-bio-ochre` | `#B0966D` | 低饱和琥珀副调（氢键分段配对） |
+| `--color-bio-mint` | `#9ADCD5` | 极稀疏的冷薄荷星点 |
+
+### 4.3 字体系统（全部 `@fontsource-variable` 自托管）
+
+| 角色 | 字体族 | 锁定包名 | 用途 |
+| :--- | :--- | :--- | :--- |
+| **Display / 标题** | `Manrope Variable` | `@fontsource-variable/manrope` | 轻盈现代几何无衬线（`300–600`，`-0.035em`–`-0.04em` 紧字距） |
+| **正文 / UI** | `Inter Variable` | `@fontsource-variable/inter` | 极高屏幕可读性人文/中性无衬线，中文回退 `PingFang SC` / `Hiragino Sans GB` |
+| **科学 / 等宽** | `JetBrains Mono Variable` | `@fontsource-variable/jetbrains-mono` | DOI、版本号、比例尺、代码、元数据，`tabular-nums` |
+
+---
+
+## 5. 全站通用圆角无痕图像规范（`.media-seamless`）
+
+实测上传头像原图四周偏暗橄榄绿（`RGB 17–22, 18–25, 9–17`），为消除与 `#08090B` 的色差与矩形硬边，所有头像与配图必须采用以下标准：
+
+1. **统一大圆角裁剪**：
+   - `About Me` 主头像：`border-radius: 36px`（Squircle 柔和大圆角）
+   - 常规内容/研究/博客配图及 Canvas 图版容器：`border-radius: 24px`–`32px`
+   - Hero 微章头像：`border-radius: 9999px`（圆形羽化）
+2. **多层平滑羽化融合（CSS 类 `.media-seamless`）**：
+   - 多段椭圆径向 `mask-image`，令边缘透明度平滑降至 `0`；
+   - 伪元素 `::after` 叠加与 `--color-bg` 精确一致的**径向 + 四边渐隐遮罩**，彻底杜绝接缝；
+   - 头像叠加轻度 `.avatar-grade`（`filter: saturate(0.76) brightness(0.92) contrast(1.06)`），在不损失中心荧光生命感的前提下中和边缘暗绿偏色。
+
+---
+
+## 6. 核心组件与页面排版规范
+
+1. **导航栏（`Header.astro`）**：纯中性半透明毛玻璃顶部条（`rgba(8,9,11,0.78)` + `blur(20px)` + `1px` `rgba(255,255,255,0.08)` 底边）；左置星光圆点 + `Senmao Tian`，右置 `About`、`Research`、`Publications`、`Blog`、`Lab`、`CV`、`Contact`；`< 768px` 收敛为可键盘 Escape 关闭的移动端抽屉菜单。
+2. **精简首页 Hero（`/`）**：左 6 列依次展示圆形微章头像、身份/所属机构、大号轻盈 `Manrope` 全名 `<h1>`、简短个人介绍、研究方向标签、Starlight 白色胶囊主按钮（`Explore Research`）及 `About Me` / `CV · Calendar ↗` 次级链；右 6 列放置固定尺寸的 **头像同源色 B-DNA 双螺旋与伴生菌丝/孢子容器**（SSR 即输出 SVG，Phase 3 淡入 Three.js WebGL）与 `Pause motion` 控件。
+3. **独立 `About Me` 板块（`/#about`）**：左置 `.media-seamless.media-seamless-avatar` 真实头像，右置研究理念、个人简介及 `Affiliation / Academic Profiles / Timezone` 细线元信息栏。
+4. **Research 双轨图板（`/research`）**：严格用虚线分隔「**物理空间尺度（`m → Å`）**」与「**计算生物学分析流程（无米制单位）**」，配圆角无痕图版。
+5. **Lab 蛋白质网络与工具行（`/lab`）**：上部为包裹在 `.media-seamless` 圆角面板内的 Canvas2D SSN 网络与键盘可访问集群按钮；下部为极细分割线工具目录（显式 `license`、`Status`、`Runtime`、`Launch ↗`）。
+6. **学术博客（`/blog/[id]`）**：`68ch` 正文行宽、粘性桌面端 ToC、暗色 `#111216` 圆角 `github-dark-default` Shiki 代码块（含一键复制）、暗底高对比 KaTeX 公式（带 `overflow-x: auto`）。
+7. **Google Calendar 门面（`/contact`）**：左侧会议类型、时长、时区与学术链接；右侧 `#111216` 圆角 `rounded-[28px]` 定高容器（`min-h-[420px]`），含隐私说明、`Load Calendar Scheduler` Starlight 按钮与外部直链降级。
+8. **CV 网页与反转打印（`/cv`）**：网页版延续星空黑极简排版并顶部提供手动 PDF 下载按钮（显示自动读取的大小与更新时间）；`@media print` **强制反转为 `#FFFFFF` 白底 `#000000` 黑字**，隐藏导航/按钮/动效控件。
+
+---
+
+## 7. 响应式、无障碍与焦点规范
+
+- **断点**：`sm 640px`、`md 768px`、`lg 1024px`、`xl 1280px`。
+- **触摸热区**：所有交互按钮、导航与筛选控件保证 `min-height: 44px`。
+- **键盘焦点（`:focus-visible`）**：清晰统一的 `2px solid #A6D8DC` 外框，`outline-offset: 3px`。
+- **减弱动效**：严格遵循 `prefers-reduced-motion: reduce`，归零过渡与持续动画。
+
+---
+
+## 8. 交叉引用
+
+- 产品需求与内容清单：[`PRD.md`](./PRD.md)
+- 技术架构、版本锁定与构建配置：[`ARCHITECTURE.md`](./ARCHITECTURE.md)
+- 头像同源色 B-DNA、双轨叙事与 SSN 动效规范：[`ANIMATION.md`](./ANIMATION.md)
+- 开发约束与维护手册：[`AGENTS.md`](./AGENTS.md)
+- 分阶段任务与当前进度：[`TASKS.md`](./TASKS.md)

@@ -1,0 +1,52 @@
+---
+interface Props {
+  calendarUrl: string;
+}
+const { calendarUrl } = Astro.props;
+---
+<div
+  id="calendar-facade"
+  data-calendar-url={calendarUrl}
+  class="flex min-h-[420px] flex-col items-center justify-center rounded-[28px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-8 text-center"
+>
+  <p class="font-mono text-xs uppercase tracking-[0.12em] text-[var(--color-accent)]">
+    Privacy-First Scheduler
+  </p>
+  <p class="mt-4 max-w-md text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+    默认不加载任何 Google Calendar 脚本或 Cookie。仅在您点击下方按钮后，才会按合规 CSP 挂载预约面板。
+  </p>
+  <button
+    id="load-calendar-btn"
+    type="button"
+    class="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-6 text-[13.5px] font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+  >
+    Load Calendar Scheduler
+  </button>
+  <a
+    href={calendarUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-4 inline-flex min-h-[44px] items-center border-b border-[var(--color-rule)] text-xs text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors"
+  >
+    Open directly in Google Calendar ↗
+  </a>
+</div>
+
+<script>
+  const facade = document.getElementById('calendar-facade');
+  const loadBtn = document.getElementById('load-calendar-btn');
+
+  loadBtn?.addEventListener('click', () => {
+    const src = facade?.dataset.calendarUrl;
+    if (!facade || !src) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = 'Google Calendar Appointment Scheduling';
+    iframe.className = 'w-full min-h-[600px] rounded-[24px] border-0 bg-white';
+    iframe.loading = 'lazy';
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    facade.className = 'min-h-[600px] overflow-hidden rounded-[28px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)]';
+    facade.innerHTML = '';
+    facade.appendChild(iframe);
+  });
+</script>

@@ -1,0 +1,176 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DnaFallback from '../components/svg/DnaFallback.astro';
+import MotionToggle from '../components/MotionToggle.astro';
+import { siteConfig } from '../config/site';
+import { buildPersonJsonLd } from '../lib/seo';
+import avatarImg from '../assets/avatar.jpg';
+
+const jsonLd = buildPersonJsonLd();
+---
+<BaseLayout
+  title={siteConfig.authorName}
+  description="Personal academic research hub exploring metagenomics, microbial ecology, computational biology, protein families, and bioinformatics."
+  jsonLd={jsonLd}
+>
+  <!-- HERO: Pure Neutral Space Black + Avatar-Matched B-DNA & Hyphae -->
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="flex items-center gap-3.5">
+          <div class="avatar-chip h-11 w-11 shrink-0">
+            <Image
+              src={avatarImg}
+              alt="Translucent bioluminescent mycelial tree avatar"
+              width={88}
+              height={88}
+              loading="eager"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="space-y-0.5 min-w-0">
+            <p class="text-[13px] font-medium text-[var(--color-ink)] truncate">{siteConfig.role}</p>
+            <p class="text-[12.5px] text-[var(--color-ink-muted)] truncate">{siteConfig.affiliation}</p>
+          </div>
+        </div>
+
+        <h1 class="font-display text-[clamp(2.55rem,5.2vw,4.25rem)] font-light leading-[1.03] tracking-[-0.04em] text-[var(--color-ink)]">
+          {siteConfig.authorName}
+        </h1>
+
+        <p class="max-w-[46ch] text-[16.5px] font-light leading-[1.7] text-[var(--color-ink-secondary)]">
+          {siteConfig.heroSummary}
+        </p>
+
+        <ul class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[11.5px] text-[var(--color-ink-muted)]" aria-label="Research domains">
+          {siteConfig.domains.map((domain, idx) => (
+            <li class="inline-flex items-center gap-3">
+              <span class="text-[var(--color-ink)]/85">{domain}</span>
+              {idx < siteConfig.domains.length - 1 && <span aria-hidden="true">·</span>}
+            </li>
+          ))}
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-5 pt-2">
+          <a
+            href="/research"
+            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-6 text-[13.5px] font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+          >
+            Explore Research
+          </a>
+          <a
+            href="#about"
+            class="inline-flex min-h-[44px] items-center border-b border-white/25 text-[13.5px] text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
+          >
+            About Me
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors"
+          >
+            CV · Calendar ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex flex-col items-center">
+        <div
+          id="dna-stage"
+          data-renderer="svg"
+          class="relative h-[340px] sm:h-[380px] w-full max-w-[440px]"
+        >
+          <DnaFallback />
+        </div>
+        <div class="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+          <p class="font-mono text-[11px] text-[var(--color-ink-muted)] tabular-nums">
+            Fig. 01 — B-DNA (10.5 bp/turn) · Avatar-Matched Palette
+          </p>
+          <MotionToggle />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED ABOUT ME SECTION -->
+  <section id="about" class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl grid gap-12 md:grid-cols-12 items-center">
+      <div class="md:col-span-5 flex justify-center">
+        <figure class="media-seamless media-seamless-avatar w-72 sm:w-80 aspect-square">
+          <Image
+            src={avatarImg}
+            alt="Translucent bioluminescent mycelial tree rising from mossy woodland, blended seamlessly into Space Black"
+            width={640}
+            height={640}
+            loading="lazy"
+            decoding="async"
+            class="avatar-grade h-full w-full object-cover"
+          />
+        </figure>
+      </div>
+      <div class="md:col-span-7 space-y-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-secondary)]">
+          01 / About Me
+        </p>
+        <h2 class="font-display text-[clamp(1.65rem,3vw,2.3rem)] font-light leading-[1.2] tracking-[-0.03em] text-[var(--color-ink)]">
+          {siteConfig.aboutHeading}
+        </h2>
+        {siteConfig.aboutParagraphs.map((paragraph) => (
+          <p class="max-w-[60ch] text-[15.5px] font-light leading-[1.82] text-[var(--color-ink-secondary)]">
+            {paragraph}
+          </p>
+        ))}
+        <dl class="grid gap-4 border-t border-[var(--color-rule)] pt-5 sm:grid-cols-3 text-[12.5px]">
+          <div>
+            <dt class="text-[var(--color-ink-muted)] mb-1">Affiliation</dt>
+            <dd class="text-[var(--color-ink)]">{siteConfig.affiliation}</dd>
+          </div>
+          <div>
+            <dt class="text-[var(--color-ink-muted)] mb-1">Profiles</dt>
+            <dd class="text-[var(--color-accent)]">
+              {siteConfig.profiles.github ? (
+                <a href={siteConfig.profiles.github} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                  GitHub
+                </a>
+              ) : '待配置'}
+              <span class="text-[var(--color-ink-muted)]"> · ORCID / Scholar</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[var(--color-ink-muted)] mb-1">Timezone</dt>
+            <dd class="font-mono tabular-nums text-[var(--color-amber)]">{siteConfig.locationTimezone}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCISE HAIRLINE NAVIGATION INDEX -->
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 pb-8">
+    <div class="border-t border-[var(--color-rule)]">
+      {[
+        { num: '02', label: 'Research', path: '/research', desc: 'Ecosystem-to-Genome 双轨叙事（物理空间尺度 m → Å 与计算分析流程并行分离）及项目专论。' },
+        { num: '03', label: 'Publications', path: '/publications', desc: '支持零后端筛选、BibTeX 复制及 Zotero / Better BibTeX 离线增量导入。' },
+        { num: '04', label: 'Lab', path: '/lab', desc: '独立子域名部署的科研工具门户（<tool>.senmao.org）与蛋白质家族 SSN 网络。' },
+        { num: '05', label: 'Blog', path: '/blog', desc: 'MDX 学术笔记、Build-time KaTeX 公式排版、暗色 Shiki 代码高亮与 RSS。' },
+      ].map((row) => (
+        <a
+          href={row.path}
+          class="group grid gap-2 border-b border-[var(--color-rule)] py-6 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
+        >
+          <span class="sm:col-span-1 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{row.num}</span>
+          <span class="sm:col-span-3 font-display text-xl font-normal tracking-[-0.02em] text-[var(--color-ink)] group-hover:text-[var(--color-accent)] transition-colors">
+            {row.label}
+          </span>
+          <span class="sm:col-span-7 text-sm font-light text-[var(--color-ink-secondary)]">
+            {row.desc}
+          </span>
+          <span class="sm:col-span-1 sm:text-right font-mono text-xs text-[var(--color-ink-muted)] group-hover:text-[var(--color-accent)]">
+            →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

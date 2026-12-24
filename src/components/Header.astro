@@ -1,0 +1,103 @@
+---
+import { siteConfig } from '../config/site';
+
+const pathname = Astro.url.pathname;
+function isActive(href: string): boolean {
+  if (href.startsWith('/#')) return false;
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+<header class="site-header sticky top-0 z-40 no-print">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 sm:px-10 py-4">
+    <a
+      href="/"
+      class="inline-flex min-h-[44px] items-center gap-2.5 text-[15px] font-medium tracking-[-0.02em] text-[var(--color-ink)]"
+    >
+      <span class="inline-flex h-1.5 w-1.5 rounded-full bg-[var(--color-ink)]" aria-hidden="true"></span>
+      <span>{siteConfig.shortName}</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-[13px] font-medium">
+      {siteConfig.nav.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-[44px] items-center transition-colors duration-[var(--duration-fast)]',
+              active
+                ? 'text-[var(--color-ink)] border-b border-[var(--color-accent)]'
+                : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-drawer"
+      class="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-end font-mono text-xs text-[var(--color-ink)]"
+    >
+      Menu
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu-drawer"
+    hidden
+    class="md:hidden border-t border-[var(--color-rule)] bg-[var(--color-bg)] px-6 py-4"
+  >
+    <nav aria-label="Mobile" class="flex flex-col">
+      {siteConfig.nav.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-[44px] items-center border-b border-[var(--color-rule)] text-[15px]',
+              active ? 'text-[var(--color-accent)] font-medium' : 'text-[var(--color-ink-secondary)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-menu-drawer');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggle || !drawer) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+    drawer.hidden = !open;
+  }
+
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!expanded);
+  });
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

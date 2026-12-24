@@ -1,0 +1,16 @@
+/* Exported shared design tokens for independently deployed <tool>.senmao.org apps */
+:root {
+  color-scheme: dark;
+  --senmao-bg: #08090B;
+  --senmao-surface: #111216;
+  --senmao-rule: rgba(255, 255, 255, 0.08);
+  --senmao-ink: #F5F5F7;
+  --senmao-ink-secondary: #A1A1A6;
+  --senmao-ink-muted: #7D7E84;
+  --senmao-accent: #A6D8DC;
+  --senmao-amber: #DEC088;
+  --senmao-bio-crown: #DCECE5;
+  --senmao-bio-opal: #9CB5AB;
+  --senmao-bio-stem: #6F7F74;
+  --senmao-bio-amber: #E2B970;
+}

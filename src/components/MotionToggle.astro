@@ -1,0 +1,42 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+<button
+  type="button"
+  data-motion-toggle
+  aria-pressed="false"
+  class:list={[
+    'inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] border-b border-transparent hover:border-[var(--color-accent)] transition-colors duration-[var(--duration-fast)]',
+    className,
+  ]}
+>
+  Pause motion
+</button>
+
+<script>
+  import { getMotionPreference, setMotionPreference } from '../lib/motion';
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]');
+
+  function syncButtons() {
+    const paused = getMotionPreference() === 'paused';
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Resume motion' : 'Pause motion';
+    });
+  }
+
+  syncButtons();
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = getMotionPreference() === 'paused' ? 'auto' : 'paused';
+      setMotionPreference(next);
+    });
+  });
+
+  window.addEventListener('senmao:motion-change', syncButtons);
+</script>

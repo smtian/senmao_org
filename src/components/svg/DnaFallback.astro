@@ -1,0 +1,116 @@
+---
+/**
+ * Static inline SVG elevation of right-handed B-DNA (10.5 bp/turn, ~140 deg groove offset)
+ * harmonized to the avatar-sampled biological palette (#DCECE5 / #9CB5AB / #6F7F74 / #E2B970 / #9ADCD5)
+ * over pure neutral Space Black (#08090B) with zero green background wash.
+ */
+---
+<svg
+  id="dna-fallback-svg"
+  viewBox="0 0 360 380"
+  class="h-full w-full"
+  role="img"
+  aria-label="Translucent celadon-pearl and amber B-form DNA double helix entwined with delicate branching hyphae"
+>
+  <defs>
+    <radialGradient id="dna-neutral-halo" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#EBF0F2" stop-opacity="0.065" />
+      <stop offset="65%" stop-color="#C8CFD2" stop-opacity="0.015" />
+      <stop offset="100%" stop-color="#08090B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="dna-pearl-node" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#EDF7F3" />
+      <stop offset="55%" stop-color="#9CB5AB" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#6F7F74" stop-opacity="0.4" />
+    </radialGradient>
+    <linearGradient id="dna-strand-lead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCECE5" stop-opacity="0.2" />
+      <stop offset="28%" stop-color="#DCECE5" stop-opacity="0.95" />
+      <stop offset="72%" stop-color="#9CB5AB" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#6F7F74" stop-opacity="0.18" />
+    </linearGradient>
+    <linearGradient id="dna-strand-lag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6F7F74" stop-opacity="0.18" />
+      <stop offset="28%" stop-color="#9CB5AB" stop-opacity="0.72" />
+      <stop offset="72%" stop-color="#6F7F74" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#6F7F74" stop-opacity="0.15" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="180" cy="190" r="170" fill="url(#dna-neutral-halo)" />
+
+  <!-- Delicate branching translucent hyphae matching avatar structure -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M210 156 Q238 130 264 112 M264 112 Q278 92 292 80 M264 112 Q284 116 300 110" stroke="#9CB5AB" stroke-width="1.2" opacity="0.34" />
+    <path d="M148 206 Q116 226 88 242 M88 242 Q72 260 64 278 M88 242 Q70 232 54 236" stroke="#6F7F74" stroke-width="1.2" opacity="0.4" />
+    <path d="M212 248 Q242 268 266 286 M266 286 Q280 282 294 288" stroke="#9CB5AB" stroke-width="1.1" opacity="0.3" />
+    <path d="M156 126 Q130 100 112 78 M112 78 Q94 74 82 64" stroke="#6F7F74" stroke-width="1.0" opacity="0.34" />
+  </g>
+
+  <!-- Sporangial tips & sparse floating spores -->
+  <g>
+    <circle cx="292" cy="80" r="3" fill="#DCECE5" opacity="0.88" />
+    <circle cx="300" cy="110" r="2.6" fill="#E2B970" opacity="0.85" />
+    <circle cx="64" cy="278" r="2.8" fill="#9CB5AB" opacity="0.8" />
+    <circle cx="54" cy="236" r="2.4" fill="#E2B970" opacity="0.82" />
+    <circle cx="294" cy="288" r="2.4" fill="#9ADCD5" opacity="0.72" />
+    <circle cx="82" cy="64" r="2.6" fill="#DCECE5" opacity="0.8" />
+    <circle cx="242" cy="64" r="1.8" fill="#E2B970" opacity="0.68" />
+    <circle cx="122" cy="306" r="1.6" fill="#9ADCD5" opacity="0.6" />
+    <circle cx="282" cy="216" r="1.5" fill="#E2B970" opacity="0.58" />
+    <circle cx="96" cy="158" r="1.6" fill="#DCECE5" opacity="0.52" />
+  </g>
+
+  <!-- Tilted right-handed B-DNA elevation -->
+  <g transform="rotate(24 180 190)">
+    <!-- Split base-pair rungs with subtle central H-bond gap -->
+    <g stroke-width="2.4" stroke-linecap="round">
+      <line x1="146" y1="68" x2="177" y2="68" stroke="#9CB5AB" opacity="0.45" />
+      <line x1="183" y1="68" x2="214" y2="68" stroke="#DCECE5" opacity="0.45" />
+
+      <line x1="130" y1="98" x2="177" y2="98" stroke="#D9B26C" opacity="0.72" />
+      <line x1="183" y1="98" x2="230" y2="98" stroke="#B0966D" opacity="0.68" />
+
+      <line x1="144" y1="128" x2="177" y2="128" stroke="#8DA89C" opacity="0.65" />
+      <line x1="183" y1="128" x2="216" y2="128" stroke="#6F7F74" opacity="0.62" />
+
+      <line x1="158" y1="176" x2="177" y2="176" stroke="#D9B26C" opacity="0.78" />
+      <line x1="183" y1="176" x2="202" y2="176" stroke="#B0966D" opacity="0.74" />
+
+      <line x1="134" y1="206" x2="177" y2="206" stroke="#9CB5AB" opacity="0.7" />
+      <line x1="183" y1="206" x2="226" y2="206" stroke="#DCECE5" opacity="0.65" />
+
+      <line x1="142" y1="236" x2="177" y2="236" stroke="#8DA89C" opacity="0.62" />
+      <line x1="183" y1="236" x2="218" y2="236" stroke="#6F7F74" opacity="0.58" />
+
+      <line x1="152" y1="286" x2="177" y2="286" stroke="#D9B26C" opacity="0.62" />
+      <line x1="183" y1="286" x2="208" y2="286" stroke="#B0966D" opacity="0.58" />
+
+      <line x1="132" y1="316" x2="177" y2="316" stroke="#9CB5AB" opacity="0.38" />
+      <line x1="183" y1="316" x2="228" y2="316" stroke="#DCECE5" opacity="0.35" />
+    </g>
+
+    <!-- Antiparallel sugar-phosphate backbones (~140 deg offset yielding major/minor grooves) -->
+    <path
+      d="M150 42 C 242 86, 118 134, 206 178 C 260 206, 114 260, 212 310 C 238 326, 174 344, 156 352"
+      fill="none"
+      stroke="url(#dna-strand-lag)"
+      stroke-width="6.5"
+      stroke-linecap="round"
+    />
+    <path
+      d="M210 42 C 118 86, 242 134, 154 178 C 100 206, 246 260, 148 310 C 122 326, 186 344, 204 352"
+      fill="none"
+      stroke="url(#dna-strand-lead)"
+      stroke-width="7.2"
+      stroke-linecap="round"
+    />
+
+    <!-- Subtle translucent phosphate nodes -->
+    <circle cx="214" cy="98" r="4.5" fill="url(#dna-pearl-node)" opacity="0.82" />
+    <circle cx="146" cy="128" r="4.2" fill="url(#dna-pearl-node)" opacity="0.76" />
+    <circle cx="154" cy="178" r="5" fill="url(#dna-pearl-node)" opacity="0.92" />
+    <circle cx="222" cy="206" r="4.8" fill="url(#dna-pearl-node)" opacity="0.86" />
+    <circle cx="148" cy="310" r="4.2" fill="url(#dna-pearl-node)" opacity="0.7" />
+  </g>
+</svg>

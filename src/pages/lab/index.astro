@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+import { siteConfig } from '../../config/site';
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', url: siteConfig.siteUrl },
+  { name: 'Lab', url: `${siteConfig.siteUrl}/lab` },
+]);
+---
+<BaseLayout
+  title="Lab"
+  description="Portal for independently developed and deployed bioinformatics and computational biology research tools."
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-8">
+    <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Lab</p>
+      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
+        Research Tools Portal
+      </h1>
+      <p class="max-w-[64ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        采用子域名联邦模式（<code class="font-mono text-xs text-[var(--color-ink)]">&lt;tool&gt;.senmao.org</code>），每款工具强制显式标注开源协议（<code class="font-mono text-xs text-[var(--color-ink)]">license</code> 必填，无默认 <code class="font-mono text-xs text-[var(--color-ink)]">MIT</code>）。Phase 2 接入静态工具目录与 SVG 图版，Phase 5 引入包裹在圆角无痕面板内的 Canvas2D 蛋白质家族网络。
+      </p>
+    </header>
+    <p class="text-sm text-[var(--color-ink-muted)]">
+      独立工具可按需引入共享变量：<code class="font-mono text-xs text-[var(--color-accent)]">/shared/tokens.css</code>
+    </p>
+  </section>
+</BaseLayout>

@@ -1,58 +1,115 @@
-# Technical Architecture & Evaluation (`ARCHITECTURE.md`)
+# 技术架构、版本锁定与原型验证（`ARCHITECTURE.md`）
 
-**Project:** Personal Academic Research Hub (`senmao.org` — Repository: `smtian/senmao_org`)  
-**Status:** Draft for Approval (Phase 0 — Pre-Implementation)  
-**Target Environment:** Node.js `>=22.12`, `pnpm`, Static Output (`output: 'static'`)
+**项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
+**当前状态：** Phase 0 与 Phase 1 已全部通过 — **待确认启动 Phase 2（完整纯静态学术 MVP）**  
+**部署目标：** **Cloudflare Workers Static Assets**（纯静态 `output: 'static'`，零后端脚本）
 
 ---
 
-## 1. Critical Architecture Evaluation (Requested Stack Analysis)
+## 1. 架构评估与核心技术决策
 
-Every layer of the requested technical stack was evaluated for **longevity (5–10 years)**, **bundle efficiency**, **static-first purity**, **scientific capability**, and **2026 ecosystem compatibility**.
-
-| Layer | Requested Choice | Strengths | Risks & Trade-offs | Architectural Decision |
+| 层级 | 选型与策略 | 核心优势 | 风险与权衡 | 最终决策 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Framework** | Astro (v6/v7 line) | Zero JS by default; Content Layer API with Zod v4 validation; native MDX & Shiki; built-in Vite pipeline; long-term Cloudflare stewardship. | Legacy tutorials reference deprecated `src/content/config.ts` and `entry.slug` (removed in v6+); adding React adds ~45 KB overhead unnecessarily. | **Use Astro v6/v7 `output: 'static'`** with Content Layer (`src/content.config.ts`, `entry.id`) and **vanilla TypeScript islands / Web Components** (no React/Vue on core site). |
-| **Language** | TypeScript | Strong contracts across content schemas, visualizations, filters, and CV data; catches drift over years of edits. | Loose configs weaken guarantees. | Enable `strict: true`, run `astro check && tsc --noEmit` in CI. |
-| **Styling** | Tailwind CSS | Fast layout utilities + design-token discipline. | Deprecated `@astrojs/tailwind` plugin and `tailwind.config.js` belong to Tailwind v3; careless utility bloat hurts maintainability. | **Use Tailwind CSS v4 via `@tailwindcss/vite`** and CSS-first `@theme` tokens in `src/styles/tokens.css`, plus tiny semantic utility classes for prose/editorial components. |
-| **3D Graphics** | Three.js | Unmatched ecosystem for matte 3D tubes, `InstancedMesh`, custom lighting, fog, and B-DNA helical precision. | Large bundle (~140–170 KB gzipped) if eagerly loaded; multiple WebGL contexts crash mobile Safari and drain batteries. | **Hard cap: max 1 active WebGL context per page**, dedicated exclusively to the Hero 3D B-DNA helix. Lazy-load `three` post-LCP & gated on capability + reduced-motion. |
-| **Scroll Motion** | GSAP + ScrollTrigger | Industry-standard scrubbed timelines and `gsap.matchMedia()` cleanup; **100% free standard license** (including plugins) since April 2025. | Heavy scroll-jacking destroys academic reading UX and breaks anchor links / mobile scroll physics. | **Use GSAP + ScrollTrigger strictly for the desktop Ecosystem-to-Genome section** inside `gsap.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')`. Zero scroll-jacking; CSS transitions handle all UI micro-motion. |
-| **Diagrams / Networks** | Hybrid (not specified) | Right rendering tier per visual cuts JS, sharpens vector lines, and guarantees clean fallbacks. | Pure WebGL for everything wastes GPU; pure SVG for 3D DNA loses rotational depth. | **Option A (Recommended): Hybrid Tiered Stack** — Three.js (Hero DNA) + Layered SVG/Canvas2D (Ecosystem-to-Genome) + DPR-scaled Canvas2D (Protein Family Network) + Inline SVG fallbacks everywhere. |
-| **Blog & Math** | Markdown/MDX + KaTeX | Pure text longevity; zero runtime math parser JS; crisp vector typesetting; Git diff friendly. | KaTeX CSS + woff2 fonts (~60–90 KB) slow pages that have no equations if loaded globally. | Use `@astrojs/mdx`, `remark-math`, and `rehype-katex` at **build time**; set `hasMath: true` (or auto-detect math nodes) to load self-hosted KaTeX CSS **conditionally** only on math pages. |
-| **Scheduling** | Google Calendar Appointment Scheduling | Zero backend, automatic timezone conversion, reliable calendar sync, free/Workspace-included. | Eager iframes inject third-party Google cookies/scripts, delay LCP, and clash visually with warm parchment minimalism. | **Privacy-first click-to-load iframe facade** + direct booking link fallback. Zero Google network requests on initial load. |
-| **Lab Tool Hosting** | Independently deployable apps | Fault isolation, independent language/framework/WASM lifecycles, zero coupling to hub rebuilds. | Path proxying adds Cloudflare Worker routing complexity; monorepo ties dependencies together. | **Pattern A (Recommended): Subdomain Federation + Static Registry** (`<tool>.senmao.org`). See Section 1.2 for full comparison. |
-| **Hosting & CI/CD** | GitHub + Cloudflare Pages | Fast global CDN, free tier, PR preview URLs, automatic Git deploys, `_headers`/`_redirects` support. | **2026 Platform Advisory**: Cloudflare now recommends **Workers with Static Assets** for new projects and removed Cloudflare Pages support from the `@astrojs/cloudflare` SSR adapter. | Keep **pure static `dist/` on Cloudflare Pages** (no SSR adapter needed, works cleanly today). Keep deployment config portable so migrating to **Cloudflare Workers Static Assets** requires only a ~10-line `wrangler.jsonc` — zero app code changes. |
+| **前端框架** | **Astro 7.5.3**（`output: 'static'`） | 零默认 JS；Content Layer API（Zod v4）；原生 MDX 与 Shiki；由 Cloudflare 长期支持 | 旧教程仍用废弃 `src/content/config.ts` 与 `entry.slug`；引入 React 会白增 ~45 KB | 全站纯静态 + **Vanilla TypeScript Islands**，核心页面不引入 React/Vue/Svelte |
+| **类型系统** | **TypeScript 6.0.3**（`strict: true`） | 强约束内容 Schema、引用生成与可视化清理 | `@astrojs/check@0.9.12` 当前仅兼容 TS `^5.0.0 \|\| ^6.0.0`，**禁止拉取 TS 7.x** | 精确锁定 `6.0.3`，CI 强制 `astro check && tsc --noEmit` |
+| **样式方案** | **Tailwind CSS v4.3.5**（`@tailwindcss/vite`） | CSS-first `@theme` Tokens；构建速度极快 | 旧插件 `@astrojs/tailwind` 与 `tailwind.config.js` 已废弃 | 仅使用 `@tailwindcss/vite`，Tokens 集中于 `src/styles/tokens.css`（纯中性 `#08090B` + `.media-seamless`） |
+| **视觉字体** | **自托管现代无衬线 + 等宽** | 零 Google Fonts CDN 请求；隐私合规且无字体闪烁 | 须确保 variable font 中文回退顺滑 | `@fontsource-variable/manrope@5.3.2`、`@fontsource-variable/inter@5.3.2`、`@fontsource-variable/jetbrains-mono@5.3.1` |
+| **3D 渲染** | **Three.js 0.188.0**（Phase 3 仅 `/` 首页安装引入） | 精准表达头像同源色半透明 B-DNA、菌丝与孢子 | 懒加载包约 `135 KB` gz；多 WebGL 上下文易崩溃 | **全站最多 1 个 WebGL 上下文**，仅服务于首页 Hero 3D B-DNA，首帧前以 SVG 占位 |
+| **滚动叙事** | **GSAP 3.15.1 + ScrollTrigger**（Phase 4 仅 `/research` 引入） | 2025 年起标准许可免费；`matchMedia()` 易清理 | 劫持滚动破坏阅读体验 | 仅在 `/research` 桌面端（`>= 1024px`）懒加载，禁止 scroll-jacking |
+| **网络可视化** | **DPR 缩放 Canvas2D + SVG**（Phase 5 仅 `/lab` 引入） | 线条锐利，零额外 3D 依赖，易配 DOM 键盘按钮 | 纯 `<canvas>` 对读屏不透明 | 在 `/lab` 以 `.media-seamless` 圆角面板包裹 Canvas2D SSN，旁配 DOM 筛选按钮 |
+| **博客与数学** | **MDX + Build-time KaTeX + Shiki 暗色主题** | 编译期静态输出 HTML/MathML，零运行时公式 JS | Vite 会将组件内 CSS import 提升至共享 `BaseLayout.css` | `@astrojs/markdown-remark@7.4.0`（`markdown.processor: unified(...)`）+ `remark-math` + `rehype-katex`；`prebuild` 运行 `scripts/sync-katex.ts` 将 `katex.min.css` 与 `.woff2` 拷贝至 gitignored `public/katex/`，**`KatexStyles.astro` 仅在 `hasMath: true` 页面通过 `<link>` 引入**；Shiki 采用 `github-dark-default` |
+| **文献管理** | **Zotero / BibTeX 离线 CLI 导入** | 复用学术工作流，纯静态零后端 | 需保护手工补充字段 | `scripts/import-bibtex.ts` 基于 `@retorquere/bibtex-parser` 增量合并并经 Zod 校验 |
+| **日程预约** | **Google Calendar click-to-load 门面** | 自动时区转换、零后端 | 直接嵌入 iframe 会带来 Cookie 与首屏拖累 | 点击前网络请求严格为 `0`；点击后在 CSP `frame-src https://calendar.google.com` 下挂载 |
+| **Lab 工具联邦** | **子域名联邦 + 静态注册表** | 完全隔离故障与依赖，支持 WASM/SPA/CLI 独立演进 | 需在 Cloudflare DNS 配置 `<tool>` CNAME | 独立仓库部署于 `https://<tool>.senmao.org`，主站提供 `public/shared/tokens.css` |
+| **静态托管** | **Cloudflare Workers Static Assets** | 2026 Cloudflare 官方新项目首选；原生支持 `_headers`/`_redirects` 与 `404-page` | 需维护 `wrangler.jsonc` | **主选 Workers Static Assets**（`assets.directory: "./dist"`，无 SSR 适配器） |
+| **CV PDF** | **手动维护 `public/cv/cv.pdf`（v1）** | 零额外 CI 构建风险，兼容既有 LaTeX/Typst/Word 简历 | 需同步更新 `cv.yaml` 日期 | 第一版手动维护，构建期读大小；`/cv` `@media print` 强制白底黑字反转 |
+| **自动化验证** | **Playwright 1.66.1 + `@axe-core/playwright` 4.14.1** | 实测 CSP、降级、404、无障碍与双端视口 | 需 CI 安装/复用 Chromium | Phase 1 起接入 GitHub Actions，所有 PR 必跑 E2E 与 WCAG 2.2 AA 扫描 |
 
-### 1.1 WebGL Architecture Decision: Hybrid Tiered vs Unified Persistent Canvas
+---
 
-| Criterion | Option A: 1 Hero WebGL + Canvas2D/SVG Hybrid *(Recommended)* | Option B: Single Unified Persistent Full-Page WebGL Canvas |
-| :--- | :--- | :--- |
-| **Visual Precision** | Crisp vector typography/isolines in Ecosystem-to-Genome; sharp matte tubes in 3D DNA. | Difficult to match crisp SVG text, accessibility anchors, and line-art clarity inside a single canvas. |
-| **Mobile GPU & Battery** | Releases GPU work immediately when Hero scrolls off-screen via `IntersectionObserver`. | Keeps WebGL running continuously across the entire document height. |
-| **Accessibility & Fallbacks** | Clean per-section inline SVG & DOM controls; zero dependency between sections. | Single failure or context loss disables every visual on the page simultaneously. |
-| **Maintenance** | Independent isolated modules (`dna-helix.ts`, `eco-journey.ts`, `protein-network.ts`). | Tightly coupled global scene graph/shader orchestration across sections. |
+## 2. 锁定依赖版本基线（2026-12-23 已查询验证）
 
-### 1.2 Lab Application Federation Decision
+`package.json` 精确锁定版本号，并在 `pnpm-workspace.yaml` 配置 `allowBuilds`：
 
-| Criterion | Pattern A: Subdomain Federation + Static Registry *(Recommended)* | Pattern B: Cloudflare Worker Path Proxy (`senmao.org/lab/<tool>/`) | Pattern C: Monorepo (`apps/*`) |
-| :--- | :--- | :--- | :--- |
-| **Deployment Independence** | **Complete** — each tool lives in its own Git repo & Cloudflare/GitHub Pages deploy. | Complete, but requires maintaining proxy routing rules and asset base-path rewrites per tool. | Coupled CI/repo; dependency conflicts between Rust/WASM, Python/Pyodide, Vite, and Next. |
-| **Zero-Backend Purity** | **100% static** (DNS CNAME + static registry in `src/content/lab/`). | Requires a Cloudflare Worker proxy layer for routing/headers. | 100% static but heavier repo. |
-| **Security & Origin Isolation** | **Best** — separate browser origins prevent a tool bug/XSS or heavy storage quota from affecting `senmao.org`. | Shared origin increases blast radius and CSP complexity. | Depends on deploy target. |
-| **URL Aesthetics** | Clean scientific subdomain: `https://<tool>.senmao.org`. | Subpath URL: `https://senmao.org/lab/<tool>/`. | Either. |
-| **Visual Cohesion** | Optional import of `https://senmao.org/shared/tokens.css` for consistent parchment/forest palette. | Same. | Shared workspace package. |
+| 依赖 / 运行时 | 锁定版本 | 兼容与阶段说明 |
+| :--- | :---: | :--- |
+| **Node.js** | `22.23.5`（约束 `>=22.23.4 <23`） | `astro@7.5.3` 强制 `>=22.23.4`；**Node 22 原生支持直接运行 `.ts` CLI 脚本** |
+| **pnpm** | `12.21.0`（`packageManager`） | 须在 `pnpm-workspace.yaml` 用 `allowBuilds` 放行 `esbuild`、`sharp`、`workerd` |
+| `astro` | `7.5.3` | 核心静态站点框架（Content Layer API，Zod v4 须用 `z.url()` 而非废弃的 `z.string().url()`） |
+| `@astrojs/markdown-remark` | `7.4.0` | Astro 7 默认改用 Sätteri；启用 `remark-math`/`rehype-katex` 须显式配置 `markdown.processor: unified(...)` |
+| `@astrojs/check` | `0.9.12` | peerDependencies 要求 `typescript ^5.0.0 \|\| ^6.0.0` |
+| `typescript` | **`6.0.3`** | **禁止升至 7.x**（peer 冲突） |
+| `tailwindcss` / `@tailwindcss/vite` | `4.3.5` / `4.3.5` | CSS-first `@theme` |
+| `@astrojs/mdx` / `sitemap` / `rss` | `8.2.1` / `3.7.8` / `4.0.20` | `@astrojs/mdx@8.2.1` 要求 `astro ^7.5.0` |
+| `remark-math` / `rehype-katex` / `katex` | `6.0.0` / `7.0.1` / `0.19.1` | Build-time 数学公式；经 `scripts/sync-katex.ts` 按需外链 |
+| `@fontsource-variable/manrope` | `5.3.2` | 自托管现代几何无衬线标题字体 |
+| `@fontsource-variable/inter` | `5.3.2` | 自托管正文字体 |
+| `@fontsource-variable/jetbrains-mono` | `5.3.1` | 自托管等宽数据/代码字体 |
+| `@retorquere/bibtex-parser` | `16.0.1` | Zotero / Better BibTeX 离线 CLI 解析 |
+| `js-yaml` / `@types/js-yaml` / `@types/node` | `5.6.1` / `4.0.9` / `22.20.8` | YAML 解析（`js-yaml` v5 无默认导出，须用 `import { load } from 'js-yaml'`）与脚本类型 |
+| `wrangler` | `4.177.0` | Workers Static Assets 本地仿真与部署 |
+| `@playwright/test` / `@axe-core/playwright` | `1.66.1` / `4.14.1` | E2E 与 WCAG 2.2 AA 自动化验证 |
+| `three` / `@types/three` | `0.188.0` / `0.188.0` | *Phase 3 按需安装引入（仅 `/` 首页）* |
+| `gsap` | `3.15.1` | *Phase 4 按需安装引入（仅 `/research` 桌面端）* |
 
-**Recommendation:** Adopt **Pattern A (Subdomain Federation + Static Registry)**. Each tool owns its own repo, dependencies, framework (e.g., Vite + WebAssembly, Observable/D3, React, static CLI docs), and deployment pipeline; the hub catalogs tools cleanly in `src/content/lab/*.mdx` with zero runtime GitHub API calls.
+> **pnpm 12 必需配置（`pnpm-workspace.yaml`）**：
+> ```yaml
+> packages:
+>   - .
+> allowBuilds:
+>   esbuild: true
+>   sharp: true
+>   workerd: true
+> ```
 
-### 1.3 Cloudflare Hosting 2026 Advisory
+---
 
-Because this hub strictly targets `output: 'static'` without server-side endpoints or the `@astrojs/cloudflare` SSR adapter, **Cloudflare Pages** remains fully functional, simple, and free with GitHub PR previews, `public/_headers`, and `public/_redirects`.
+## 3. Phase 0C 关键技术原型（Spike）实测基准
 
-However, following Cloudflare's 2026 consolidation recommending **Workers with Static Assets** for new projects, the repository architecture avoids any Pages-only lock-in. Switching deployment targets at any point requires only adding:
+已在仓库外隔离沙箱验证 `astro@7.5.3` + `tailwindcss@4.3.5` + `typescript@6.0.3` + `three@0.188.0` + `wrangler@4.177.0` + Playwright + axe-core：
 
+- **`pnpm install`**：329 个包零 peer 错误（确认 `pnpm 12` 必须使用 `allowBuilds`）。
+- **`astro check` + `tsc --noEmit`**：`0 errors / 0 warnings / 0 hints`。
+- **`astro build` 分包实测（1.44 s）**：首页入口 JS **`1.64 KB gz`**；`/contact` 门面 JS **`0.30 KB gz`**；全局 CSS **`3.58 KB gz`**；懒加载 Three.js chunk **`135.34 KB gz`**（隔离于非首页）。
+- **CSP 与零内联脚本**：设置 `build.inlineStylesheets: 'never'` 与 `vite.build.assetsInlineLimit: 0` 后，产出纯外部脚本/样式，严格 `script-src 'self'` 下 **0 违规**。
+- **Workers Static Assets**：`wrangler dev` 实测 `/` 返回 `200 OK`、未知路径返回真实 **`HTTP 404`** 与自定义 `404.html`，完整携带安全响应头。
+- **Playwright + axe-core**：桌面 `1440px` + 移动 `390px` **`10 / 10` 通过**（SVG 兜底、WCAG 2.2 AA、Pause 持久化、`prefers-reduced-motion`、Calendar 零预请求 + 挂载 `iframe`、HTTP 404、`--disable-webgl` 降级）。*(真实 Google Calendar URL 将于 Phase 6 在线复测。)*
+
+---
+
+## 4. 系统架构总览
+
+```mermaid
+flowchart TD
+    Zotero["Zotero / Better BibTeX (.bib)"] --> ImportCLI["离线 CLI: scripts/import-bibtex.ts"]
+    ImportCLI --> Pubs["src/content/publications"]
+
+    Author["研究者 / Git 仓库 (smtian/senmao_org)"] --> CI["GitHub Actions CI (check, tsc, fixtures, build, Playwright)"]
+    Pubs --> Content["Astro Content Layer (src/content.config.ts + Zod v4)"]
+    Content --> Blog["Blog MDX (Build-time KaTeX + Shiki Dark)"]
+    Content --> Research["Research 专论 (MDX)"]
+    Content --> LabReg["Lab 工具注册表 (MDX)"]
+    Avatar["src/assets/avatar.jpg (astro:assets 优化)"] --> Build["Astro 7.5.3 Static Build (Tailwind v4 + Manrope/Inter/JetBrains Mono)"]
+    CVData["src/data/cv.yaml + 手动 public/cv/cv.pdf"] --> Build
+    Blog --> Build
+    Research --> Build
+    LabReg --> Build
+    Build --> Dist["纯静态产物 dist/ (_headers + _redirects + 404.html)"]
+    Dist --> Workers["Cloudflare Workers Static Assets (wrangler.jsonc)"]
+
+    ToolRepo["独立科研工具仓库 (WASM / SPA / CLI)"] --> ToolDeploy["独立部署 (https://<tool>.senmao.org)"]
+    ToolDeploy -. "静态登记外链 (零运行时 Coupling)" .-> LabReg
+    Workers -. "可选共享 public/shared/tokens.css" .-> ToolDeploy
+
+    Visitor["访问者浏览器"] --> Workers
+    Visitor -- "点击门面后按需加载 (frame-src)" --> GCal["Google Calendar Appointment Scheduling"]
+    Visitor -- "独立跳转" --> ToolDeploy
+```
+
+### `wrangler.jsonc` 核心配置
 ```jsonc
-// Optional future wrangler.jsonc (zero Astro source changes required)
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "senmao-org",
   "compatibility_date": "2026-12-23",
   "assets": {
@@ -64,233 +121,68 @@ However, following Cloudflare's 2026 consolidation recommending **Workers with S
 
 ---
 
-## 2. High-Level System Architecture
-
-```mermaid
-flowchart TD
-    Author["Researcher / GitHub Repository (smtian/senmao_org)"] --> CI["GitHub Actions CI (astro check, tsc, build, smoke checks)"]
-    CI --> Content["Astro Content Layer (src/content.config.ts + Zod v4)"]
-    Content --> Blog["Blog MDX + remark-math + rehype-katex + Shiki"]
-    Content --> Research["Research Monographs (MDX)"]
-    Content --> Pubs["Publications Data (YAML / JSON)"]
-    Content --> LabReg["Lab Tool Registry (MDX)"]
-    Data["Site Config & CV YAML (src/config/site.ts, src/data/cv.yaml)"] --> Build["Astro Static Build (Tailwind v4 + Self-Hosted Fonts)"]
-    Blog --> Build
-    Research --> Build
-    Pubs --> Build
-    LabReg --> Build
-    Build --> Dist["Static Output Bundle (dist/ + _headers + _redirects)"]
-    Dist --> CF["Cloudflare Pages Edge CDN (senmao.org)"]
-
-    ToolRepo["Independent Tool Repos (WASM / Static SPA / Docs)"] --> ToolDeploy["Independent Deployments (<tool>.senmao.org)"]
-    ToolDeploy -. "Cataloged & Linked (Zero Coupling)" .-> LabReg
-    CF -. "Optional shared/tokens.css" .-> ToolDeploy
-
-    Visitor["Visitor Browser"] --> CF
-    Visitor -- "On Click Only (Click-to-Load Facade)" --> GCal["Google Calendar Appointment Scheduling"]
-    Visitor -- "Launches Tool" --> ToolDeploy
-```
-
----
-
-## 3. Planned Directory & Module Structure
+## 5. 目录结构规划
 
 ```text
 senmao_org/
-├── .github/
-│   └── workflows/
-│       └── ci.yml                 # astro check, tsc, build, link/a11y checks (optional Typst CV job)
+├── .github/workflows/ci.yml       # check, tsc, check:fixtures, build, wrangler + Playwright E2E
+├── scripts/
+│   ├── import-bibtex.ts           # Phase 2: Zotero/Better BibTeX (.bib) 增量导入脚本
+│   ├── check-fixtures.ts          # 全集合 isSampleFixture + site.ts isSampleProfile 检查
+│   └── sync-katex.ts              # prebuild 拷贝 KaTeX CSS 与 .woff2 至 public/katex/
 ├── public/
-│   ├── _headers                   # Security (CSP, nosniff, referrer) & asset caching rules
-│   ├── _redirects                 # Legacy URL redirects (if any)
-│   ├── robots.txt                 # Crawler directives & sitemap reference
-│   ├── favicon.svg                # Minimalist botanical/helical favicon
-│   ├── cv/
-│   │   └── cv.pdf                 # Versioned downloadable CV PDF
-│   └── shared/
-│       └── tokens.css             # Exported CSS custom properties for independent Lab tools
+│   ├── _headers                   # 安全响应头（严格 CSP、缓存策略、shared tokens CORS）
+│   ├── _redirects
+│   ├── robots.txt
+│   ├── favicon.svg                # 星空黑极简发光节点图标
+│   ├── katex/                     # (gitignored) prebuild 生成，仅 hasMath 页面按需外链
+│   ├── cv/cv.pdf                  # 手动维护并提交的 PDF 简历（v1）
+│   └── shared/tokens.css          # 供独立 Lab 子域名导入的 Space Black 变量
+├── tests/e2e/                     # Playwright + @axe-core/playwright 测试套件
 ├── src/
-│   ├── config/
-│   │   └── site.ts                # Single source of truth: identity, domain, nav, profiles, booking URL
-│   ├── content.config.ts          # Astro Content Layer API definitions (glob/file loaders, Zod v4)
-│   ├── content/
-│   │   ├── blog/                  # Markdown/MDX essays & research notes (KaTeX + Shiki)
-│   │   ├── research/              # Research project monograph MDX entries
-│   │   ├── publications/          # Structured YAML/JSON publication records (or single file loader)
-│   │   └── lab/                   # Independent research tool registry MDX entries
-│   ├── data/
-│   │   ├── cv.yaml                # Structured web CV source (bio, education, experience, grants, service)
-│   │   └── protein-network.json   # Pre-settled deterministic SSN/homology graph data for Home explorer
-│   ├── layouts/
-│   │   ├── BaseLayout.astro       # Shell, head/SEO, self-hosted fonts, skip-link, header/footer
-│   │   └── ProseLayout.astro      # Editorial reading shell (optional ToC rail, conditional KaTeX CSS)
+│   ├── assets/avatar.jpg          # 用户真实上传的半透明荧光菌丝树头像（astro:assets 处理）
+│   ├── config/site.ts             # 唯一真实来源：域名、身份、导航、学术链接、日历 URL、CV 信息
+│   ├── content.config.ts          # Content Layer API（glob loader + Zod v4 + entry.id）
+│   ├── content/{blog,research,publications,lab}/
+│   ├── data/{cv.yaml,protein-network.json}
+│   ├── layouts/{BaseLayout.astro,ProseLayout.astro}
 │   ├── pages/
-│   │   ├── index.astro            # Home (Hero DNA, Overview, Eco-to-Genome, Protein Network, Highlights)
-│   │   ├── 404.astro              # Editorial /404 page
-│   │   ├── rss.xml.ts             # Static /rss.xml feed endpoint
-│   │   ├── cv.astro               # Structured HTML CV + @media print + PDF download bar
-│   │   ├── contact.astro          # Google Calendar facade + academic profiles + etiquette
-│   │   ├── publications.astro     # Filterable bibliography + BibTeX export
-│   │   ├── research/
-│   │   │   ├── index.astro        # Research overview
-│   │   │   └── [id].astro         # Individual research project monograph
-│   │   ├── blog/
-│   │   │   ├── index.astro        # Blog index + tag filter
-│   │   │   └── [id].astro         # Blog post (MDX, KaTeX, Shiki, footnotes, ToC)
-│   │   └── lab/
-│   │       ├── index.astro        # Lab tools portal
-│   │       └── [id].astro         # Tool detail / citation / launch page
+│   │   ├── index.astro            # 精简首页（Hero B-DNA + 独立 About Me + 精选导览）
+│   │   ├── 404.astro
+│   │   ├── rss.xml.ts             # Phase 2: 静态 /rss.xml
+│   │   ├── cv.astro               # 网页 CV + 白底打印 + 手动 PDF 下载
+│   │   ├── contact.astro          # Google Calendar click-to-load 门面
+│   │   ├── publications.astro     # Phase 2: 多维筛选 + BibTeX 复制
+│   │   ├── research/{index.astro,[id].astro}   # Phase 2/4: 双轨叙事
+│   │   ├── blog/{index.astro,[id].astro}       # Phase 2: MDX + KaTeX + Shiki Dark
+│   │   └── lab/{index.astro,[id].astro}        # Phase 2/5: 蛋白质家族 SSN 网络
 │   ├── components/
-│   │   ├── Header.astro           # Single-row hairline navigation + mobile drawer
-│   │   ├── Footer.astro           # Quiet academic footer + motion preference toggle + links
-│   │   ├── SeoHead.astro          # Canonical, OG/Twitter, JSON-LD, Highwire/Scholar meta
-│   │   ├── PublicationRow.astro   # Card-free editorial publication entry + BibTeX disclosure
-│   │   ├── ResearchEntry.astro    # Marginalia project entry
-│   │   ├── LabToolRow.astro       # Specimen tool row with status/runtime metadata
-│   │   ├── CalendarFacade.astro   # Privacy-first click-to-load Google Calendar iframe
-│   │   ├── MotionToggle.astro     # Persistent Pause/Resume ambient motion control
-│   │   └── svg/                   # Precision inline SVG static plates & fallbacks
-│   │       ├── DnaFallback.astro
-│   │       ├── EcoScalePlates.astro
-│   │       └── ProteinNetFallback.astro
-│   ├── visualizations/            # Lazy-loaded TypeScript canvas/WebGL/GSAP modules
-│   │   ├── dna-helix.ts           # Three.js B-DNA double helix (disposable WebGL lifecycle)
-│   │   ├── eco-journey.ts         # GSAP ScrollTrigger 4-scale coordinator + Canvas2D layers
-│   │   └── protein-network.ts     # DPR-scaled Canvas2D SSN renderer + cluster isolation
-│   ├── lib/
-│   │   ├── motion.ts              # Global motion governor (reduced-motion, saveData, WebGL2 probe, toggle)
-│   │   ├── bibtex.ts              # Deterministic BibTeX & plain-text citation formatter
-│   │   ├── publications.ts        # Shared sorting, grouping, filtering helpers
-│   │   ├── reading-time.ts        # Word-count / reading-time helper for MDX
-│   │   └── seo.ts                 # JSON-LD builders (Person, ScholarlyArticle, BlogPosting, SoftwareApplication)
-│   └── styles/
-│       ├── tokens.css             # Tailwind CSS v4 @theme tokens & semantic variables
-│       ├── global.css             # Base typography, editorial hairlines, focus rings, prose rules
-│       └── print.css              # Dedicated @media print stylesheet for /cv
-├── astro.config.mjs               # output: 'static', @tailwindcss/vite, @astrojs/mdx, sitemap, remark/rehype
-├── tsconfig.json                  # Strict TypeScript config
+│   │   ├── svg/{DnaFallback,EcoScalePlates,ProteinNetFallback}.astro
+│   │   └── {Header,Footer,SeoHead,MotionToggle,CalendarFacade,KatexStyles}.astro
+│   ├── visualizations/            # Phase 3–5 懒加载可视化模块
+│   ├── lib/{motion,seo,bibtex,publications,reading-time}.ts
+│   └── styles/{tokens,global,print}.css
+├── astro.config.mjs               # output: 'static', inlineStylesheets: 'never', @tailwindcss/vite
+├── wrangler.jsonc
+├── pnpm-workspace.yaml            # allowBuilds: esbuild, sharp, workerd
+├── .nvmrc                         # 22.23.5
+├── tsconfig.json
 ├── package.json
-├── PRD.md
-├── DESIGN.md
-├── ARCHITECTURE.md
-├── ANIMATION.md
-├── AGENTS.md
-└── TASKS.md
+└── {PRD,DESIGN,ARCHITECTURE,ANIMATION,AGENTS,TASKS}.md
 ```
 
 ---
 
-## 4. Content Layer Schemas (`src/content.config.ts`)
+## 6. Content Layer Schema（`src/content.config.ts`）
 
-All collections use Astro's **Content Layer API** (`glob()` / `file()` loaders) and **Zod v4** (`astro/zod`) with `entry.id` as the canonical route identifier (never deprecated `entry.slug`).
+所有集合均使用 **`entry.id`**（禁止废弃 `entry.slug`），并统一包含 **`isSampleFixture: z.boolean().default(false)`**：
 
-### 4.1 `blog` Collection (`glob` loader over `./src/content/blog`)
-- `title`: `z.string()`
-- `description`: `z.string().max(180)`
-- `pubDate`: `z.coerce.date()`
-- `updatedDate`: `z.coerce.date().optional()`
-- `category`: `z.enum(['Research Note', 'Methods', 'Tutorial', 'Essay', 'Field Note'])`
-- `tags`: `z.array(z.string()).default([])`
-- `hasMath`: `z.boolean().default(false)` *(controls conditional KaTeX CSS inclusion; can also be auto-detected in remark pipeline)*
-- `draft`: `z.boolean().default(false)`
-- `relatedResearchIds`: `z.array(z.string()).default([])`
-- `ogImage`: `z.string().optional()`
+- **`blog`**：`title`、`description` (`max(180)`)、`pubDate`、`updatedDate?`、`category`、`tags[]`、`hasMath` (`default(false)`)、`draft` (`default(false)`)、`relatedResearchIds[]`、`ogImage?`、**`isSampleFixture`**
+- **`research`**：`title`、`shortTitle?`、`summary`、`status`、`period`、`domains[]`、`order`、`featured`、`collaborators[]`、`funding[]`、`repoUrl?`、`dataUrl?`、`relatedPublicationIds[]`、`relatedToolIds[]`、**`isSampleFixture`**
+- **`publications`**：`title`、`authors[]`（含 `name`/`family?`/`given?`/`isSelf`/`isCoFirst`/`isCorresponding`）、`year`、`month?`、`venue`、`type`、`status`、**`openAccess: z.boolean().default(false)`**、完整结构化 BibTeX 字段（`citationKey?`、`bibtexType?`、`volume?`、`issue?`、`pages?`、`publisher?`、`booktitle?`、`editor?`、`eprint?`、`archivePrefix?`、`issn?`、`isbn?`、`url?`、`doi?`、`rawBibtex?`）、`domains[]`、`takeaway`、`abstract?`、`pdfUrl?`、`preprintUrl?`、`codeUrl?`、`dataUrl?`、`featured`、**`isSampleFixture`**
+- **`lab`**：`title`、`tagline`、`status`、`runtimeType`、`version`、`lastUpdated`、`launchUrl`、`repoUrl`、`docsUrl?`、`domains[]`、**`license: z.string().min(1)`（必填，严禁默认 `MIT`）**、`paperId?`、`doi?`、`citation?`、`featured`、`order`、**`isSampleFixture`**
 
-### 4.2 `research` Collection (`glob` loader over `./src/content/research`)
-- `title`: `z.string()`
-- `shortTitle`: `z.string().optional()`
-- `summary`: `z.string()`
-- `status`: `z.enum(['Active', 'Ongoing', 'Completed', 'Exploratory'])`
-- `period`: `z.string()` *(e.g., `"2024–Present"`)*
-- `domains`: `z.array(z.enum(['metagenomics', 'microbial-ecology', 'computational-biology', 'protein-families', 'bioinformatics'])).min(1)`
-- `order`: `z.number().int().default(100)`
-- `featured`: `z.boolean().default(false)`
-- `collaborators`: `z.array(z.string()).default([])`
-- `funding`: `z.array(z.string()).default([])`
-- `repoUrl`: `z.string().url().optional()`
-- `dataUrl`: `z.string().url().optional()`
-- `relatedPublicationIds`: `z.array(z.string()).default([])`
-- `relatedToolIds`: `z.array(z.string()).default([])`
-
-### 4.3 `publications` Collection (`file` or `glob` loader over `./src/content/publications`)
-- `title`: `z.string()` *(supports inline italic markdown markers for binomials)*
-- `authors`: `z.array(z.object({ name: z.string(), isSelf: z.boolean().default(false), isCoFirst: z.boolean().default(false), isCorresponding: z.boolean().default(false) }))`
-- `year`: `z.number().int().min(1990).max(2100)`
-- `month`: `z.number().int().min(1).max(12).optional()`
-- `venue`: `z.string()` *(journal, conference, or preprint server)*
-- `type`: `z.enum(['journal', 'preprint', 'conference', 'software', 'chapter', 'thesis'])`
-- `status`: `z.enum(['published', 'in-press', 'preprint', 'submitted']).default('published')`
-- `openAccess`: `z.boolean().default(true)`
-- `domains`: `z.array(z.string()).default([])`
-- `takeaway`: `z.string()` *(1–2 sentence plain-language summary)*
-- `abstract`: `z.string().optional()`
-- `doi`: `z.string().optional()`
-- `pdfUrl`: `z.string().url().optional()`
-- `preprintUrl`: `z.string().url().optional()`
-- `codeUrl`: `z.string().url().optional()`
-- `dataUrl`: `z.string().url().optional()`
-- `bibtex`: `z.string().optional()` *(auto-generated via `src/lib/bibtex.ts` if omitted)*
-- `featured`: `z.boolean().default(false)`
-- `isSampleFixture`: `z.boolean().default(false)` *(enables automated pre-launch check ensuring no sample fixtures ship silently)*
-
-### 4.4 `lab` Collection (`glob` loader over `./src/content/lab`)
-- `title`: `z.string()`
-- `tagline`: `z.string()`
-- `status`: `z.enum(['Active', 'Beta', 'Prototype', 'Archived'])`
-- `runtimeType`: `z.enum(['Client-Side / WebAssembly', 'Static SPA', 'External Compute', 'CLI / Library'])`
-- `version`: `z.string()`
-- `lastUpdated`: `z.coerce.date()`
-- `launchUrl`: `z.string().url()` *(e.g., `https://<tool>.senmao.org`)*
-- `repoUrl`: `z.string().url()`
-- `docsUrl`: `z.string().url().optional()`
-- `domains`: `z.array(z.string()).min(1)`
-- `license`: `z.string().default('MIT')`
-- `paperId`: `z.string().optional()`
-- `doi`: `z.string().optional()`
-- `citation`: `z.string().optional()`
-- `featured`: `z.boolean().default(false)`
-- `order`: `z.number().int().default(100)`
-- `isSampleFixture`: `z.boolean().default(false)`
-
-### 4.5 `src/config/site.ts` & `src/data/cv.yaml`
-- `site.ts`: Centralized configuration for `siteUrl` (`https://senmao.org`), researcher identity, navigation links, social/academic profile URLs (`orcid`, `scholar`, `github`, `email`), Google Calendar appointment URL, meeting etiquette copy, and CV PDF metadata (`lastUpdated`, `filePath`).
-- `cv.yaml`: Typed YAML file driving `/cv` (and optional Typst CI compilation to `public/cv/cv.pdf`).
-
----
-
-## 5. Client Hydration, Bundle & Performance Architecture
-
-### 5.1 Route-by-Route JavaScript Budgets (Gzipped)
-
-| Route | Critical Path JS | Lazy / On-Interaction JS | CSS Notes |
-| :--- | :---: | :---: | :--- |
-| `/` (Home) | `< 15 KB` (nav, motion toggle, IntersectionObserver boot) | Three.js Hero chunk (~135–160 KB) + GSAP ScrollTrigger (~35 KB) + Protein Network (~8 KB) — **loaded post-LCP & gated on capability** | Base tokens + global CSS (~12–18 KB). Zero KaTeX. |
-| `/publications` | `< 6 KB` (URL-synced filters, search, BibTeX copy) | None | Zero KaTeX, zero Three.js/GSAP. |
-| `/blog`, `/blog/[id]` | `< 4 KB` (copy-code button, mobile nav, ToC active state) | None | KaTeX CSS/woff2 **only** when `hasMath === true`. |
-| `/research`, `/research/[id]` | `< 3 KB` (mobile nav, optional theme filter) | None | Zero KaTeX unless math flag set. |
-| `/lab`, `/lab/[id]` | `< 4 KB` (filter controls, copy citation) | None | Zero KaTeX. |
-| `/cv` | `< 2 KB` (print button, mobile nav) | None | `print.css` scoped to `media="print"`. |
-| `/contact` | `< 3 KB` (calendar click-to-load trigger) | Google Calendar `<iframe>` loaded **only after user click** | Zero eager third-party requests. |
-
-### 5.2 Asset Loading Strategy
-- **Self-Hosted Fonts**: `@fontsource-variable/newsreader`, `@fontsource-variable/source-sans-3`, and `@fontsource/ibm-plex-mono` subsetted (`latin`) with `font-display: swap` and preloaded critical display/body woff2 files only.
-- **No Blank LCP Boxes**: Every Home visualization ships a crisp inline SVG inside the initial HTML payload so LCP settles rapidly with zero layout shift (`CLS < 0.05`).
-- **Build-Time Images**: Use Astro's built-in `astro:assets` optimization (`avif`/`webp`, explicit `width`/`height`, `loading="lazy"` below the fold) for any raster figures or field photography added later.
-
----
-
-## 6. SEO, Academic Metadata, Security Headers & CI/CD
-
-### 6.1 Structured Data & Scholarly Tags
-- **`SeoHead.astro`** emits canonical URL, OpenGraph, Twitter summary card, robots directives, and page-specific JSON-LD graphs constructed cleanly in `src/lib/seo.ts`:
-  - `Person` (Home & `/cv`, linking ORCID / Google Scholar / GitHub via `sameAs`)
-  - `ScholarlyArticle` (`/publications` catalog / detail entries)
-  - `BlogPosting` (`/blog/[id]`)
-  - `SoftwareApplication` (`/lab/[id]`)
-- **Highwire Press / Google Scholar** (`citation_*` tags) emitted on individual scholarly records or blog research notes where bibliographic metadata applies.
-
-### 6.2 HTTP Security & Caching (`public/_headers`)
-
+### `public/_headers`（严格 CSP）
 ```text
 /*
   X-Content-Type-Options: nosniff
@@ -311,36 +203,24 @@ All collections use Astro's **Content Layer API** (`glob()` / `file()` loaders) 
   Cache-Control: public, max-age=86400
 ```
 
-> *Note on `script-src` & `style-src`*: Astro build emits hashed scripts; verify during Phase 6 hardening whether Astro's inline tiny bootstrap scripts require CSP hashes (`script-src` hashes via Astro CSP support) so `'unsafe-inline'` stays off `script-src`. `style-src 'unsafe-inline'` accommodates KaTeX/dynamic sizing cleanly unless refactored to hashes.
+---
 
-### 6.3 CI/CD & Quality Gates (`.github/workflows/ci.yml`)
-1. On every Pull Request and push to `main`:
-   - Install dependencies deterministically (`pnpm install --frozen-lockfile`).
-   - Run `pnpm astro check` and `pnpm tsc --noEmit`.
-   - Run `pnpm build` (Zod validates all Content Layer schemas).
-   - Run static smoke checks: broken internal link scan, single-`<h1>` verification, alt-text audit, and fixture warning report.
-2. Deployment:
-   - **Cloudflare Pages** connected to `smtian/senmao_org` builds `dist/` automatically on push to `main` and publishes isolated preview URLs on every pull request.
-   - Optional CI job (if Typst CV Option 1 is selected at Phase 0) compiles `src/data/cv.yaml` → `public/cv/cv.pdf` using pinned Typst CLI prior to Astro build.
+## 7. 实施阶段概览（与 `TASKS.md` 严格对齐）
+
+- **Phase 0** — 规格修订（0A）、视觉设计稿确认（0B，方案二 v3 已批准）与技术原型验证（0C）
+- **Phase 1** — 核心骨架、Space Black 设计系统与 Workers Static Assets 基础设施
+- **Phase 2** — 完整纯静态学术 MVP（精简首页 + 全页面 + Zotero 导入 + Playwright E2E）
+- **Phase 3** — 首页主视觉：头像同源色 3D B-DNA 双螺旋动画（Three.js）
+- **Phase 4** — `/research` 页面：Ecosystem-to-Genome 双轨视觉叙事（GSAP）
+- **Phase 5** — `/lab` 页面：动态蛋白质家族网络（Canvas2D）与子域名共享 Tokens
+- **Phase 6** — 真实数据清零 Fixture、全面加固与生产上线
 
 ---
 
-## 7. Implementation Phases (Aligned with `TASKS.md`)
+## 8. 交叉引用
 
-- **Phase 0** — Architecture & Design Sign-Off *(Current Gate)*
-- **Phase 1** — Foundation, Design System & Static Pipeline
-- **Phase 2** — Core Academic Pages & Content Engine
-- **Phase 3** — Academic Blog, MDX & KaTeX Publishing
-- **Phase 4** — Lab Portal & Independent Application Federation
-- **Phase 5** — Scientific Visualizations & Scroll Choreography
-- **Phase 6** — Verification, Performance Hardening & Production Launch
-
----
-
-## 8. Cross-References
-
-- Product scope & NFRs: [`PRD.md`](./PRD.md)
-- Visual design concepts & tokens: [`DESIGN.md`](./DESIGN.md)
-- Visualization internals & fallbacks: [`ANIMATION.md`](./ANIMATION.md)
-- Contributor & AI agent rules: [`AGENTS.md`](./AGENTS.md)
-- Execution checklist & exit criteria: [`TASKS.md`](./TASKS.md)
+- 产品需求与非功能指标：[`PRD.md`](./PRD.md)
+- 视觉规范与 `.media-seamless` 图像标准：[`DESIGN.md`](./DESIGN.md)
+- 可视化细节与降级矩阵：[`ANIMATION.md`](./ANIMATION.md)
+- 工程约束与操作手册：[`AGENTS.md`](./AGENTS.md)
+- MVP 优先任务清单：[`TASKS.md`](./TASKS.md)

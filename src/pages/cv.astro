@@ -1,0 +1,67 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbJsonLd } from '../lib/seo';
+
+const pdfFsPath = path.join(process.cwd(), 'public', 'cv', 'cv.pdf');
+const hasPdf = fs.existsSync(pdfFsPath);
+const pdfSizeKb = hasPdf ? Math.max(1, Math.round(fs.statSync(pdfFsPath).size / 1024)) : null;
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', url: siteConfig.siteUrl },
+  { name: 'CV', url: `${siteConfig.siteUrl}/cv` },
+]);
+---
+<BaseLayout
+  title="CV"
+  description="Curriculum Vitae with print-friendly white-paper inversion and manually maintained PDF download."
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20 space-y-10">
+    <header class="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--color-rule)] pb-8">
+      <div class="space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Curriculum Vitae</p>
+        <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
+          {siteConfig.authorName}
+        </h1>
+        <p class="text-sm text-[var(--color-ink-secondary)]">
+          {siteConfig.role} · {siteConfig.affiliation}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 no-print">
+        {hasPdf ? (
+          <a
+            href={siteConfig.cv.pdfPath}
+            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-5 text-xs font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+          >
+            Download PDF ({pdfSizeKb} KB · {siteConfig.cv.lastUpdated})
+          </a>
+        ) : (
+          <span class="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-rule)] px-5 font-mono text-xs text-[var(--color-ink-muted)]">
+            cv.pdf 待手动上传 ({siteConfig.cv.lastUpdated})
+          </span>
+        )}
+        <button
+          id="cv-print-btn"
+          type="button"
+          class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 text-xs font-medium text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
+        >
+          Print View
+        </button>
+      </div>
+    </header>
+
+    <div class="space-y-6 text-sm text-[var(--color-ink-secondary)]">
+      <p>
+        v1 采用手动维护 <code class="font-mono text-xs text-[var(--color-ink)]">public/cv/cv.pdf</code>（暂缓 Typst CI 自动化）。网页打印时（<code class="font-mono text-xs text-[var(--color-ink)]">@media print</code>）会自动反转为纯白底黑字排版。
+      </p>
+      <p class="text-[var(--color-ink-muted)]">[Phase 1 骨架] Education / Experience / Publications / Software 将在 Phase 2 与 <code class="font-mono text-xs">src/data/cv.yaml</code> 及内容集合同步渲染。</p>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('cv-print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</BaseLayout>

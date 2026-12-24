@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Astro check
+        run: pnpm check
+
+      - name: TypeScript typecheck
+        run: pnpm typecheck
+
+      - name: Fixture check (warning mode)
+        run: pnpm check:fixtures
+
+      - name: Build static site
+        run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E against wrangler dev
+        env:
+          CI: 'true'
+          WRANGLER_SEND_METRICS: 'false'
+          BASE_URL: 'http://127.0.0.1:8789'
+        run: |
+          pnpm exec wrangler dev --port 8789 --ip 127.0.0.1 > /tmp/wrangler.log 2>&1 &
+          WPID=$!
+          trap "kill $WPID 2>/dev/null || true; wait $WPID 2>/dev/null || true" EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8789/ > /dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+          pnpm test:e2e
