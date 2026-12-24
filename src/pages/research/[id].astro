@@ -130,7 +130,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                 <p class="text-xs text-[var(--color-ink-secondary)]">{tool.data.tagline}</p>
               </div>
               <span class="font-mono text-xs text-[var(--color-ink-muted)]">
-                {tool.data.license} · v{tool.data.version}
+                {[tool.data.license, tool.data.version ? `v${tool.data.version}` : undefined, tool.data.status].filter(Boolean).slice(0, 2).join(' · ')}
               </span>
             </li>
           ))}

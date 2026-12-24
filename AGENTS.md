@@ -1,7 +1,7 @@
 # AI Agent 与维护者开发指南（`AGENTS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前阶段：** Phase 0–4 已完成 — **Phase 5–8 修订计划待确认**
+**当前阶段：** Phase 0–5 已完成 — **Phase 6–8 待确认**
 
 ---
 
@@ -68,7 +68,7 @@
 2. 填写 `title`、`description`、`pubDate`、`category`、`tags`、`hasMath`（含公式设 `true`）、`draft` 与 `isSampleFixture: false`。
 3. 代码块标注语言（`python`、`r`、`bash`、`snakemake`、`nextflow`、`rust`、`sql`、`ts`）；配图使用 `.media-seamless` 圆角羽化。
 
-### 4.3 新增 Personal Lab 项目（Phase 5 Schema 生效后）
+### 4.3 新增 Personal Lab 项目
 1. 若项目独立部署，可部署至任意地址或可选 `https://<tool>.senmao.org`（**不强制相同技术栈或视觉主题**，`/shared/tokens.css` 仅作可选参考）。
 2. 将可选封面/实际截图存入 `src/assets/lab/`。
 3. 在 `src/content/lab/<project-id>.mdx` 登记：`title`、`tagline`、`category`、`status` 与 `isSampleFixture: false`；其余元信息（`launchUrl`、`repoUrl`、`docsUrl`、`version`、`stack`、**`license` [严禁默认 `MIT`]** 等）均按实际情况可选填写。

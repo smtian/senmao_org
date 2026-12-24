@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildBreadcrumbJsonLd, buildSoftwareApplicationJsonLd } from '../../lib/seo';
 import { siteConfig } from '../../config/site';
@@ -29,6 +30,52 @@ const jsonLd = [
   ]),
   buildSoftwareApplicationJsonLd(entry.data, pageUrl),
 ];
+
+let subdomainHost: string | undefined;
+if (entry.data.launchUrl) {
+  try {
+    const parsed = new URL(entry.data.launchUrl);
+    if (parsed.hostname.endsWith('.senmao.org')) {
+      subdomainHost = parsed.hostname;
+    }
+  } catch {
+    // Ignore malformed URLs (already validated by Zod)
+  }
+}
+
+const metadataItems: Array<{ label: string; value: string; accent?: boolean; href?: string }> = [
+  { label: 'Category', value: entry.data.category },
+  { label: 'Status', value: entry.data.status, accent: true },
+];
+
+if (entry.data.version) {
+  metadataItems.push({ label: 'Version', value: `v${entry.data.version}` });
+}
+if (entry.data.license) {
+  metadataItems.push({ label: 'License', value: entry.data.license });
+}
+if (entry.data.lastUpdated) {
+  metadataItems.push({ label: 'Last Updated', value: entry.data.lastUpdated.toISOString().slice(0, 10) });
+}
+if (entry.data.runtimeType) {
+  metadataItems.push({ label: 'Runtime', value: entry.data.runtimeType });
+}
+if (entry.data.stack.length > 0) {
+  metadataItems.push({ label: 'Stack', value: entry.data.stack.join(' · ') });
+}
+if (entry.data.domains.length > 0) {
+  metadataItems.push({ label: 'Domains', value: entry.data.domains.join(' · ') });
+}
+if (entry.data.tags.length > 0) {
+  metadataItems.push({ label: 'Tags', value: entry.data.tags.join(' · ') });
+}
+if (entry.data.doi) {
+  metadataItems.push({
+    label: 'DOI',
+    value: entry.data.doi,
+    href: `https://doi.org/${entry.data.doi}`,
+  });
+}
 ---
 <BaseLayout
   title={entry.data.title}
@@ -38,21 +85,32 @@ const jsonLd = [
 >
   <article class="mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20 space-y-12">
     <header class="space-y-5 border-b border-[var(--color-rule)] pb-8">
-      <a href="/lab" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]">
-        ← Back to Lab
+      <a
+        href="/lab"
+        class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]"
+      >
+        ← Back to Personal Lab
       </a>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+        <span class="rounded-full border border-white/15 px-3 py-0.5 text-[var(--color-ink-secondary)]">
+          {entry.data.category}
+        </span>
         <span class="rounded-full border border-[var(--color-accent)]/40 px-3 py-0.5 text-[var(--color-accent)]">
           {entry.data.status}
         </span>
-        <span class="text-[var(--color-ink-muted)] tabular-nums">v{entry.data.version}</span>
-        <span class="text-[var(--color-ink-muted)]">{entry.data.runtimeType}</span>
+        {entry.data.version && (
+          <span class="text-[var(--color-ink-muted)] tabular-nums">v{entry.data.version}</span>
+        )}
+        {entry.data.runtimeType && (
+          <span class="text-[var(--color-ink-muted)]">{entry.data.runtimeType}</span>
+        )}
         {entry.data.isSampleFixture && (
           <span class="rounded-full border border-[var(--color-amber)]/40 px-3 py-0.5 text-[var(--color-amber)]">
             SAMPLE FIXTURE
           </span>
         )}
       </div>
+
       <h1 class="font-display text-[clamp(1.9rem,3.6vw,2.85rem)] font-light leading-[1.15] tracking-[-0.03em]">
         {entry.data.title}
       </h1>
@@ -61,22 +119,32 @@ const jsonLd = [
       </p>
 
       <div class="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs">
-        <a
-          href={entry.data.launchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-5 font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
-        >
-          Launch Tool ↗
-        </a>
-        <a
-          href={entry.data.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
-        >
-          Source Repository ↗
-        </a>
+        {entry.data.launchUrl ? (
+          <a
+            href={entry.data.launchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-5 font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+          >
+            Launch Project ↗
+          </a>
+        ) : (
+          <span class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-[var(--color-ink-secondary)]">
+            Status: {entry.data.status} (Not publicly deployed)
+          </span>
+        )}
+
+        {entry.data.repoUrl && (
+          <a
+            href={entry.data.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
+          >
+            Source Repository ↗
+          </a>
+        )}
+
         {entry.data.docsUrl && (
           <a
             href={entry.data.docsUrl}
@@ -87,6 +155,7 @@ const jsonLd = [
             Docs ↗
           </a>
         )}
+
         {entry.data.citation && (
           <button
             id="tool-copy-citation"
@@ -98,41 +167,87 @@ const jsonLd = [
           </button>
         )}
       </div>
-      <p id="tool-copy-status" aria-live="polite" class="font-mono text-xs text-[var(--color-accent)] min-h-[1rem]"></p>
+
+      {entry.data.citation && (
+        <p id="tool-copy-status" aria-live="polite" class="font-mono text-xs text-[var(--color-accent)] min-h-[1rem]"></p>
+      )}
     </header>
 
+    {entry.data.coverImage && (
+      <figure class="space-y-3">
+        <div class="media-seamless media-seamless-screenshot aspect-[16/9] w-full">
+          <Image
+            src={entry.data.coverImage}
+            alt={entry.data.coverAlt ?? `${entry.data.title} cover preview`}
+            widths={[640, 1024]}
+            sizes="(min-width: 1024px) 896px, 92vw"
+          />
+        </div>
+        {entry.data.coverAlt && (
+          <figcaption class="font-mono text-xs text-[var(--color-ink-muted)]">
+            {entry.data.coverAlt}
+          </figcaption>
+        )}
+      </figure>
+    )}
+
     <dl class="grid gap-6 rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-6 sm:grid-cols-3 text-xs">
-      <div>
-        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Version</dt>
-        <dd class="font-mono text-[var(--color-ink)] tabular-nums">{entry.data.version}</dd>
-      </div>
-      <div>
-        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">License (Explicit)</dt>
-        <dd class="font-mono text-[var(--color-ink)]">{entry.data.license}</dd>
-      </div>
-      <div>
-        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Last Updated</dt>
-        <dd class="font-mono text-[var(--color-ink)] tabular-nums">{entry.data.lastUpdated.toISOString().slice(0, 10)}</dd>
-      </div>
-      <div>
-        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Status</dt>
-        <dd class="font-mono text-[var(--color-accent)]">{entry.data.status}</dd>
-      </div>
-      <div>
-        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Runtime</dt>
-        <dd class="font-mono text-[var(--color-ink)]">{entry.data.runtimeType}</dd>
-      </div>
-      <div>
-        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">DOI</dt>
-        <dd class="font-mono text-[var(--color-ink)]">
-          {entry.data.doi ? (
-            <a href={`https://doi.org/${entry.data.doi}`} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">
-              {entry.data.doi}
-            </a>
-          ) : '—'}
-        </dd>
-      </div>
+      {metadataItems.map((item) => (
+        <div>
+          <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">{item.label}</dt>
+          <dd class={`font-mono tabular-nums ${item.accent ? 'text-[var(--color-accent)]' : 'text-[var(--color-ink)]'}`}>
+            {item.href ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">
+                {item.value}
+              </a>
+            ) : (
+              item.value
+            )}
+          </dd>
+        </div>
+      ))}
     </dl>
+
+    {entry.data.screenshots.length > 0 && (
+      <section aria-labelledby="screenshots-heading" class="border-t border-[var(--color-rule)] pt-8 space-y-6">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="screenshots-heading" class="font-display text-xl font-light tracking-[-0.02em]">
+            Screenshots
+          </h2>
+          <span class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
+            {entry.data.screenshots.length} view(s)
+          </span>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {entry.data.screenshots.map((shot) => (
+            <figure class="space-y-2.5">
+              <div class="media-seamless media-seamless-screenshot aspect-[16/9] w-full">
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  widths={[480, 800]}
+                  sizes="(min-width: 640px) 44vw, 92vw"
+                />
+              </div>
+              {shot.caption && (
+                <figcaption class="text-xs font-light leading-relaxed text-[var(--color-ink-secondary)]">
+                  {shot.caption}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {subdomainHost && (
+      <section class="border-t border-[var(--color-rule)] pt-6 space-y-1.5">
+        <h2 class="font-mono text-xs uppercase tracking-wider text-[var(--color-ink-muted)]">Independent Deployment</h2>
+        <p class="text-sm font-light text-[var(--color-ink-secondary)]">
+          独立部署于子域名 <code class="font-mono text-xs text-[var(--color-ink)]">{subdomainHost}</code>，拥有独立的构建流程与界面风格，与主站零运行时耦合。
+        </p>
+      </section>
+    )}
 
     {companionPaper && (
       <section class="border-t border-[var(--color-rule)] pt-6 space-y-2">

@@ -124,20 +124,15 @@ test.describe('Phase 2 Static Academic MVP', () => {
     expect(bodyText).toContain('Reads → Contigs → MAGs');
   });
 
-  test('Lab page renders interactive SSN cluster controls, explicit licenses, and zero GitHub API calls', async ({ page }) => {
+  test('Lab page renders Personal Lab directory with explicit licenses, no SSN SVG, and zero GitHub API calls', async ({ page }) => {
     const ghApiReqs: string[] = [];
     page.on('request', (req) => {
       if (req.url().includes('api.github.com')) ghApiReqs.push(req.url());
     });
 
     await page.goto('/lab', { waitUntil: 'networkidle' });
-    await expect(page.locator('#protein-net-fallback-svg')).toBeVisible();
-
-    const bridgesBtn = page.locator('[data-ssn-btn="bridges"]');
-    await bridgesBtn.click();
-    await expect(bridgesBtn).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#lab-ssn-stage')).toHaveAttribute('data-active-cluster', 'bridges');
-    await expect(page.locator('#ssn-cluster-status')).toContainText('amber connector nodes');
+    await expect(page.locator('#protein-net-fallback-svg')).toHaveCount(0);
+    await expect(page.locator('canvas')).toHaveCount(0);
 
     const text = await page.locator('main').innerText();
     expect(text).toContain('Apache-2.0');

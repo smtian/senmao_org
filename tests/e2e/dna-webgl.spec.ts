@@ -1,5 +1,9 @@
+import fs from 'node:fs';
 import { test, expect, chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+const localChrome = '/usr/bin/google-chrome';
+const executablePath = fs.existsSync(localChrome) ? localChrome : undefined;
 
 const NON_HOME_ROUTES = ['/research', '/publications', '/blog', '/lab', '/cv', '/contact'];
 
@@ -56,7 +60,7 @@ test.describe('Phase 3 Home 3D B-DNA WebGL Progressive Enhancement', () => {
   test('WebGL-disabled browser degrades gracefully to static inline SVG', async ({ baseURL }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Dedicated Chromium launch test runs once on desktop');
     const browser = await chromium.launch({
-      executablePath: '/usr/bin/google-chrome',
+      ...(executablePath ? { executablePath } : {}),
       args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-webgl', '--disable-3d-apis'],
     });
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -90,7 +94,7 @@ test.describe('Phase 3 Home 3D B-DNA WebGL Progressive Enhancement', () => {
   test('Live Three.js WebGL2 mounts, pauses/resumes, passes axe, and recovers from webglcontextlost', async ({ baseURL }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Dedicated SwiftShader WebGL2 test runs once on desktop');
     const browser = await chromium.launch({
-      executablePath: '/usr/bin/google-chrome',
+      ...(executablePath ? { executablePath } : {}),
       args: [
         '--no-sandbox',
         '--disable-dev-shm-usage',

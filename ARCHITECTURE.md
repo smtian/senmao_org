@@ -1,7 +1,7 @@
 # 技术架构、版本锁定与原型验证（`ARCHITECTURE.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–4 已全部通过 — **Phase 5–8 修订计划待确认**  
+**当前状态：** Phase 0–5 已完成 — **Phase 6–8 待确认**  
 **部署目标：** **Cloudflare Workers Static Assets**（纯静态 `output: 'static'`，零后端脚本）
 
 ---
@@ -182,7 +182,7 @@ senmao_org/
 - **`blog`**：`title`、`description` (`max(180)`)、`pubDate`、`updatedDate?`、`category`、`tags[]`、`hasMath` (`default(false)`)、`draft` (`default(false)`)、`relatedResearchIds[]`、`ogImage?`、**`isSampleFixture`**
 - **`research`**：`title`、`shortTitle?`、`summary`、`status`、`period`、`domains[]`、`order`、`featured`、`collaborators[]`、`funding[]`、`repoUrl?`、`dataUrl?`、`relatedPublicationIds[]`、`relatedToolIds[]`、**`isSampleFixture`**
 - **`publications`**：`title`、`authors[]`（含 `name`/`family?`/`given?`/`isSelf`/`isCoFirst`/`isCorresponding`）、`year`、`month?`、`venue`、`type`、`status`、**`openAccess: z.boolean().default(false)`**、完整结构化 BibTeX 字段（`citationKey?`、`bibtexType?`、`volume?`、`issue?`、`pages?`、`publisher?`、`booktitle?`、`editor?`、`eprint?`、`archivePrefix?`、`issn?`、`isbn?`、`url?`、`doi?`、`rawBibtex?`）、`domains[]`、`takeaway`、`abstract?`、`pdfUrl?`、`preprintUrl?`、`codeUrl?`、`dataUrl?`、`featured`、**`isSampleFixture`**
-- **`lab`（Phase 5 弹性 Schema 规划）**：
+- **`lab`（Phase 5 弹性 Schema，已生效）**：
   - 核心必填：`title`、`tagline`、`category`（`'Website' | 'Scientific Software' | 'Utility' | 'Experiment'`）、`status`（`'Live' | 'Beta' | 'In Development' | 'Local' | 'Concept' | 'Archived'`）、**`isSampleFixture`**
   - 全部可选：`coverImage?`、`coverAlt?`、`screenshots?`（含 `src`/`alt`/`caption?`）、`launchUrl?`、`repoUrl?`、`docsUrl?`、`runtimeType?`、`version?`、`lastUpdated?`、`domains[]`、`tags[]`、`stack[]`、**`license?`（可选，但严禁默认 `MIT`，仅显式填写时展示）**、`paperId?`、`doi?`、`citation?`、`featured`、`order`
 
@@ -216,7 +216,7 @@ senmao_org/
 - **Phase 2** *(已完成)* — 完整纯静态学术 MVP（精简首页 + 全页面 + Zotero 导入 + Playwright E2E）
 - **Phase 3** *(已完成)* — 首页主视觉：头像同源色 3D B-DNA 双螺旋动画（Three.js）
 - **Phase 4** *(已完成)* — `/research` 页面：Ecosystem-to-Genome 双轨视觉叙事（GSAP）
-- **Phase 5** *(待确认)* — **Personal Lab**：重构为个人独立网站、科研软件、实用工具与实验性项目门户（封面/截图、弹性元数据、取消必做 Canvas2D SSN）
+- **Phase 5** *(已完成)* — **Personal Lab**：重构为个人独立网站、科研软件、实用工具与实验性项目门户（封面/截图、弹性元数据、取消必做 Canvas2D SSN）
 - **Phase 6** *(待确认)* — **Real Academic Content**：完善真实个人资料、论文、CV、学术账号、Calendar 配置，删除虚构示例并支持优雅空状态
 - **Phase 7** *(待确认)* — **Visual & UX Refinement**：统一视觉语言、清除开发态文案/阶段编号/占位字样、完善响应式与博客阅读体验
 - **Phase 8** *(待确认)* — **Production Release**：建立强制发布质量检查门禁，完成真实预约、性能、SEO、安全验收并部署至 Cloudflare `senmao.org`

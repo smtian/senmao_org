@@ -122,6 +122,47 @@
     );
 }
 
+/* Lighter feathering for software/website screenshots so UI text stays crisp */
+.media-seamless-screenshot {
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+
+.media-seamless-screenshot > img {
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 92% at 50% 50%,
+    #000 72%,
+    rgba(0, 0, 0, 0.92) 86%,
+    rgba(0, 0, 0, 0.55) 95%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 92% at 50% 50%,
+    #000 72%,
+    rgba(0, 0, 0, 0.92) 86%,
+    rgba(0, 0, 0, 0.55) 95%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+}
+
+.media-seamless-screenshot::after {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(var(--bg-rgb), 0.72) 0%,
+      rgba(var(--bg-rgb), 0) 8%,
+      rgba(var(--bg-rgb), 0) 90%,
+      rgba(var(--bg-rgb), 0.78) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(var(--bg-rgb), 0.65) 0%,
+      rgba(var(--bg-rgb), 0) 6%,
+      rgba(var(--bg-rgb), 0) 94%,
+      rgba(var(--bg-rgb), 0.65) 100%
+    );
+}
+
 /* Gentle color harmonization for the uploaded avatar's outer bark toward neutral Space Black */
 .avatar-grade {
   filter: saturate(0.76) brightness(0.92) contrast(1.06);

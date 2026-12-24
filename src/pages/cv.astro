@@ -148,17 +148,24 @@ const jsonLd = buildBreadcrumbJsonLd([
         <span class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{tools.length} entries</span>
       </div>
       <ul class="space-y-4">
-        {tools.map((tool) => (
-          <li class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
-            <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
-              v{tool.data.version} · {tool.data.license}
-            </span>
-            <div class="sm:col-span-9 space-y-0.5">
-              <p class="text-sm font-medium text-[var(--color-ink)]">{tool.data.title}</p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">{tool.data.tagline}</p>
-            </div>
-          </li>
-        ))}
+        {tools.map((tool) => {
+          const cvMeta = [
+            tool.data.version ? `v${tool.data.version}` : undefined,
+            tool.data.license,
+          ].filter(Boolean);
+          const metaText = cvMeta.length > 0 ? cvMeta.join(' · ') : `${tool.data.category} · ${tool.data.status}`;
+          return (
+            <li class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
+              <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
+                {metaText}
+              </span>
+              <div class="sm:col-span-9 space-y-0.5">
+                <p class="text-sm font-medium text-[var(--color-ink)]">{tool.data.title}</p>
+                <p class="text-xs text-[var(--color-ink-secondary)]">{tool.data.tagline}</p>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </section>
 

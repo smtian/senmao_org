@@ -1,7 +1,7 @@
 # 分阶段实施计划（`TASKS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** **Phase 0–4 已完成 — Phase 5–8 修订计划待确认**  
+**当前状态：** **Phase 0–5 已完成 — Phase 6–8 待确认**  
 **排期原则：** 保留已完成的两项核心科学可视化（`/` 3D B-DNA 与 `/research` 双轨 GSAP），不再增加缺乏实际使用场景的复杂动效，聚焦 **Personal Lab、真实内容入驻、体验精修与强制发布门禁**。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
 
 ---
@@ -71,15 +71,15 @@
 
 ---
 
-## Phase 5 — Personal Lab（个人独立应用与项目门户重构） *(待确认)*
+## Phase 5 — Personal Lab（个人独立应用与项目门户重构） *(已完成)*
 
 *目标：取消必做蛋白质家族 Canvas2D 网络，将 `/lab` 重新定位为本人独立开发的网站、科研软件、实用工具及实验性项目的展示与访问门户。*
 
-- [ ] **P5-01** 重构 `src/content.config.ts` 中 `lab` 集合 Schema：核心必填字段精简为 `title`、`tagline`、`category`（网站 / 科研软件 / 实用工具 / 实验性项目）、`status`（支持未部署状态如 `In Development` / `Local` / `Concept` / `Archived`）、`isSampleFixture`；其余字段（`coverImage`、`coverAlt`、`screenshots`、`launchUrl`、`repoUrl`、`docsUrl`、`runtimeType`、`version`、`lastUpdated`、`domains`、`tags`、`stack`、`license`、`paperId`、`doi`、`citation`）全部改为可选，**且 `license` 仍严禁默认 `MIT`**（允许未部署、非开源与非科研项目）。
-- [ ] **P5-02** 从 `/lab` 移除必做的蛋白质家族网络（Canvas2D SSN 取消，Phase 2 占位组件 `ProteinNetFallback.astro` 同步下线或归档）；支持通过 `astro:assets` 管理项目封面与实际截图，并统一套用 `.media-seamless` 圆角羽化。
-- [ ] **P5-03** 重构 `/lab` 门户页：以项目封面、真实截图预览、简介、上线状态、类别筛选及可选入口（在线地址 / 源码 / 文档）为核心；无在线地址或非开源项目优雅隐藏对应按钮并标注状态，零强制技术栈/主题耦合。
-- [ ] **P5-04** 重构 `/lab/[id]` 详情页：支持多图截图画廊（`.media-seamless`）、按存在条件渲染的元信息区（版本、显式协议、技术栈、伴随论文/DOI/引用）、正文说明与可选 `<tool>.senmao.org` 子域名说明。
-- [ ] **P5-05** 同步更新首页 `04 / Lab` 预览行、`tests/e2e/` 测试（覆盖未部署、无源码、无协议、非科研项目与带封面/截图项目）与 `AGENTS.md` 维护指南；保留独立子域名接入文档，不强制统一技术栈或视觉主题。
+- [x] **P5-01** 重构 `src/content.config.ts` 中 `lab` 集合 Schema：核心必填字段精简为 `title`、`tagline`、`category`（网站 / 科研软件 / 实用工具 / 实验性项目）、`status`（支持未部署状态如 `In Development` / `Local` / `Concept` / `Archived`）、`isSampleFixture`；其余字段（`coverImage`、`coverAlt`、`screenshots`、`launchUrl`、`repoUrl`、`docsUrl`、`runtimeType`、`version`、`lastUpdated`、`domains`、`tags`、`stack`、`license`、`paperId`、`doi`、`citation`）全部改为可选，**且 `license` 仍严禁默认 `MIT`**（允许未部署、非开源与非科研项目）。
+- [x] **P5-02** 从 `/lab` 移除必做的蛋白质家族网络（Canvas2D SSN 取消，Phase 2 占位组件 `ProteinNetFallback.astro` 同步下线或归档）；支持通过 `astro:assets` 管理项目封面与实际截图，并统一套用 `.media-seamless` 圆角羽化。
+- [x] **P5-03** 重构 `/lab` 门户页：以项目封面、真实截图预览、简介、上线状态、类别筛选及可选入口（在线地址 / 源码 / 文档）为核心；无在线地址或非开源项目优雅隐藏对应按钮并标注状态，零强制技术栈/主题耦合。
+- [x] **P5-04** 重构 `/lab/[id]` 详情页：支持多图截图画廊（`.media-seamless`）、按存在条件渲染的元信息区（版本、显式协议、技术栈、伴随论文/DOI/引用）、正文说明与可选 `<tool>.senmao.org` 子域名说明。
+- [x] **P5-05** 同步更新首页 `04 / Lab` 预览行、`tests/e2e/` 测试（覆盖未部署、无源码、无协议、非科研项目与带封面/截图项目）与 `AGENTS.md` 维护指南；保留独立子域名接入文档，不强制统一技术栈或视觉主题。
 
 **退出条件：** `/lab` 零 Canvas2D SSN、零 WebGL、零 GSAP、零运行时 GitHub API 请求；覆盖已部署/未部署、开源/非开源、科研/非科研及带截图项目，通过 `astro check`、`tsc`、`build` 与 Playwright + axe-core WCAG 2.2 AA。
 

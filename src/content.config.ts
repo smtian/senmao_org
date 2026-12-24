@@ -103,26 +103,54 @@ const publications = defineCollection({
 
 const lab = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/lab' }),
-  schema: z.object({
-    title: z.string(),
-    tagline: z.string(),
-    status: z.enum(['Active', 'Beta', 'Prototype', 'Archived']),
-    runtimeType: z.enum(['Client-Side / WebAssembly', 'Static SPA', 'External Compute', 'CLI / Library']),
-    version: z.string(),
-    lastUpdated: z.coerce.date(),
-    launchUrl: z.url(),
-    repoUrl: z.url(),
-    docsUrl: z.url().optional(),
-    domains: z.array(z.string()).min(1),
-    // Required license — never implicitly default to MIT
-    license: z.string().min(1),
-    paperId: z.string().optional(),
-    doi: z.string().optional(),
-    citation: z.string().optional(),
-    featured: z.boolean().default(false),
-    order: z.number().int().default(100),
-    isSampleFixture: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      // Core required fields for Personal Lab portal
+      title: z.string(),
+      tagline: z.string(),
+      category: z.enum(['Website', 'Scientific Software', 'Utility', 'Experiment']),
+      status: z.enum(['Live', 'Beta', 'In Development', 'Local', 'Concept', 'Archived']),
+      isSampleFixture: z.boolean().default(false),
+      // Optional visual media (astro:assets)
+      coverImage: image().optional(),
+      coverAlt: z.string().optional(),
+      screenshots: z
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string().optional(),
+          })
+        )
+        .default([]),
+      // Optional links & runtime metadata (supports undeployed, private, and non-scientific projects)
+      launchUrl: z.url().optional(),
+      repoUrl: z.url().optional(),
+      docsUrl: z.url().optional(),
+      runtimeType: z
+        .enum([
+          'Web App',
+          'Static Site',
+          'Client-Side / WebAssembly',
+          'Static SPA',
+          'External Compute',
+          'CLI / Library',
+          'Local Script',
+        ])
+        .optional(),
+      version: z.string().optional(),
+      lastUpdated: z.coerce.date().optional(),
+      domains: z.array(z.string()).default([]),
+      tags: z.array(z.string()).default([]),
+      stack: z.array(z.string()).default([]),
+      // Optional license — NEVER implicitly default to MIT
+      license: z.string().min(1).optional(),
+      paperId: z.string().optional(),
+      doi: z.string().optional(),
+      citation: z.string().optional(),
+      featured: z.boolean().default(false),
+      order: z.number().int().default(100),
+    }),
 });
 
 export const collections = { blog, research, publications, lab };

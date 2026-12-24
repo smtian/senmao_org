@@ -1,7 +1,7 @@
 # 产品需求文档（`PRD.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–4 已完成（方案二 v3：Pure Space Black + 3D B-DNA + `/research` 双轨 GSAP）— **Phase 5–8 修订计划待确认**  
+**当前状态：** Phase 0–5 已完成（方案二 v3：Pure Space Black + 3D B-DNA + `/research` 双轨 GSAP + Personal Lab 门户）— **Phase 6–8 待确认**  
 **最后更新：** 2026-12-24  
 **架构模式：** Static-First、零后端、长期可维护学术 Web Hub
 

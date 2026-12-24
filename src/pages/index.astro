@@ -246,52 +246,65 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
     </div>
   </section>
 
-  <!-- 04 / LAB TOOLS -->
+  <!-- 04 / PERSONAL LAB -->
   <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-14 sm:py-18">
     <div class="mx-auto max-w-6xl space-y-6">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div class="space-y-1.5">
           <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-accent)]">04 / Lab</p>
           <h2 class="font-display text-2xl sm:text-[1.75rem] font-light tracking-[-0.025em]">
-            独立部署的科研工具
+            Personal Lab · 应用与项目
           </h2>
         </div>
         <a href="/lab" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
-          All Tools →
+          All Projects →
         </a>
       </div>
       <div class="border-t border-[var(--color-rule)]">
-        {featuredTools.map((tool) => (
-          <div class="grid gap-3 border-b border-[var(--color-rule)] py-5 sm:grid-cols-12 items-center">
-            <div class="sm:col-span-3">
-              <a
-                href={`/lab/${tool.id}`}
-                class="font-display text-lg font-normal text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
-              >
-                {tool.data.title}
-              </a>
-              <p class="font-mono text-[11px] text-[var(--color-ink-muted)] tabular-nums">
-                v{tool.data.version} · {tool.data.license}
+        {featuredTools.map((tool) => {
+          const subtitleParts = [
+            tool.data.category,
+            tool.data.version ? `v${tool.data.version}` : undefined,
+            tool.data.license,
+          ].filter(Boolean);
+          return (
+            <div class="grid gap-3 border-b border-[var(--color-rule)] py-5 sm:grid-cols-12 items-center">
+              <div class="sm:col-span-3">
+                <a
+                  href={`/lab/${tool.id}`}
+                  class="font-display text-lg font-normal text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
+                >
+                  {tool.data.title}
+                </a>
+                <p class="font-mono text-[11px] text-[var(--color-ink-muted)] tabular-nums">
+                  {subtitleParts.join(' · ')}
+                </p>
+              </div>
+              <p class="sm:col-span-6 text-sm font-light text-[var(--color-ink-secondary)]">
+                {tool.data.tagline}
               </p>
+              <div class="sm:col-span-3 flex sm:justify-end items-center gap-4 font-mono text-xs">
+                <a href={`/lab/${tool.id}`} class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]">
+                  Details
+                </a>
+                {tool.data.launchUrl ? (
+                  <a
+                    href={tool.data.launchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline"
+                  >
+                    Launch ↗
+                  </a>
+                ) : (
+                  <span class="inline-flex min-h-[44px] items-center text-[var(--color-ink-muted)]">
+                    {tool.data.status}
+                  </span>
+                )}
+              </div>
             </div>
-            <p class="sm:col-span-6 text-sm font-light text-[var(--color-ink-secondary)]">
-              {tool.data.tagline}
-            </p>
-            <div class="sm:col-span-3 flex sm:justify-end items-center gap-4 font-mono text-xs">
-              <a href={`/lab/${tool.id}`} class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]">
-                Details
-              </a>
-              <a
-                href={tool.data.launchUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline"
-              >
-                Launch ↗
-              </a>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>

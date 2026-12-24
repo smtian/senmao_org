@@ -83,26 +83,35 @@ export function buildBlogPostingJsonLd(
   };
 }
 
+const LAB_CATEGORY_SCHEMA_MAP: Record<CollectionEntry<'lab'>['data']['category'], string> = {
+  Website: 'WebApplication',
+  'Scientific Software': 'ScientificApplication',
+  Utility: 'UtilitiesApplication',
+  Experiment: 'DeveloperApplication',
+};
+
 export function buildSoftwareApplicationJsonLd(
   tool: CollectionEntry<'lab'>['data'],
   pageUrl: string
 ): Record<string, unknown> {
+  const keywords = [...tool.domains, ...tool.tags, ...tool.stack];
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: tool.title,
     description: tool.tagline,
-    applicationCategory: 'ScientificApplication',
+    applicationCategory: LAB_CATEGORY_SCHEMA_MAP[tool.category],
     softwareVersion: tool.version,
     license: tool.license,
-    url: tool.launchUrl,
+    url: tool.launchUrl ?? pageUrl,
     codeRepository: tool.repoUrl,
-    sameAs: pageUrl,
+    sameAs: tool.launchUrl ? pageUrl : undefined,
     author: {
       '@type': 'Person',
       name: siteConfig.authorName,
       url: siteConfig.siteUrl,
     },
-    dateModified: tool.lastUpdated.toISOString(),
+    dateModified: tool.lastUpdated ? tool.lastUpdated.toISOString() : undefined,
+    keywords: keywords.length > 0 ? keywords.join(', ') : undefined,
   };
 }

@@ -1,7 +1,17 @@
 ---
 title: "SSN Viewer (Sample)"
 tagline: "Browser-local sequence similarity network explorer for inspecting homology clusters and multidomain bridge nodes."
-status: "Active"
+category: "Scientific Software"
+status: "Live"
+coverImage: "../../assets/lab/sample-ssn-viewer-cover.png"
+coverAlt: "Sample dark-mode sequence similarity network preview showing four homology clusters linked by amber bridge nodes."
+screenshots:
+  - src: "../../assets/lab/sample-ssn-viewer-cover.png"
+    alt: "Cluster topology canvas view of SSN Viewer."
+    caption: "Cluster topology and multidomain bridge node overview (sample fixture)."
+  - src: "../../assets/lab/sample-ssn-viewer-detail.png"
+    alt: "Cluster summary table and alignment bit-score distribution view."
+    caption: "Synchronized table inspection and score distribution histogram (sample fixture)."
 runtimeType: "Client-Side / WebAssembly"
 version: "0.4.0-sample"
 lastUpdated: 2026-03-28
@@ -11,6 +21,12 @@ docsUrl: "https://ssn-sample.senmao.org/docs"
 domains:
   - protein-families
   - bioinformatics
+tags:
+  - ssn
+  - homology
+stack:
+  - TypeScript
+  - WebAssembly
 license: "Apache-2.0"
 paperId: "sample-2026-protein-ssn-atlas"
 doi: "10.0000/sample.2026.001"
@@ -20,7 +36,7 @@ order: 1
 isSampleFixture: true
 ---
 
-> **Sample Fixture Notice:** Synthetic Lab tool entry (`isSampleFixture: true`). The subdomain `ssn-sample.senmao.org` is a placeholder illustrating subdomain federation with explicit `Apache-2.0` licensing.
+> **Sample Fixture Notice:** Synthetic Lab project entry (`isSampleFixture: true`). The subdomain `ssn-sample.senmao.org` is a placeholder illustrating optional subdomain federation with explicit `Apache-2.0` licensing.
 
 ## Overview
 
@@ -30,4 +46,4 @@ Designed as an independently deployed static/WebAssembly application so heavy gr
 
 - Zero server uploads: process precomputed edge lists locally in memory.
 - Keyboard-navigable cluster inspection synchronized with summary tables.
-- Optional visual alignment by importing `https://senmao.org/shared/tokens.css`.
+- Independent stack and styling; optionally references `https://senmao.org/shared/tokens.css` when desired.
