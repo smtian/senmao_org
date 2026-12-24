@@ -1,8 +1,8 @@
 # 分阶段实施计划（`TASKS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** **Phase 0–4 已全部完成，待确认启动 Phase 5（`/lab` Canvas2D 蛋白质家族网络与子域名共享 Tokens）**  
-**排期原则：** **MVP 优先** — 先交付结构完整、可部署、经过 Playwright 验证的纯静态站点，再逐步叠加三大科学可视化。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
+**当前状态：** **Phase 0–4 已完成 — Phase 5–8 修订计划待确认**  
+**排期原则：** 保留已完成的两项核心科学可视化（`/` 3D B-DNA 与 `/research` 双轨 GSAP），不再增加缺乏实际使用场景的复杂动效，聚焦 **Personal Lab、真实内容入驻、体验精修与强制发布门禁**。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
 
 ---
 
@@ -71,31 +71,62 @@
 
 ---
 
-## Phase 5 — `/lab` 页面：动态蛋白质家族网络与子域名视觉契约
+## Phase 5 — Personal Lab（个人独立应用与项目门户重构） *(待确认)*
 
-*目标：在工具门户引入包裹于 `.media-seamless` 的交互式序列相似性网络并输出独立工具共享 Tokens。*
+*目标：取消必做蛋白质家族 Canvas2D 网络，将 `/lab` 重新定位为本人独立开发的网站、科研软件、实用工具及实验性项目的展示与访问门户。*
 
-- [ ] **P5-01** 准备确定性预计算图数据 `src/data/protein-network.json`（`55–75` 节点、`100–135` 边、暖琥珀多结构域桥接节点）。
-- [ ] **P5-02** 实现 `src/visualizations/protein-network.ts`（DPR 缩放 Canvas2D、微幅呼吸漂移、悬停/点击集群隔离）并与键盘可访问 DOM 按钮及 `aria-live="polite"` 面板双向同步。
-- [ ] **P5-03** 核验 `public/shared/tokens.css` CORS 响应头并补齐 `<tool>.senmao.org` CNAME 接入指引。
+- [ ] **P5-01** 重构 `src/content.config.ts` 中 `lab` 集合 Schema：核心必填字段精简为 `title`、`tagline`、`category`（网站 / 科研软件 / 实用工具 / 实验性项目）、`status`（支持未部署状态如 `In Development` / `Local` / `Concept` / `Archived`）、`isSampleFixture`；其余字段（`coverImage`、`coverAlt`、`screenshots`、`launchUrl`、`repoUrl`、`docsUrl`、`runtimeType`、`version`、`lastUpdated`、`domains`、`tags`、`stack`、`license`、`paperId`、`doi`、`citation`）全部改为可选，**且 `license` 仍严禁默认 `MIT`**（允许未部署、非开源与非科研项目）。
+- [ ] **P5-02** 从 `/lab` 移除必做的蛋白质家族网络（Canvas2D SSN 取消，Phase 2 占位组件 `ProteinNetFallback.astro` 同步下线或归档）；支持通过 `astro:assets` 管理项目封面与实际截图，并统一套用 `.media-seamless` 圆角羽化。
+- [ ] **P5-03** 重构 `/lab` 门户页：以项目封面、真实截图预览、简介、上线状态、类别筛选及可选入口（在线地址 / 源码 / 文档）为核心；无在线地址或非开源项目优雅隐藏对应按钮并标注状态，零强制技术栈/主题耦合。
+- [ ] **P5-04** 重构 `/lab/[id]` 详情页：支持多图截图画廊（`.media-seamless`）、按存在条件渲染的元信息区（版本、显式协议、技术栈、伴随论文/DOI/引用）、正文说明与可选 `<tool>.senmao.org` 子域名说明。
+- [ ] **P5-05** 同步更新首页 `04 / Lab` 预览行、`tests/e2e/` 测试（覆盖未部署、无源码、无协议、非科研项目与带封面/截图项目）与 `AGENTS.md` 维护指南；保留独立子域名接入文档，不强制统一技术栈或视觉主题。
 
-**退出条件：** Canvas2D 网络支持完整键盘操作与减弱动效静止模式；`/lab` 零 WebGL、零 GSAP、零运行时 GitHub API 请求。
+**退出条件：** `/lab` 零 Canvas2D SSN、零 WebGL、零 GSAP、零运行时 GitHub API 请求；覆盖已部署/未部署、开源/非开源、科研/非科研及带截图项目，通过 `astro check`、`tsc`、`build` 与 Playwright + axe-core WCAG 2.2 AA。
 
 ---
 
-## Phase 6 — 真实数据清零 Fixture、全面加固与生产发布
+## Phase 6 — Real Academic Content（真实学术内容入驻与 Fixture 清零） *(待确认)*
 
-*目标：完成真实学术资料替换、在线实链复测并正式上线 `senmao.org`。*
+*目标：仅基于作者提供并确认可公开的真实资料完善全站内容，彻底删除虚构示例数据，并为未填充栏目设计体面的空状态。*
 
-- [ ] **P6-01** 使用 Zotero `.bib` 导入真实论文，替换所有 `isSampleFixture: true` / `isSampleProfile: true` 示例、真实开源协议与手动 `public/cv/cv.pdf`；运行 `STRICT_NO_FIXTURES=true pnpm check:fixtures` 确认归零。
-- [ ] **P6-02** 使用真实 Google Calendar Appointment URL 在线复测 iframe 渲染与 CSP 兼容性。
-- [ ] **P6-03** 全站执行 Lighthouse（桌面 + 移动）与全量 Playwright + `@axe-core/playwright` 回归测试。
-- [ ] **P6-04** 校验 JSON-LD、Highwire/Scholar Meta、OpenGraph、`sitemap-index.xml`、`robots.txt` 与 `/rss.xml`。
-- [ ] **P6-05** 连接 `smtian/senmao_org` 至 Cloudflare Workers Builds，绑定自定义域名 `senmao.org`，核验 HTTPS、响应头与 `404` 行为，并打 `v1.0.0` Tag。
+- [ ] **P6-01** 更新 `src/config/site.ts` 真实身份信息（全名、职位/身份、所属机构、时区、个人简介、Email、ORCID、Google Scholar、GitHub、真实 Google Calendar Appointment URL），并将 `isSampleProfile` 设为 `false`。
+- [ ] **P6-02** 入驻作者确认可公开的研究项目（`src/content/research/`）、博客文章（`src/content/blog/`）与真实 Personal Lab 项目及实际封面/截图（`src/content/lab/`、`src/assets/lab/`）。
+- [ ] **P6-03** 使用 `pnpm import:bib` 从真实 Zotero / Better BibTeX `.bib` 文件导入论文至 `src/content/publications/`，逐条核对 `takeaway`、`domains`、作者角色与 `openAccess`（保持默认 `false`）。
+- [ ] **P6-04** 填写真实 `src/data/cv.yaml`（严格核验后公开）并替换手动维护的 `public/cv/cv.pdf` 与更新日期。
+- [ ] **P6-05** 彻底删除全部 `isSampleFixture: true` 示例文件；为尚未填充或暂时为空的栏目（如暂无博客、暂无某类项目或暂无论文）设计简洁克制的正式空状态；运行 `STRICT_NO_FIXTURES=true pnpm check:fixtures` 确认归零。
+
+**退出条件：** 全站零虚构履历/论文/占位示例，`pnpm check:prod` 退出码为 `0`；空栏目均展示清晰友好的自然空状态，无报错或破损布局。
+
+---
+
+## Phase 7 — Visual & UX Refinement（视觉统一、去开发态文案与阅读体验） *(待确认)*
+
+*目标：以最终真实内容审视全站细节，统一 Premium Scientific Minimalism 语言并彻底清除面向开发者的内部文字。*
+
+- [ ] **P7-01** 全站视觉一致性走查：校准 Pure Space Black 留白、字号层级、分割线节奏、`.media-seamless` 圆角羽化效果、空状态样式与 `/cv` 白底打印排版。
+- [ ] **P7-02** 彻底清除面向用户的页面中所有开发者技术说明、阶段编号（`Phase X`）以及测试/占位提示文字（如 `isSampleFixture`、`openAccess 默认 false`、`SAMPLE` 徽章、内部技术栈说明等）。
+- [ ] **P7-03** 平衡动效与内容主体：保留 `/` 3D B-DNA 与 `/research` 双轨 GSAP 动画，优化首屏与关键板块视觉重心，突出真实个人身份、科研项目与 Personal Lab 应用入口。
+- [ ] **P7-04** 精细打磨桌面端 / 平板 / 移动端响应式体验与博客阅读体验（行宽、标题间距、公式横向滚动、代码块复制按钮、图注、脚注与 ToC 导航）。
+
+**退出条件：** 全站公开文案零开发态术语与阶段编号；桌面/平板/移动三端与深色/打印两套媒介均呈现完整一致的学术个人品牌质感。
+
+---
+
+## Phase 8 — Production Release（强制发布门禁与 Cloudflare 上线） *(待确认)*
+
+*目标：建立可重复执行的正式发布质量门禁，完成真实预约、性能、SEO、安全验证并部署至 `senmao.org`。*
+
+- [ ] **P8-01** 建立正式发布前强制质量检查脚本（如 `pnpm check:release`）并接入 CI/发布检查：串联 `astro check`、`tsc --noEmit`、`STRICT_NO_FIXTURES=true pnpm check:fixtures`、开发态文案/阶段编号泄漏扫描、静态构建与 JS/CSS 体积预算校验、以及 Playwright + `@axe-core/playwright` 全量测试。
+- [ ] **P8-02** 使用真实 Google Calendar Appointment Scheduling URL 进行在线实链复测，确认点击前零请求、点击后在 `frame-src https://calendar.google.com` 下正常渲染且无 CSP 违规。
+- [ ] **P8-03** 全站执行 Lighthouse 性能/无障碍/最佳实践/SEO 审计（桌面 + 移动），核验 CLS / INP / LCP 与分包隔离（Three.js 仅 `/`，GSAP 仅 `/research` 桌面端）。
+- [ ] **P8-04** 校验 SEO 与安全响应头：JSON-LD（`Person`、`ScholarlyArticle`、`BlogPosting`、`SoftwareApplication`）、Highwire/OpenGraph Meta、`sitemap-index.xml`、`robots.txt`、`/rss.xml`、严格 CSP 与缓存策略。
+- [ ] **P8-05** 连接 `smtian/senmao_org` 至 Cloudflare Workers Static Assets 生产构建，绑定自定义域名 `senmao.org`（及按需配置独立项目子域名 CNAME），在线核验 HTTPS、响应头、真实 HTTP `404` 页面及下载 `/cv/cv.pdf`，最后打 `v1.0.0` Tag。
+
+**退出条件：** `pnpm check:release` 全绿，真实预约、SEO、安全与 Lighthouse 达标，`https://senmao.org` 正式稳定上线。
 
 ---
 
 ## Post-v1 可选演进（不在本轮范围内）
 - 按需评估将 CV PDF 升级为 CI Typst 自动编译；
-- 视需要为独立工具子域名建立统一模板；
+- 仅在未来确有实际研究展示需求时，以独立子域名应用形式构建交互式蛋白质家族网络或专用可视化；
 - 如需可基于现有语义变量扩展浅色阅读模式。

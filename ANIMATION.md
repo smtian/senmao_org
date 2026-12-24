@@ -1,22 +1,22 @@
 # 科学可视化与动效规范（`ANIMATION.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–4 已完成（首页 3D B-DNA Three.js 与 `/research` 桌面端 GSAP ScrollTrigger 均已验证；待启动 Phase 5 `/lab` Canvas2D SSN）  
-**渲染分工：** **`/` 仅 B-DNA（唯一 WebGL）** · **`/research` 双轨叙事（GSAP）** · **`/lab` 蛋白质网络（Canvas2D）**
+**当前状态：** Phase 0–4 已完成（首页 3D B-DNA Three.js 与 `/research` 桌面端 GSAP ScrollTrigger 均已验证；**Phase 5 已取消必做 `/lab` Canvas2D SSN**）  
+**渲染分工：** **`/` 仅 B-DNA（唯一 WebGL，已完成）** · **`/research` 双轨叙事（GSAP，已完成）** · **`/lab` 零动画库（Personal Lab 门户）**
 
 ---
 
 ## 1. 动效哲学与页面职责分配
 
-站内动效仅服务于**科学表达、个人品牌辨识度与克制的生命呼吸**，严禁霓虹炫技与滚动劫持。三大可视化按页面职责解耦：
+站内动效仅服务于**科学表达、个人品牌辨识度与克制的生命呼吸**，严禁霓虹炫技、滚动劫持或缺乏实际使用场景的装饰性复杂可视化。全站保留并已完成两项核心可视化：
 
 | 页面路由 | 可视化模块 | 渲染技术 | WebGL 上下文 | 静态降级 |
 | :--- | :--- | :--- | :---: | :--- |
-| **`/`（精简首页）** | **头像同源色半透明 3D B-DNA 双螺旋与伴生菌丝/孢子** | **Three.js 0.188.0**（Phase 3 懒加载） | **1（全站上限）** | `DnaFallback.astro` 内联 SVG |
-| **`/research`** | **Ecosystem-to-Genome 双轨视觉叙事** | **GSAP 3.15.1 + ScrollTrigger**（Phase 4 仅桌面 `>= 1024px`）+ 分层 SVG | 0 | `EcoScalePlates.astro` 4 组静态图板 |
-| **`/lab`** | **动态蛋白质家族网络（SSN Explorer）** | **DPR 缩放 Canvas2D**（Phase 5，包裹 `.media-seamless` 圆角面板）+ DOM 按钮 | 0 | `ProteinNetFallback.astro` 内联 SVG |
+| **`/`（精简首页）** | **头像同源色半透明 3D B-DNA 双螺旋与伴生菌丝/孢子** | **Three.js 0.188.0**（Phase 3 已完成，懒加载） | **1（全站上限）** | `DnaFallback.astro` 内联 SVG |
+| **`/research`** | **Ecosystem-to-Genome 双轨视觉叙事** | **GSAP 3.15.1 + ScrollTrigger**（Phase 4 已完成，仅桌面 `>= 1024px`）+ 分层 SVG | 0 | `EcoScalePlates.astro` 4 组静态图板 |
+| **`/lab`** | *无必做动画*（回归 Personal Lab 封面/截图展示） | 纯静态 HTML/CSS + `astro:assets` 图片优化 | 0 | — |
 
-> **硬性约束**：`/` 不引入 GSAP 与 SSN；`/research` 与 `/lab` 绝不引入 Three.js；`/publications`、`/blog`、`/cv`、`/contact` 保持零动画库开销。
+> **硬性约束**：`/` 不引入 GSAP；`/research` 绝不引入 Three.js；`/lab`、`/publications`、`/blog`、`/cv`、`/contact` 保持**零动画库开销**。
 
 ---
 
@@ -39,9 +39,7 @@ flowchart LR
     CheckType -- "/research 双轨叙事" --> CheckBP{"视口 >= 1024px?"}
     CheckBP -- "否" --> StaticPlates["移动端堆叠静态图板 (无 Pinning)"]
     CheckBP -- "是" --> LazyGSAP["动态 import gsap + ScrollTrigger matchMedia"]
-    CheckType -- "/lab 蛋白质网络" --> Canvas2D["挂载 Canvas2D + 键盘集群筛选按钮"]
     LazyThree --> Lifecycle["IntersectionObserver + visibilitychange 启停"]
-    Canvas2D --> Lifecycle
     LazyThree -- "webglcontextlost" --> Static
 ```
 
@@ -53,7 +51,7 @@ flowchart LR
 
 ---
 
-## 3. 可视化一：首页 3D B-DNA 双螺旋与菌丝/孢子（Phase 3）
+## 3. 可视化一：首页 3D B-DNA 双螺旋与菌丝/孢子（Phase 3 已完成）
 
 - **位置**：仅限 `/` 首页 Hero 右侧。
 - **科学几何准确性**：
@@ -70,7 +68,7 @@ flowchart LR
 
 ---
 
-## 4. 可视化二：`/research` Ecosystem-to-Genome 双轨视觉叙事（Phase 4）
+## 4. 可视化二：`/research` Ecosystem-to-Genome 双轨视觉叙事（Phase 4 已完成）
 
 ### 4.1 科学修正：严格区分物理空间尺度与计算生物学分析流程
 
@@ -81,7 +79,7 @@ flowchart LR
 | **01** | **生态系统与生境（Biome & Habitat）**<br>`10⁴ m – 10⁰ m` · 地形等高线与环境梯度 | **环境采样与生态元数据建模**<br>`Samples & Metadata` · 采样点理化因子与生态位映射 |
 | **02** | **微生物群落与单细胞（Community & Cell）**<br>`10⁻⁴ m – 10⁻⁶ m` · 杆/球/丝状菌及微环境生态位 | **宏基因组测序与序列组装**<br>`bp → kb → Mb`（信息长度）· `Reads → Contigs → MAGs` |
 | **03** | **核酸大分子与基因组构象（Genomic Macromolecule）**<br>`10⁻⁸ m – 10⁻⁹ m` · 如 ~2 nm B-DNA 双螺旋与区段 | **基因预测与同源建模**<br>`aa → Domain → Family` · `ORFs → Clustering → Profile HMM` |
-| **04** | **蛋白质结构域与催化位点（Domain & Active Site）**<br>`10⁻⁹ m – 10⁻¹⁰ m` · 1–5 nm 结构域至 Å 级残基 | **蛋白质家族演化与功能推断**<br>`SSN / Phylogeny / Niche` · 衔接至 `/lab` 蛋白质家族网络 |
+| **04** | **蛋白质结构域与催化位点（Domain & Active Site）**<br>`10⁻⁹ m – 10⁻¹⁰ m` · 1–5 nm 结构域至 Å 级残基 | **蛋白质家族演化与功能推断**<br>`SSN / Phylogeny / Niche` · 衔接至 `/lab` 独立科研软件与工具 |
 
 ### 4.2 视觉与编排
 - 采用 `#08090B` / `#111216` 底面、`#A6D8DC`（物理轨道标）与 `#DEC088`（计算轨道标），所有图版容器统一套用 `.media-seamless` 圆角无痕融合。
@@ -90,11 +88,11 @@ flowchart LR
 
 ---
 
-## 5. 可视化三：`/lab` 动态蛋白质家族网络（Phase 5）
+## 5. 架构调整记录：取消必做 `/lab` Canvas2D 蛋白质家族网络
 
-- 使用确定性预计算图数据 `src/data/protein-network.json`（`55–75` 节点、`100–135` 边、`4–5` 个主同源簇与 `3–5` 个跨家族桥接节点）。
-- DPR 缩放 Canvas2D 渲染在 `#111216` **`.media-seamless` 圆角羽化面板**内：细边 `rgba(230,236,240,0.22)`，主簇节点 `#DCECE5` / `#A6D8DC` / `#9CB5AB`，多结构域桥接节点 `#DEC088`。
-- 微幅谐波呼吸漂移（`±2.5 px`，周期 `8–14 s`）；悬停/点击集群高亮并联动真实 DOM 按钮（`aria-pressed`）与 `aria-live="polite"` 面板。减弱动效下静止但保留即时筛选；无 JS 时展示 `ProteinNetFallback.astro` SVG。
+- 经重新规划，**`/lab` 不再强制构建 Canvas2D 蛋白质家族网络（SSN）**，也不再维护 `src/data/protein-network.json` 与 `src/visualizations/protein-network.ts`。
+- Phase 5 将 `/lab` 聚焦于 **Personal Lab**（真实网站、科研软件、实用工具及实验性项目的封面、截图与访问入口）。Phase 2 阶段遗留的占位组件 `ProteinNetFallback.astro` 将在 Phase 5 下线或归档。
+- 若未来出现真实的蛋白质网络研究展示需求，可在 Post-v1 以独立子域名应用形式开发并接入 Personal Lab。
 
 ---
 
@@ -116,7 +114,7 @@ flowchart LR
 | :--- | :---: | :---: | :---: | :--- |
 | **`/` 3D B-DNA** | `<= 165 KB` | `60 fps` 桌面 / `>= 30 fps` 移动 | Phase 3 已验证 **`137.42 KB gz`**（入口 `2.64 KB gz`） | `.destroy()` 释放 GL 上下文与监听 |
 | **`/research` 双轨 GSAP** | `<= 46 KB` gz（`~39.2 KB` br，仅桌面） | `60 fps` scrub | Phase 4 已验证 `gsap@3.15.1` + `ScrollTrigger` 实测 **`43.46 KB gz` / `39.19 KB br`**（移动端与其余路由 `0 B`） | `mm.revert()` 清除 ScrollTrigger |
-| **`/lab` Canvas2D SSN** | `<= 10 KB`（含 JSON） | `60 fps` | Phase 5 开发并验证 | 无 RAF 泄漏、断开 ResizeObserver |
+| **`/lab` Personal Lab** | `0 B`（无动画库） | — | Phase 5 重构为轻量图片/元信息展示 | 零 WebGL / 零 GSAP / 零 Canvas 依赖 |
 
 必备 Playwright 场景：桌面 `1440px` + 移动 `390px`、零 CSP 违规、无横向溢出、单 `<h1>`、`prefers-reduced-motion` 静止降级、手动暂停持久化、WebGL 禁用回退 SVG、`@axe-core/playwright` WCAG 2.2 AA 零违规。
 
@@ -128,4 +126,4 @@ flowchart LR
 - 锁定版本与构建架构：[`ARCHITECTURE.md`](./ARCHITECTURE.md)
 - 产品功能分配与无障碍指标：[`PRD.md`](./PRD.md)
 - 开发期强制约束：[`AGENTS.md`](./AGENTS.md)
-- 分阶段任务清单：[`TASKS.md`](./TASKS.md)
+- Phase 0–8 分阶段任务清单：[`TASKS.md`](./TASKS.md)
