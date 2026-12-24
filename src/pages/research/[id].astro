@@ -1,0 +1,141 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+import { formatAuthorList } from '../../lib/bibtex';
+import { siteConfig } from '../../config/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('research');
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const allPubs = await getCollection('publications');
+const relatedPubs = allPubs.filter((p) => entry.data.relatedPublicationIds.includes(p.id));
+
+const allTools = await getCollection('lab');
+const relatedTools = allTools.filter((t) => entry.data.relatedToolIds.includes(t.id));
+
+const jsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', url: siteConfig.siteUrl },
+  { name: 'Research', url: `${siteConfig.siteUrl}/research` },
+  { name: entry.data.shortTitle ?? entry.data.title, url: `${siteConfig.siteUrl}/research/${entry.id}` },
+]);
+---
+<BaseLayout
+  title={entry.data.shortTitle ?? entry.data.title}
+  description={entry.data.summary}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20 space-y-12">
+    <header class="space-y-5 border-b border-[var(--color-rule)] pb-8">
+      <a href="/research" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]">
+        ← Back to Research
+      </a>
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+        <span class="rounded-full border border-[var(--color-accent)]/40 px-3 py-0.5 text-[var(--color-accent)]">
+          {entry.data.status}
+        </span>
+        <span class="text-[var(--color-ink-muted)] tabular-nums">{entry.data.period}</span>
+        {entry.data.isSampleFixture && (
+          <span class="rounded-full border border-[var(--color-amber)]/40 px-3 py-0.5 text-[var(--color-amber)]">
+            SAMPLE FIXTURE
+          </span>
+        )}
+      </div>
+      <h1 class="font-display text-[clamp(1.85rem,3.6vw,2.75rem)] font-light leading-[1.15] tracking-[-0.03em]">
+        {entry.data.title}
+      </h1>
+      <p class="max-w-[65ch] text-[16px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        {entry.data.summary}
+      </p>
+
+      <dl class="grid gap-5 border-t border-[var(--color-rule)] pt-5 sm:grid-cols-2 text-xs">
+        <div>
+          <dt class="font-mono text-[var(--color-ink-muted)] mb-1">Domains</dt>
+          <dd class="font-mono text-[var(--color-ink)]">{entry.data.domains.join(' · ')}</dd>
+        </div>
+        {(entry.data.repoUrl || entry.data.dataUrl) && (
+          <div>
+            <dt class="font-mono text-[var(--color-ink-muted)] mb-1">Resources</dt>
+            <dd class="flex flex-wrap gap-4 font-mono">
+              {entry.data.repoUrl && (
+                <a href={entry.data.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">
+                  Repository ↗
+                </a>
+              )}
+              {entry.data.dataUrl && (
+                <a href={entry.data.dataUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">
+                  Dataset ↗
+                </a>
+              )}
+            </dd>
+          </div>
+        )}
+        {entry.data.collaborators.length > 0 && (
+          <div>
+            <dt class="font-mono text-[var(--color-ink-muted)] mb-1">Collaborators</dt>
+            <dd class="text-[var(--color-ink-secondary)]">{entry.data.collaborators.join(', ')}</dd>
+          </div>
+        )}
+        {entry.data.funding.length > 0 && (
+          <div>
+            <dt class="font-mono text-[var(--color-ink-muted)] mb-1">Funding</dt>
+            <dd class="text-[var(--color-ink-secondary)]">{entry.data.funding.join(', ')}</dd>
+          </div>
+        )}
+      </dl>
+    </header>
+
+    <div class="prose-academic">
+      <Content />
+    </div>
+
+    {relatedPubs.length > 0 && (
+      <section class="border-t border-[var(--color-rule)] pt-8 space-y-4">
+        <h2 class="font-display text-xl font-medium tracking-[-0.02em]">Related Publications</h2>
+        <ul class="divide-y divide-[var(--color-rule)]">
+          {relatedPubs.map((pub) => (
+            <li class="py-4 space-y-1">
+              <a href="/publications" class="text-[15px] font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors">
+                {pub.data.title}
+              </a>
+              <p class="text-xs text-[var(--color-ink-secondary)]">
+                {formatAuthorList(pub.data.authors)} · {pub.data.venue} ({pub.data.year})
+                {pub.data.openAccess && <span class="ml-2 font-mono text-[var(--color-accent)]">OPEN ACCESS</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {relatedTools.length > 0 && (
+      <section class="border-t border-[var(--color-rule)] pt-8 space-y-4">
+        <h2 class="font-display text-xl font-medium tracking-[-0.02em]">Related Lab Tools</h2>
+        <ul class="divide-y divide-[var(--color-rule)]">
+          {relatedTools.map((tool) => (
+            <li class="py-4 flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <a href={`/lab/${tool.id}`} class="text-[15px] font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors">
+                  {tool.data.title}
+                </a>
+                <p class="text-xs text-[var(--color-ink-secondary)]">{tool.data.tagline}</p>
+              </div>
+              <span class="font-mono text-xs text-[var(--color-ink-muted)]">
+                {tool.data.license} · v{tool.data.version}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

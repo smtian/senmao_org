@@ -1,0 +1,163 @@
+---
+/**
+ * Static inline SVG Sequence Similarity Network (SSN) fallback for /lab.
+ * Harmonized with the avatar-sampled palette inside a seamless rounded plate.
+ * Phase 5 progressively enhances #lab-ssn-stage with DPR-scaled Canvas2D.
+ */
+interface NodePoint {
+  cx: number;
+  cy: number;
+  r: number;
+  cluster: 'hydrolases' | 'peptidases' | 'transporters' | 'regulators' | 'bridges';
+  fill: string;
+}
+
+const nodes: NodePoint[] = [
+  // Cluster 1: Hydrolases (#DCECE5 / #9CB5AB)
+  { cx: 148, cy: 108, r: 8, cluster: 'hydrolases', fill: '#DCECE5' },
+  { cx: 186, cy: 86, r: 6.5, cluster: 'hydrolases', fill: '#9CB5AB' },
+  { cx: 196, cy: 128, r: 7, cluster: 'hydrolases', fill: '#DCECE5' },
+  { cx: 132, cy: 148, r: 5.5, cluster: 'hydrolases', fill: '#9CB5AB' },
+  { cx: 168, cy: 158, r: 6, cluster: 'hydrolases', fill: '#9CB5AB' },
+  { cx: 222, cy: 104, r: 5.5, cluster: 'hydrolases', fill: '#DCECE5' },
+
+  // Cluster 2: Peptidases (#A6D8DC)
+  { cx: 342, cy: 76, r: 7.5, cluster: 'peptidases', fill: '#A6D8DC' },
+  { cx: 382, cy: 66, r: 6, cluster: 'peptidases', fill: '#9ADCD5' },
+  { cx: 404, cy: 100, r: 7.5, cluster: 'peptidases', fill: '#A6D8DC' },
+  { cx: 362, cy: 112, r: 6.5, cluster: 'peptidases', fill: '#A6D8DC' },
+  { cx: 432, cy: 82, r: 5, cluster: 'peptidases', fill: '#9ADCD5' },
+
+  // Cluster 3: Transporters (#6F7F74 / #9CB5AB)
+  { cx: 536, cy: 118, r: 8, cluster: 'transporters', fill: '#9CB5AB' },
+  { cx: 576, cy: 98, r: 6.5, cluster: 'transporters', fill: '#6F7F74' },
+  { cx: 598, cy: 140, r: 7, cluster: 'transporters', fill: '#9CB5AB' },
+  { cx: 556, cy: 162, r: 6, cluster: 'transporters', fill: '#6F7F74' },
+  { cx: 514, cy: 154, r: 5.5, cluster: 'transporters', fill: '#9CB5AB' },
+
+  // Cluster 4: Regulators (#DCECE5 / #6F7F74)
+  { cx: 274, cy: 238, r: 7.5, cluster: 'regulators', fill: '#DCECE5' },
+  { cx: 318, cy: 222, r: 6.5, cluster: 'regulators', fill: '#6F7F74' },
+  { cx: 344, cy: 256, r: 7, cluster: 'regulators', fill: '#DCECE5' },
+  { cx: 298, cy: 272, r: 5.5, cluster: 'regulators', fill: '#6F7F74' },
+  { cx: 242, cy: 262, r: 5.5, cluster: 'regulators', fill: '#9CB5AB' },
+
+  // Multidomain Bridges (Warm Amber #DEC088 / #E2B970)
+  { cx: 276, cy: 122, r: 9.5, cluster: 'bridges', fill: '#DEC088' },
+  { cx: 466, cy: 130, r: 9, cluster: 'bridges', fill: '#E2B970' },
+  { cx: 392, cy: 186, r: 8.5, cluster: 'bridges', fill: '#DEC088' },
+];
+
+const intraEdges: Array<[number, number, string]> = [
+  // Hydrolases
+  [0, 1, 'hydrolases'], [0, 2, 'hydrolases'], [0, 3, 'hydrolases'],
+  [1, 2, 'hydrolases'], [2, 4, 'hydrolases'], [3, 4, 'hydrolases'],
+  [1, 5, 'hydrolases'], [2, 5, 'hydrolases'],
+  // Peptidases
+  [6, 7, 'peptidases'], [6, 8, 'peptidases'], [6, 9, 'peptidases'],
+  [7, 8, 'peptidases'], [8, 9, 'peptidases'], [8, 10, 'peptidases'],
+  [7, 10, 'peptidases'],
+  // Transporters
+  [11, 12, 'transporters'], [11, 13, 'transporters'], [11, 14, 'transporters'],
+  [12, 13, 'transporters'], [13, 14, 'transporters'], [14, 15, 'transporters'],
+  [11, 15, 'transporters'],
+  // Regulators
+  [16, 17, 'regulators'], [16, 18, 'regulators'], [16, 19, 'regulators'],
+  [17, 18, 'regulators'], [18, 19, 'regulators'], [16, 20, 'regulators'],
+  [19, 20, 'regulators'],
+];
+
+const bridgeEdges: Array<[number, number]> = [
+  [5, 21], [2, 21], [6, 21], [9, 21],
+  [8, 22], [11, 22], [15, 22],
+  [9, 23], [15, 23], [17, 23], [18, 23],
+];
+---
+<div
+  id="lab-ssn-stage"
+  data-renderer="svg"
+  data-active-cluster="all"
+  class="media-seamless w-full aspect-[720/340] max-h-[380px]"
+>
+  <svg
+    id="protein-net-fallback-svg"
+    viewBox="0 0 720 340"
+    class="h-full w-full"
+    role="img"
+    aria-label="Static sequence similarity network illustrating four protein homology clusters connected by warm amber multidomain bridge nodes"
+  >
+    <rect width="720" height="340" fill="#111216" />
+
+    <g class="ssn-edges" fill="none" stroke-linecap="round">
+      {intraEdges.map(([a, b, cluster]) => {
+        const na = nodes[a]!;
+        const nb = nodes[b]!;
+        return (
+          <line
+            data-ssn-cluster={cluster}
+            x1={na.cx}
+            y1={na.cy}
+            x2={nb.cx}
+            y2={nb.cy}
+            stroke="rgba(230,236,240,0.24)"
+            stroke-width="1.35"
+          />
+        );
+      })}
+      {bridgeEdges.map(([a, b]) => {
+        const na = nodes[a]!;
+        const nb = nodes[b]!;
+        return (
+          <line
+            data-ssn-cluster="bridges"
+            x1={na.cx}
+            y1={na.cy}
+            x2={nb.cx}
+            y2={nb.cy}
+            stroke="#DEC088"
+            stroke-opacity="0.48"
+            stroke-width="1.5"
+            stroke-dasharray="4 4"
+          />
+        );
+      })}
+    </g>
+
+    <g class="ssn-nodes">
+      {nodes.map((node) => (
+        <g data-ssn-cluster={node.cluster}>
+          <circle
+            cx={node.cx}
+            cy={node.cy}
+            r={node.r + (node.cluster === 'bridges' ? 5 : 3.5)}
+            fill={node.fill}
+            fill-opacity={node.cluster === 'bridges' ? '0.16' : '0.1'}
+          />
+          <circle
+            cx={node.cx}
+            cy={node.cy}
+            r={node.r}
+            fill={node.fill}
+            fill-opacity="0.92"
+            stroke="#08090B"
+            stroke-width="1.5"
+          />
+        </g>
+      ))}
+    </g>
+  </svg>
+</div>
+
+<style is:global>
+  #lab-ssn-stage[data-active-cluster]:not([data-active-cluster="all"]) [data-ssn-cluster] {
+    opacity: 0.16;
+    transition: opacity 220ms var(--ease-editorial);
+  }
+  #lab-ssn-stage[data-active-cluster="hydrolases"] [data-ssn-cluster="hydrolases"],
+  #lab-ssn-stage[data-active-cluster="peptidases"] [data-ssn-cluster="peptidases"],
+  #lab-ssn-stage[data-active-cluster="transporters"] [data-ssn-cluster="transporters"],
+  #lab-ssn-stage[data-active-cluster="regulators"] [data-ssn-cluster="regulators"],
+  #lab-ssn-stage[data-active-cluster="bridges"] [data-ssn-cluster="bridges"] {
+    opacity: 1;
+  }
+</style>

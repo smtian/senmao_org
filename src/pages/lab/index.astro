@@ -1,7 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProteinNetFallback from '../../components/svg/ProteinNetFallback.astro';
 import { buildBreadcrumbJsonLd } from '../../lib/seo';
 import { siteConfig } from '../../config/site';
+
+const tools = (await getCollection('lab')).sort((a, b) => a.data.order - b.data.order);
+const statuses = [...new Set(tools.map((t) => t.data.status))].sort();
+const runtimes = [...new Set(tools.map((t) => t.data.runtimeType))].sort();
+
+const clusters = [
+  { id: 'all', label: 'All Clusters', note: 'Showing all 4 homology clusters and 3 warm-amber multidomain bridge nodes (static SVG fallback; Canvas2D upgrade in Phase 5).' },
+  { id: 'hydrolases', label: 'Hydrolases', note: 'Hydrolases cluster: 6 nodes in celadon-pearl (#DCECE5 / #9CB5AB) — sample topology placeholder.' },
+  { id: 'peptidases', label: 'Peptidases', note: 'Peptidases cluster: 5 nodes in ice-pearl (#A6D8DC / #9ADCD5) — sample topology placeholder.' },
+  { id: 'transporters', label: 'Transporters', note: 'Transporters cluster: 5 nodes in smoky sage (#9CB5AB / #6F7F74) — sample topology placeholder.' },
+  { id: 'regulators', label: 'Regulators', note: 'Regulators cluster: 5 nodes in pearl-sage (#DCECE5 / #6F7F74) — sample topology placeholder.' },
+  { id: 'bridges', label: 'Multidomain Bridges', note: 'Multidomain bridge nodes: 3 amber connector nodes (#DEC088 / #E2B970) linking distinct homology clusters.' },
+];
 
 const jsonLd = buildBreadcrumbJsonLd([
   { name: 'Home', url: siteConfig.siteUrl },
@@ -13,18 +28,213 @@ const jsonLd = buildBreadcrumbJsonLd([
   description="Portal for independently developed and deployed bioinformatics and computational biology research tools."
   jsonLd={jsonLd}
 >
-  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-8">
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-14">
     <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Lab</p>
       <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
         Research Tools Portal
       </h1>
-      <p class="max-w-[64ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-        采用子域名联邦模式（<code class="font-mono text-xs text-[var(--color-ink)]">&lt;tool&gt;.senmao.org</code>），每款工具强制显式标注开源协议（<code class="font-mono text-xs text-[var(--color-ink)]">license</code> 必填，无默认 <code class="font-mono text-xs text-[var(--color-ink)]">MIT</code>）。Phase 2 接入静态工具目录与 SVG 图版，Phase 5 引入包裹在圆角无痕面板内的 Canvas2D 蛋白质家族网络。
+      <p class="max-w-[66ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        采用子域名联邦模式（<code class="font-mono text-xs text-[var(--color-ink)]">&lt;tool&gt;.senmao.org</code>），零运行时 GitHub API 请求，每款工具均显式声明开源协议（<code class="font-mono text-xs text-[var(--color-ink)]">license</code> 必填，禁止默认 <code class="font-mono text-xs text-[var(--color-ink)]">MIT</code>）。独立工具可按需引入共享变量 <code class="font-mono text-xs text-[var(--color-accent)]">/shared/tokens.css</code>。
       </p>
     </header>
-    <p class="text-sm text-[var(--color-ink-muted)]">
-      独立工具可按需引入共享变量：<code class="font-mono text-xs text-[var(--color-accent)]">/shared/tokens.css</code>
-    </p>
+
+    <!-- Static SSN Explorer (upgraded to DPR-scaled Canvas2D in Phase 5) -->
+    <section aria-labelledby="ssn-heading" class="space-y-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <div class="space-y-1">
+          <h2 id="ssn-heading" class="font-display text-2xl font-light tracking-[-0.025em]">
+            Protein Family Network (SSN)
+          </h2>
+          <p class="text-sm font-light text-[var(--color-ink-secondary)]">
+            使用下方键盘可达按钮隔离同源簇与暖琥珀多结构域桥接节点（静态内联 SVG；Phase 5 升级为 Canvas2D 交互网络）。
+          </p>
+        </div>
+        <span class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">Static SVG · 0 WebGL</span>
+      </div>
+
+      <ProteinNetFallback />
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Isolate protein family cluster">
+        {clusters.map((cluster, idx) => (
+          <button
+            type="button"
+            data-ssn-btn={cluster.id}
+            data-ssn-note={cluster.note}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`ssn-cluster-btn min-h-[44px] rounded-full border px-4 font-mono text-xs transition-colors ${
+              idx === 0
+                ? 'border-[var(--color-accent)] bg-white/[0.06] text-[var(--color-ink)]'
+                : 'border-white/15 text-[var(--color-ink-secondary)] hover:bg-white/[0.05] hover:text-[var(--color-ink)]'
+            }`}
+          >
+            {cluster.label}
+          </button>
+        ))}
+      </div>
+
+      <p id="ssn-cluster-status" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-secondary)]">
+        {clusters[0]!.note}
+      </p>
+    </section>
+
+    <!-- Tool Registry Filter & Directory -->
+    <section aria-labelledby="tools-heading" class="space-y-6 pt-4 border-t border-[var(--color-rule)]">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <h2 id="tools-heading" class="font-display text-2xl font-light tracking-[-0.025em]">
+            Registered Tools
+          </h2>
+          <p class="font-mono text-[11px] text-[var(--color-amber)]">
+            以下为明确标记为 isSampleFixture: true 的占位工具（*-sample.senmao.org）。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="lab-status" class="sr-only">Filter by status</label>
+          <select
+            id="lab-status"
+            class="min-h-[44px] rounded-xl border border-white/15 bg-[var(--color-bg-elevated)] px-3 text-xs font-mono text-[var(--color-ink)]"
+          >
+            <option value="">All statuses</option>
+            {statuses.map((st) => (
+              <option value={st}>{st}</option>
+            ))}
+          </select>
+
+          <label for="lab-runtime" class="sr-only">Filter by runtime type</label>
+          <select
+            id="lab-runtime"
+            class="min-h-[44px] rounded-xl border border-white/15 bg-[var(--color-bg-elevated)] px-3 text-xs font-mono text-[var(--color-ink)]"
+          >
+            <option value="">All runtimes</option>
+            {runtimes.map((rt) => (
+              <option value={rt}>{rt}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <p id="lab-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
+        Showing {tools.length} of {tools.length} tool(s)
+      </p>
+
+      <div class="border-t border-[var(--color-rule)]">
+        {tools.map((tool) => (
+          <article
+            data-lab-item
+            data-status={tool.data.status}
+            data-runtime={tool.data.runtimeType}
+            class="grid gap-4 border-b border-[var(--color-rule)] py-7 lg:grid-cols-12 items-start"
+          >
+            <div class="lg:col-span-4 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="rounded-full border border-[var(--color-accent)]/40 px-2.5 py-0.5 text-[var(--color-accent)]">
+                  {tool.data.status}
+                </span>
+                <span class="text-[var(--color-ink-muted)] tabular-nums">v{tool.data.version}</span>
+                {tool.data.isSampleFixture && (
+                  <span class="rounded-full border border-[var(--color-amber)]/40 px-2.5 py-0.5 text-[var(--color-amber)]">
+                    SAMPLE
+                  </span>
+                )}
+              </div>
+              <h3 class="font-display text-xl font-normal tracking-[-0.02em]">
+                <a href={`/lab/${tool.id}`} class="text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors">
+                  {tool.data.title}
+                </a>
+              </h3>
+              <p class="font-mono text-xs text-[var(--color-ink-secondary)]">
+                License: <span class="text-[var(--color-ink)]">{tool.data.license}</span>
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 space-y-2">
+              <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">
+                {tool.data.tagline}
+              </p>
+              <p class="font-mono text-[11px] text-[var(--color-ink-muted)] tabular-nums">
+                {tool.data.runtimeType} · Updated {tool.data.lastUpdated.toISOString().slice(0, 10)}
+              </p>
+              <p class="font-mono text-[11px] text-[var(--color-ink-muted)]">
+                {tool.data.domains.join(' · ')}
+              </p>
+            </div>
+
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end items-center gap-4 font-mono text-xs">
+              <a
+                href={tool.data.launchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-4 font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+              >
+                Launch ↗
+              </a>
+              <a
+                href={tool.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+              >
+                Source
+              </a>
+              <a
+                href={`/lab/${tool.id}`}
+                class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline"
+              >
+                Details →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   </section>
+
+  <script>
+    // SSN cluster isolation (keyboard-accessible DOM buttons synced with SVG)
+    const stage = document.getElementById('lab-ssn-stage');
+    const ssnStatus = document.getElementById('ssn-cluster-status');
+    const ssnButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ssn-btn]'));
+
+    for (const btn of ssnButtons) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.ssnBtn ?? 'all';
+        if (stage) stage.dataset.activeCluster = id;
+        if (ssnStatus) ssnStatus.textContent = btn.dataset.ssnNote ?? '';
+        for (const other of ssnButtons) {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', String(active));
+          other.classList.toggle('border-[var(--color-accent)]', active);
+          other.classList.toggle('bg-white/[0.06]', active);
+          other.classList.toggle('text-[var(--color-ink)]', active);
+          other.classList.toggle('border-white/15', !active);
+          other.classList.toggle('text-[var(--color-ink-secondary)]', !active);
+        }
+      });
+    }
+
+    // Tool directory status/runtime filtering
+    const statusSel = document.getElementById('lab-status') as HTMLSelectElement | null;
+    const runtimeSel = document.getElementById('lab-runtime') as HTMLSelectElement | null;
+    const labItems = Array.from(document.querySelectorAll<HTMLElement>('[data-lab-item]'));
+    const labCount = document.getElementById('lab-count');
+
+    function filterTools(): void {
+      const st = statusSel?.value ?? '';
+      const rt = runtimeSel?.value ?? '';
+      let visible = 0;
+      for (const el of labItems) {
+        const show = (!st || el.dataset.status === st) && (!rt || el.dataset.runtime === rt);
+        el.hidden = !show;
+        if (show) visible++;
+      }
+      if (labCount) {
+        labCount.textContent = `Showing ${visible} of ${labItems.length} tool(s)`;
+      }
+    }
+
+    statusSel?.addEventListener('change', filterTools);
+    runtimeSel?.addEventListener('change', filterTools);
+  </script>
 </BaseLayout>

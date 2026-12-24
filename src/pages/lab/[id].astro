@@ -1,0 +1,179 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd, buildSoftwareApplicationJsonLd } from '../../lib/seo';
+import { siteConfig } from '../../config/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lab');
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const allPubs = await getCollection('publications');
+const companionPaper = entry.data.paperId
+  ? allPubs.find((p) => p.id === entry.data.paperId)
+  : undefined;
+
+const pageUrl = `${siteConfig.siteUrl}/lab/${entry.id}`;
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: 'Home', url: siteConfig.siteUrl },
+    { name: 'Lab', url: `${siteConfig.siteUrl}/lab` },
+    { name: entry.data.title, url: pageUrl },
+  ]),
+  buildSoftwareApplicationJsonLd(entry.data, pageUrl),
+];
+---
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.tagline}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20 space-y-12">
+    <header class="space-y-5 border-b border-[var(--color-rule)] pb-8">
+      <a href="/lab" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]">
+        ← Back to Lab
+      </a>
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+        <span class="rounded-full border border-[var(--color-accent)]/40 px-3 py-0.5 text-[var(--color-accent)]">
+          {entry.data.status}
+        </span>
+        <span class="text-[var(--color-ink-muted)] tabular-nums">v{entry.data.version}</span>
+        <span class="text-[var(--color-ink-muted)]">{entry.data.runtimeType}</span>
+        {entry.data.isSampleFixture && (
+          <span class="rounded-full border border-[var(--color-amber)]/40 px-3 py-0.5 text-[var(--color-amber)]">
+            SAMPLE FIXTURE
+          </span>
+        )}
+      </div>
+      <h1 class="font-display text-[clamp(1.9rem,3.6vw,2.85rem)] font-light leading-[1.15] tracking-[-0.03em]">
+        {entry.data.title}
+      </h1>
+      <p class="max-w-[64ch] text-[16px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        {entry.data.tagline}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs">
+        <a
+          href={entry.data.launchUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-5 font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+        >
+          Launch Tool ↗
+        </a>
+        <a
+          href={entry.data.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
+        >
+          Source Repository ↗
+        </a>
+        {entry.data.docsUrl && (
+          <a
+            href={entry.data.docsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline"
+          >
+            Docs ↗
+          </a>
+        )}
+        {entry.data.citation && (
+          <button
+            id="tool-copy-citation"
+            type="button"
+            data-citation={entry.data.citation}
+            class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-[var(--color-ink-secondary)] hover:bg-white/[0.06] hover:text-[var(--color-ink)] transition-colors"
+          >
+            Copy Citation
+          </button>
+        )}
+      </div>
+      <p id="tool-copy-status" aria-live="polite" class="font-mono text-xs text-[var(--color-accent)] min-h-[1rem]"></p>
+    </header>
+
+    <dl class="grid gap-6 rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-6 sm:grid-cols-3 text-xs">
+      <div>
+        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Version</dt>
+        <dd class="font-mono text-[var(--color-ink)] tabular-nums">{entry.data.version}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">License (Explicit)</dt>
+        <dd class="font-mono text-[var(--color-ink)]">{entry.data.license}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Last Updated</dt>
+        <dd class="font-mono text-[var(--color-ink)] tabular-nums">{entry.data.lastUpdated.toISOString().slice(0, 10)}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Status</dt>
+        <dd class="font-mono text-[var(--color-accent)]">{entry.data.status}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">Runtime</dt>
+        <dd class="font-mono text-[var(--color-ink)]">{entry.data.runtimeType}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">DOI</dt>
+        <dd class="font-mono text-[var(--color-ink)]">
+          {entry.data.doi ? (
+            <a href={`https://doi.org/${entry.data.doi}`} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">
+              {entry.data.doi}
+            </a>
+          ) : '—'}
+        </dd>
+      </div>
+    </dl>
+
+    {companionPaper && (
+      <section class="border-t border-[var(--color-rule)] pt-6 space-y-2">
+        <h2 class="font-mono text-xs uppercase tracking-wider text-[var(--color-ink-muted)]">Companion Publication</h2>
+        <p class="text-sm text-[var(--color-ink)]">
+          <a href={`/publications#${companionPaper.id}`} class="text-[var(--color-accent)] hover:underline">
+            {companionPaper.data.title}
+          </a>
+          <span class="text-[var(--color-ink-secondary)]"> · {companionPaper.data.venue} ({companionPaper.data.year})</span>
+        </p>
+      </section>
+    )}
+
+    <div class="prose-academic">
+      <Content />
+    </div>
+  </article>
+
+  <script>
+    const btn = document.getElementById('tool-copy-citation');
+    const statusEl = document.getElementById('tool-copy-status');
+    btn?.addEventListener('click', async () => {
+      const text = btn.dataset.citation ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      if (statusEl) {
+        statusEl.textContent = 'Copied citation.';
+        window.setTimeout(() => {
+          if (statusEl.textContent === 'Copied citation.') statusEl.textContent = '';
+        }, 2500);
+      }
+    });
+  </script>
+</BaseLayout>

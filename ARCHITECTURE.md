@@ -1,7 +1,7 @@
 # 技术架构、版本锁定与原型验证（`ARCHITECTURE.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0 与 Phase 1 已全部通过 — **待确认启动 Phase 2（完整纯静态学术 MVP）**  
+**当前状态：** Phase 0–2 已全部通过 — **待确认启动 Phase 3（首页 3D B-DNA WebGL）**  
 **部署目标：** **Cloudflare Workers Static Assets**（纯静态 `output: 'static'`，零后端脚本）
 
 ---
@@ -45,7 +45,7 @@
 | `@fontsource-variable/manrope` | `5.3.2` | 自托管现代几何无衬线标题字体 |
 | `@fontsource-variable/inter` | `5.3.2` | 自托管正文字体 |
 | `@fontsource-variable/jetbrains-mono` | `5.3.1` | 自托管等宽数据/代码字体 |
-| `@retorquere/bibtex-parser` | `16.0.1` | Zotero / Better BibTeX 离线 CLI 解析 |
+| `@retorquere/bibtex-parser` | `16.0.1` | Zotero / Better BibTeX 离线 CLI 解析（须通过 `import.meta.resolve('.../bibtex_parser_bg.wasm')` + `initSync` 初始化 WASM） |
 | `js-yaml` / `@types/js-yaml` / `@types/node` | `5.6.1` / `4.0.9` / `22.20.8` | YAML 解析（`js-yaml` v5 无默认导出，须用 `import { load } from 'js-yaml'`）与脚本类型 |
 | `wrangler` | `4.177.0` | Workers Static Assets 本地仿真与部署 |
 | `@playwright/test` / `@axe-core/playwright` | `1.66.1` / `4.14.1` | E2E 与 WCAG 2.2 AA 自动化验证 |

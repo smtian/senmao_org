@@ -1,28 +1,410 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { buildBreadcrumbJsonLd } from '../lib/seo';
+import { buildBreadcrumbJsonLd, buildScholarlyArticleJsonLd } from '../lib/seo';
+import { formatBibtex, formatCitationText } from '../lib/bibtex';
+import { getAuthorRoles, getPublicationFacets, groupPublicationsByYear, sortPublications } from '../lib/publications';
 import { siteConfig } from '../config/site';
 
-const jsonLd = buildBreadcrumbJsonLd([
-  { name: 'Home', url: siteConfig.siteUrl },
-  { name: 'Publications', url: `${siteConfig.siteUrl}/publications` },
-]);
+const allPubs = sortPublications(await getCollection('publications'));
+const grouped = groupPublicationsByYear(allPubs);
+const facets = getPublicationFacets(allPubs);
+
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: 'Home', url: siteConfig.siteUrl },
+    { name: 'Publications', url: `${siteConfig.siteUrl}/publications` },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: allPubs.map((pub, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: buildScholarlyArticleJsonLd(pub.data, `${siteConfig.siteUrl}/publications#${pub.id}`),
+    })),
+  },
+];
 ---
 <BaseLayout
   title="Publications"
-  description="Academic publications index with zero-backend filtering, BibTeX export, and Zotero offline import."
+  description="Academic publications index with zero-backend filtering, URL query sync, BibTeX export, and Zotero offline import."
   jsonLd={jsonLd}
 >
-  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-8">
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-10">
     <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Publications</p>
       <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
         Publications
       </h1>
-      <p class="max-w-[64ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-        论文目录骨架已就绪（<code class="font-mono text-xs text-[var(--color-ink)]">openAccess</code> 默认 <code class="font-mono text-xs text-[var(--color-ink)]">false</code>，支持完整结构化 BibTeX 字段）。Phase 2 将接入示例清单、零后端多维筛选、一键 BibTeX 复制与 Zotero/Better BibTeX 离线导入脚本。
+      <p class="max-w-[66ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        支持零后端多维筛选与 URL 查询参数同步。书目默认 <code class="font-mono text-xs text-[var(--color-ink)]">openAccess: false</code>（仅显式标记为 <code class="font-mono text-xs text-[var(--color-ink)]">true</code> 的条目展示 <code class="font-mono text-xs text-[var(--color-accent)]">OPEN ACCESS</code>），并可通过 <code class="font-mono text-xs text-[var(--color-ink)]">pnpm import:bib</code> 从 Zotero / Better BibTeX 离线增量导入。
+      </p>
+      <p class="font-mono text-[11px] text-[var(--color-amber)]">
+        当前显示 {allPubs.length} 条明确标记为 isSampleFixture: true 的示例占位条目（* 共同第一作者 · † 通讯作者）。
       </p>
     </header>
-    <p class="text-sm text-[var(--color-ink-muted)]">[Phase 1 骨架] 暂无已导入论文条目；等待 Phase 2 加载示例 Fixture 或真实 Zotero <code class="font-mono text-xs">.bib</code> 文件。</p>
+
+    <!-- Accessible Zero-Backend Filter Bar -->
+    <form
+      id="pub-filter-form"
+      class="rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-5 sm:p-6 space-y-4"
+      aria-label="Filter publications"
+    >
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="sm:col-span-2 lg:col-span-2 space-y-1.5">
+          <label for="pub-search" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
+            Search
+          </label>
+          <input
+            id="pub-search"
+            name="q"
+            type="search"
+            placeholder="Title, author, venue, DOI..."
+            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-accent)]"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="pub-year" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
+            Year
+          </label>
+          <select
+            id="pub-year"
+            name="year"
+            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
+          >
+            <option value="">All years</option>
+            {facets.years.map((year) => (
+              <option value={String(year)}>{year}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="pub-domain" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
+            Domain
+          </label>
+          <select
+            id="pub-domain"
+            name="domain"
+            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
+          >
+            <option value="">All domains</option>
+            {facets.domains.map((domain) => (
+              <option value={domain}>{domain}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="pub-type" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
+            Type
+          </label>
+          <select
+            id="pub-type"
+            name="type"
+            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
+          >
+            <option value="">All types</option>
+            {facets.types.map((type) => (
+              <option value={type}>{type}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-rule)] pt-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="pub-role" class="font-mono text-xs text-[var(--color-ink-secondary)]">
+            Author role
+          </label>
+          <select
+            id="pub-role"
+            name="role"
+            class="min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
+          >
+            <option value="">Any role</option>
+            <option value="first">First / Co-First</option>
+            <option value="corresponding">Corresponding</option>
+          </select>
+          <button
+            id="pub-reset"
+            type="button"
+            class="min-h-[44px] rounded-full border border-white/15 px-4 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-white/[0.06] hover:text-[var(--color-ink)] transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <p id="pub-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-secondary)] tabular-nums">
+            Showing {allPubs.length} of {allPubs.length} publication(s)
+          </p>
+          <p id="pub-copy-status" aria-live="polite" class="font-mono text-xs text-[var(--color-accent)] min-h-[1rem]"></p>
+        </div>
+      </div>
+    </form>
+
+    <!-- Year-Grouped Hairline Publication List -->
+    <div id="pub-list" class="space-y-12">
+      {grouped.map(({ year, items }) => (
+        <section data-pub-year-group={String(year)} class="space-y-2">
+          <h2 class="border-b border-[var(--color-rule)] pb-2.5 font-display text-2xl font-light tracking-[-0.02em] text-[var(--color-ink)] tabular-nums">
+            {year}
+          </h2>
+          <div>
+            {items.map((pub) => {
+              const roles = getAuthorRoles(pub.data.authors);
+              const bibtex = formatBibtex(pub.data);
+              const citation = formatCitationText(pub.data);
+              const searchBlob = [
+                pub.data.title,
+                pub.data.venue,
+                pub.data.doi ?? '',
+                pub.data.authors.map((a) => a.name).join(' '),
+                pub.data.domains.join(' '),
+                pub.data.takeaway,
+              ]
+                .join(' ')
+                .toLowerCase();
+              return (
+                <article
+                  id={pub.id}
+                  data-pub-item
+                  data-year={String(pub.data.year)}
+                  data-domains={pub.data.domains.join(',')}
+                  data-type={pub.data.type}
+                  data-roles={roles.join(',')}
+                  data-search={searchBlob}
+                  class="border-b border-[var(--color-rule)] py-7 space-y-3"
+                >
+                  <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
+                    <span class="uppercase text-[var(--color-ink-secondary)]">{pub.data.type}</span>
+                    <span class="text-[var(--color-ink-muted)]" aria-hidden="true">·</span>
+                    <span class="text-[var(--color-ink-muted)]">{pub.data.status}</span>
+                    {pub.data.openAccess && (
+                      <span
+                        data-oa-badge
+                        class="rounded-full border border-[var(--color-accent)]/45 px-2.5 py-0.5 text-[var(--color-accent)]"
+                      >
+                        OPEN ACCESS
+                      </span>
+                    )}
+                    {pub.data.isSampleFixture && (
+                      <span class="rounded-full border border-[var(--color-amber)]/40 px-2.5 py-0.5 text-[var(--color-amber)]">
+                        SAMPLE
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 class="font-display text-lg sm:text-[1.2rem] font-medium leading-snug tracking-[-0.015em] text-[var(--color-ink)]">
+                    {pub.data.title}
+                  </h3>
+
+                  <p class="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                    {pub.data.authors.map((author, idx) => (
+                      <>
+                        <span class={author.isSelf ? 'font-medium text-[var(--color-ink)]' : ''}>
+                          {author.name}{author.isCoFirst ? '*' : ''}{author.isCorresponding ? '†' : ''}
+                        </span>
+                        {idx < pub.data.authors.length - 1 && ', '}
+                      </>
+                    ))}
+                  </p>
+
+                  <p class="text-sm text-[var(--color-ink-secondary)]">
+                    <span class="text-[var(--color-ink)]/90">{pub.data.venue}</span>
+                    {pub.data.volume && <span class="font-mono text-xs tabular-nums">, {pub.data.volume}{pub.data.issue ? `(${pub.data.issue})` : ''}</span>}
+                    {pub.data.pages && <span class="font-mono text-xs tabular-nums">, {pub.data.pages.replace(/--/g, '–')}</span>}
+                    {pub.data.doi && (
+                      <span class="font-mono text-xs text-[var(--color-ink-muted)]">
+                        {' '}· DOI: <a href={`https://doi.org/${pub.data.doi}`} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">{pub.data.doi}</a>
+                      </span>
+                    )}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-mono text-xs">
+                    {pub.data.pdfUrl && (
+                      <a href={pub.data.pdfUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline">
+                        PDF ↗
+                      </a>
+                    )}
+                    {pub.data.preprintUrl && (
+                      <a href={pub.data.preprintUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline">
+                        Preprint ↗
+                      </a>
+                    )}
+                    {pub.data.codeUrl && (
+                      <a href={pub.data.codeUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] hover:underline">
+                        Code ↗
+                      </a>
+                    )}
+                    {pub.data.dataUrl && (
+                      <a href={pub.data.dataUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] hover:underline">
+                        Data ↗
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      data-copy-bibtex={bibtex}
+                      class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-3.5 text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
+                    >
+                      Copy BibTeX
+                    </button>
+                    <button
+                      type="button"
+                      data-copy-citation={citation}
+                      class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-3.5 text-[var(--color-ink-secondary)] hover:bg-white/[0.06] hover:text-[var(--color-ink)] transition-colors"
+                    >
+                      Copy Citation
+                    </button>
+                  </div>
+
+                  <details class="rounded-2xl border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] px-4 py-1 text-sm">
+                    <summary class="cursor-pointer min-h-[44px] flex items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]">
+                      Takeaway · Abstract · BibTeX
+                    </summary>
+                    <div class="space-y-4 border-t border-[var(--color-rule)] py-4">
+                      <div>
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent)] mb-1">Takeaway</p>
+                        <p class="text-sm font-light leading-relaxed text-[var(--color-ink)]">{pub.data.takeaway}</p>
+                      </div>
+                      {pub.data.abstract && (
+                        <div>
+                          <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ink-secondary)] mb-1">Abstract</p>
+                          <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">{pub.data.abstract}</p>
+                        </div>
+                      )}
+                      <div>
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ink-secondary)] mb-1">BibTeX</p>
+                        <pre class="overflow-x-auto rounded-xl border border-white/10 bg-[var(--color-bg)] p-3.5 font-mono text-xs leading-relaxed text-[var(--color-ink)]"><code>{bibtex}</code></pre>
+                      </div>
+                    </div>
+                  </details>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <p id="pub-empty" hidden class="py-10 text-center text-sm text-[var(--color-ink-secondary)]">
+      没有符合当前筛选条件的论文条目，请尝试调整关键词或点击 Reset。
+    </p>
   </section>
+
+  <script>
+    const form = document.getElementById('pub-filter-form') as HTMLFormElement | null;
+    const searchInput = document.getElementById('pub-search') as HTMLInputElement | null;
+    const yearSelect = document.getElementById('pub-year') as HTMLSelectElement | null;
+    const domainSelect = document.getElementById('pub-domain') as HTMLSelectElement | null;
+    const typeSelect = document.getElementById('pub-type') as HTMLSelectElement | null;
+    const roleSelect = document.getElementById('pub-role') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('pub-reset');
+    const countEl = document.getElementById('pub-count');
+    const emptyEl = document.getElementById('pub-empty');
+    const copyStatusEl = document.getElementById('pub-copy-status');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-pub-item]'));
+    const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-pub-year-group]'));
+
+    function applyFilters(syncUrl = true): void {
+      const q = (searchInput?.value ?? '').trim().toLowerCase();
+      const year = yearSelect?.value ?? '';
+      const domain = domainSelect?.value ?? '';
+      const type = typeSelect?.value ?? '';
+      const role = roleSelect?.value ?? '';
+
+      let visible = 0;
+      for (const el of items) {
+        const matchQ = !q || (el.dataset.search ?? '').includes(q);
+        const matchYear = !year || el.dataset.year === year;
+        const matchDomain = !domain || (el.dataset.domains ?? '').split(',').includes(domain);
+        const matchType = !type || el.dataset.type === type;
+        const matchRole = !role || (el.dataset.roles ?? '').split(',').includes(role);
+        const show = matchQ && matchYear && matchDomain && matchType && matchRole;
+        el.hidden = !show;
+        if (show) visible++;
+      }
+
+      for (const group of yearGroups) {
+        const hasVisible = group.querySelector('[data-pub-item]:not([hidden])') !== null;
+        group.hidden = !hasVisible;
+      }
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} of ${items.length} publication(s)`;
+      }
+      if (emptyEl) emptyEl.hidden = visible > 0;
+
+      if (syncUrl) {
+        const params = new URLSearchParams();
+        if (q) params.set('q', searchInput?.value.trim() ?? '');
+        if (year) params.set('year', year);
+        if (domain) params.set('domain', domain);
+        if (type) params.set('type', type);
+        if (role) params.set('role', role);
+        const qs = params.toString();
+        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    }
+
+    function loadFromUrl(): void {
+      const params = new URLSearchParams(window.location.search);
+      if (searchInput) searchInput.value = params.get('q') ?? '';
+      if (yearSelect) yearSelect.value = params.get('year') ?? '';
+      if (domainSelect) domainSelect.value = params.get('domain') ?? '';
+      if (typeSelect) typeSelect.value = params.get('type') ?? '';
+      if (roleSelect) roleSelect.value = params.get('role') ?? '';
+      applyFilters(false);
+    }
+
+    async function copyText(text: string, label: string): Promise<void> {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      if (copyStatusEl) {
+        copyStatusEl.textContent = `Copied ${label}.`;
+        window.setTimeout(() => {
+          if (copyStatusEl.textContent === `Copied ${label}.`) {
+            copyStatusEl.textContent = '';
+          }
+        }, 2500);
+      }
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters(true);
+    });
+    searchInput?.addEventListener('input', () => applyFilters(true));
+    yearSelect?.addEventListener('change', () => applyFilters(true));
+    domainSelect?.addEventListener('change', () => applyFilters(true));
+    typeSelect?.addEventListener('change', () => applyFilters(true));
+    roleSelect?.addEventListener('change', () => applyFilters(true));
+    resetBtn?.addEventListener('click', () => {
+      form?.reset();
+      applyFilters(true);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-bibtex]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copyBibtex ?? '', 'BibTeX'));
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copyCitation ?? '', 'citation'));
+    });
+
+    loadFromUrl();
+  </script>
 </BaseLayout>

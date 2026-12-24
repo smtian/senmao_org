@@ -1,0 +1,45 @@
+title: "[Sample Fixture] Atlas of Multidomain Bridge Nodes in Metagenomic Sequence Similarity Networks"
+authors:
+  - name: "Senmao Tian"
+    family: "Tian"
+    given: "Senmao"
+    isSelf: true
+    isCoFirst: true
+    isCorresponding: false
+  - name: "Alex Placeholder"
+    family: "Placeholder"
+    given: "Alex"
+    isSelf: false
+    isCoFirst: true
+    isCorresponding: false
+  - name: "Jordan Sample"
+    family: "Sample"
+    given: "Jordan"
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: true
+year: 2026
+month: 4
+venue: "Journal of Sample Computational Biology"
+type: "journal"
+status: "published"
+openAccess: true
+citationKey: "Tian2026SampleSSN"
+bibtexType: "article"
+volume: "14"
+issue: "2"
+pages: "112--128"
+publisher: "Sample Academic Press"
+issn: "0000-0000"
+doi: "10.0000/sample.2026.001"
+url: "https://example.org/papers/sample-2026-ssn"
+domains:
+  - protein-families
+  - computational-biology
+takeaway: "[Sample Fixture] Demonstrates deterministic clustering and multidomain bridge node extraction for synthetic protein family catalogs."
+abstract: "[Sample Fixture Abstract] This placeholder journal article tests openAccess: true badge rendering, co-first author markers, structured BibTeX export, and cross-linking with Lab and Research entries. It does not represent a real publication."
+pdfUrl: "https://example.org/papers/sample-2026-ssn.pdf"
+codeUrl: "https://github.com/smtian/sample-ssn-viewer"
+dataUrl: "https://example.org/datasets/sample-2026-ssn"
+featured: true
+isSampleFixture: true

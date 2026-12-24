@@ -1,0 +1,50 @@
+---
+title: "[Sample Fixture] Separating Physical Scale from Computational Pipelines in Metagenomics"
+description: "Synthetic research note without math formulas, verifying zero KaTeX asset loading alongside dark Shiki syntax highlighting and clean reading ergonomics."
+pubDate: 2026-01-20
+category: "Research Note"
+tags:
+  - metagenomics
+  - bioinformatics
+  - reproducibility
+hasMath: false
+draft: false
+relatedResearchIds:
+  - sample-metagenomic-niche-reconstruction
+isSampleFixture: true
+---
+
+> **Sample Fixture Notice:** This post intentionally sets `hasMath: false` (`isSampleFixture: true`) to verify that non-math pages emit zero `/katex/` stylesheet or font requests.
+
+## Why Metric Units Do Not Belong on Contigs
+
+When presenting Ecosystem-to-Genome workflows, it is tempting to draw a single descending ruler from kilometers down to angstroms and place reads, contigs, and MAGs along the same axis. That mixes **physical spatial scale** (`m` to `Å`) with **sequence information units** (`bp`, `kb`, `Mb`, `aa`).
+
+Keeping two parallel tracks—one spatial, one computational—preserves scientific clarity:
+
+- **Physical Spatial Track** tracks measurable objects in space: habitat gradients, microbial cells, nucleic acid helices (~2 nm wide), and catalytic pockets.
+- **Computational Pipeline Track** tracks data transformations: raw reads, assembled contigs, binned MAGs, predicted ORFs, profile HMMs, and similarity networks.
+
+### Recording Pinned Workflow Parameters
+
+```yaml
+# [Sample config] Minimal reproducible metadata record
+pipeline: sample-mag-workflow
+version: "0.2.1-sample"
+assembly:
+  min_contig_bp: 1500
+binning:
+  min_completeness_pct: 70
+  max_contamination_pct: 10
+```
+
+### Checking Artifact Checksums
+
+```bash
+# Verify deterministic build inputs before downstream SSN generation
+sha256sum sample_contigs.fa.gz sample_metadata.tsv
+```
+
+## Notes for Long-Term Archival
+
+Pairing container digests with explicit software licenses and plain-text YAML metadata keeps academic repositories auditable years after publication—even with a purely static site and zero backend database.

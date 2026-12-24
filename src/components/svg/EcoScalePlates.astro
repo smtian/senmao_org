@@ -1,0 +1,276 @@
+---
+/**
+ * Static 4-stage Ecosystem-to-Genome dual-track plates.
+ * Strictly separates Physical Spatial Scale (m -> Angstrom) from
+ * Computational Biology Pipeline (information units only — no metric units).
+ * Ready for progressive Phase 4 GSAP ScrollTrigger enhancement on >= 1024px.
+ */
+interface EcoStage {
+  num: string;
+  physTitle: string;
+  physScale: string;
+  physDesc: string;
+  compTitle: string;
+  compUnits: string;
+  compDesc: string;
+  compLinkHref?: string;
+  compLinkLabel?: string;
+}
+
+const stages: EcoStage[] = [
+  {
+    num: '01',
+    physTitle: '生态系统与生境 · Biome & Habitat',
+    physScale: '10⁴ m – 10⁰ m',
+    physDesc: '地形等高线、水土界面与温度/盐度/氧浓度环境梯度，构成微生物分布的宏观物理舞台。',
+    compTitle: '环境采样与生态元数据建模',
+    compUnits: 'Samples & Metadata',
+    compDesc: '记录采样坐标、理化因子与测序深度矩阵，建立可复现的生态位关联表（无物理米制单位）。',
+  },
+  {
+    num: '02',
+    physTitle: '微生物群落与单细胞 · Community & Cell',
+    physScale: '10⁻⁴ m – 10⁻⁶ m',
+    physDesc: '杆菌、球菌与半透明丝状菌群在微米级孔隙与生物膜微环境中形成共生与竞争结构。',
+    compTitle: '宏基因组测序与序列组装',
+    compUnits: 'bp → kb → Mb · Reads → Contigs → MAGs',
+    compDesc: '从原始读长（Reads）经从头组装为重叠群（Contigs），再分箱重构宏基因组组装基因组（MAGs）。',
+  },
+  {
+    num: '03',
+    physTitle: '核酸大分子构象 · Genomic Macromolecule',
+    physScale: '10⁻⁸ m – 10⁻⁹ m',
+    physDesc: '双链 B-DNA（直径 ~2 nm）及染色体局部三维构象，承载遗传编码与调控元件。',
+    compTitle: '基因预测与同源建模',
+    compUnits: 'aa → Domain → Family · ORFs → Clustering → Profile HMM',
+    compDesc: '由开放阅读框（ORFs）翻译为氨基酸序列，聚类后构建隐马尔可夫轮廓（Profile HMM）捕获远缘同源。',
+  },
+  {
+    num: '04',
+    physTitle: '蛋白质结构域与催化位点 · Domain & Active Site',
+    physScale: '10⁻⁹ m – 10⁻¹⁰ m (Å)',
+    physDesc: '折叠为 1–5 nm 结构域并精确定位至埃（Å）级催化口袋与配体结合残基。',
+    compTitle: '蛋白质家族演化与功能推断',
+    compUnits: 'SSN / Phylogeny / Niche',
+    compDesc: '结合序列相似性网络（SSN）、系统发育与生态位映射，衔接至独立科研工具门户。',
+    compLinkHref: '/lab',
+    compLinkLabel: 'Explore SSN in Lab →',
+  },
+];
+---
+<div class="space-y-8" data-eco-journey>
+  <div class="grid gap-4 border-b border-[var(--color-rule)] pb-4 md:grid-cols-2 text-xs font-mono">
+    <div class="flex items-center gap-2.5 text-[var(--color-accent)]">
+      <span class="h-2 w-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
+      <span>TRACK 01 · PHYSICAL SPATIAL SCALE (m → Å)</span>
+    </div>
+    <div class="flex items-center gap-2.5 text-[var(--color-amber)] md:border-l md:border-dashed md:border-white/15 md:pl-6">
+      <span class="h-2 w-2 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>
+      <span>TRACK 02 · COMPUTATIONAL PIPELINE (NO METRIC UNITS)</span>
+    </div>
+  </div>
+
+  {stages.map((stage) => (
+    <article
+      data-eco-stage={stage.num}
+      class="grid gap-8 border-b border-[var(--color-rule)] pb-10 md:grid-cols-2 md:gap-0 items-center"
+    >
+      <!-- Track 1: Physical Spatial Scale -->
+      <div class="space-y-4 md:pr-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="font-mono text-xs text-[var(--color-accent)] tabular-nums">STAGE {stage.num}</span>
+          <span class="font-mono text-xs text-[var(--color-ink)] tabular-nums">{stage.physScale}</span>
+        </div>
+
+        <div class="media-seamless media-seamless-sm aspect-[16/7] w-full">
+          {stage.num === '01' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Topographic contour lines representing habitat spatial gradients">
+              <rect width="480" height="210" fill="#08090B" />
+              <g fill="none" stroke-linecap="round">
+                <path d="M58 148 Q138 92 222 118 T422 92" stroke="#6F7F74" stroke-width="1.3" opacity="0.55" />
+                <path d="M58 130 Q148 70 236 100 T422 72" stroke="#9CB5AB" stroke-width="1.5" opacity="0.72" />
+                <path d="M58 112 Q158 50 248 82 T422 54" stroke="#A6D8DC" stroke-width="1.6" opacity="0.78" />
+                <path d="M58 164 Q138 118 228 140 T422 116" stroke="#6F7F74" stroke-width="1.1" opacity="0.4" />
+                <path d="M128 168 Q210 132 308 152 T392 140" stroke="#DCECE5" stroke-width="1" stroke-dasharray="4 6" opacity="0.4" />
+              </g>
+              <g fill="#E2B970">
+                <circle cx="152" cy="100" r="3" opacity="0.82" />
+                <circle cx="246" cy="88" r="3.4" opacity="0.9" />
+                <circle cx="334" cy="74" r="2.8" opacity="0.75" />
+              </g>
+            </svg>
+          )}
+          {stage.num === '02' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Translucent rods, cocci, and filaments representing a microbial community">
+              <rect width="480" height="210" fill="#08090B" />
+              <g fill="none" stroke="#9CB5AB" stroke-width="1.8" stroke-linecap="round" opacity="0.65">
+                <path d="M98 130 Q148 88 194 114 T288 86" />
+                <path d="M236 148 Q284 112 340 128 T394 102" stroke="#6F7F74" />
+              </g>
+              <g>
+                <rect x="132" y="66" width="54" height="18" rx="9" transform="rotate(-14 159 75)" fill="#9CB5AB" fill-opacity="0.28" stroke="#DCECE5" stroke-opacity="0.72" />
+                <rect x="268" y="128" width="60" height="18" rx="9" transform="rotate(18 298 137)" fill="#6F7F74" fill-opacity="0.34" stroke="#A6D8DC" stroke-opacity="0.68" />
+                <rect x="196" y="138" width="46" height="16" rx="8" transform="rotate(-22 219 146)" fill="#9CB5AB" fill-opacity="0.25" stroke="#9CB5AB" stroke-opacity="0.7" />
+                <circle cx="222" cy="76" r="11" fill="#A6D8DC" fill-opacity="0.24" stroke="#A6D8DC" stroke-opacity="0.72" />
+                <circle cx="242" cy="92" r="7" fill="#DCECE5" fill-opacity="0.28" stroke="#DCECE5" stroke-opacity="0.65" />
+                <circle cx="332" cy="80" r="9" fill="#9ADCD5" fill-opacity="0.25" stroke="#9ADCD5" stroke-opacity="0.65" />
+                <circle cx="152" cy="136" r="5" fill="#E2B970" fill-opacity="0.78" />
+                <circle cx="364" cy="116" r="4" fill="#E2B970" fill-opacity="0.7" />
+              </g>
+            </svg>
+          )}
+          {stage.num === '03' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Horizontal B-form DNA macromolecule segment at ~2 nanometer width">
+              <rect width="480" height="210" fill="#08090B" />
+              <g stroke-width="2" stroke-linecap="round">
+                <line x1="126" y1="84" x2="126" y2="126" stroke="#9CB5AB" opacity="0.52" />
+                <line x1="158" y1="74" x2="158" y2="136" stroke="#DEC088" opacity="0.72" />
+                <line x1="190" y1="86" x2="190" y2="124" stroke="#6F7F74" opacity="0.6" />
+                <line x1="238" y1="76" x2="238" y2="134" stroke="#A6D8DC" opacity="0.78" />
+                <line x1="270" y1="74" x2="270" y2="136" stroke="#DEC088" opacity="0.72" />
+                <line x1="302" y1="88" x2="302" y2="122" stroke="#9CB5AB" opacity="0.62" />
+                <line x1="350" y1="76" x2="350" y2="134" stroke="#6F7F74" opacity="0.56" />
+              </g>
+              <path d="M84 106 C126 42, 182 168, 238 104 C284 48, 342 166, 396 102" fill="none" stroke="#DCECE5" stroke-width="4.5" stroke-linecap="round" opacity="0.88" />
+              <path d="M84 102 C126 168, 182 42, 238 106 C284 164, 342 48, 396 108" fill="none" stroke="#6F7F74" stroke-width="4" stroke-linecap="round" opacity="0.78" />
+              <circle cx="238" cy="105" r="4" fill="#DCECE5" opacity="0.9" />
+              <circle cx="158" cy="105" r="3" fill="#E2B970" opacity="0.85" />
+            </svg>
+          )}
+          {stage.num === '04' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Abstract folded protein domain ribbon and angstrom-scale active pocket">
+              <rect width="480" height="210" fill="#08090B" />
+              <g fill="none" stroke-linecap="round">
+                <path d="M108 134 C132 56, 206 54, 198 118 C192 166, 266 164, 276 98 C286 48, 356 62, 370 128" stroke="#9CB5AB" stroke-width="5" opacity="0.72" />
+                <path d="M126 142 C158 76, 224 72, 214 128 C206 168, 286 154, 304 92 C318 52, 352 80, 358 120" stroke="#A6D8DC" stroke-width="2.2" opacity="0.84" />
+                <circle cx="242" cy="110" r="24" stroke="#DEC088" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.8" />
+              </g>
+              <g fill="#E2B970">
+                <circle cx="232" cy="104" r="3.8" opacity="0.92" />
+                <circle cx="250" cy="100" r="3" opacity="0.8" />
+                <circle cx="246" cy="120" r="3.5" opacity="0.88" />
+              </g>
+            </svg>
+          )}
+        </div>
+
+        <h3 class="font-display text-lg font-medium tracking-[-0.02em] text-[var(--color-ink)]">
+          {stage.physTitle}
+        </h3>
+        <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">
+          {stage.physDesc}
+        </p>
+      </div>
+
+      <!-- Track 2: Computational Biology Pipeline (Strictly no metric units) -->
+      <div class="space-y-4 border-t border-dashed border-white/15 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <span class="font-mono text-xs text-[var(--color-amber)]">PIPELINE {stage.num}</span>
+          <span class="font-mono text-[11.5px] text-[var(--color-ink)]">{stage.compUnits}</span>
+        </div>
+
+        <div class="media-seamless media-seamless-sm aspect-[16/7] w-full">
+          {stage.num === '01' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Sample metadata matrix diagram with no metric units">
+              <rect width="480" height="210" fill="#08090B" />
+              <g stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="#111216">
+                <rect x="92" y="54" width="64" height="26" rx="6" />
+                <rect x="168" y="54" width="64" height="26" rx="6" />
+                <rect x="244" y="54" width="64" height="26" rx="6" />
+                <rect x="320" y="54" width="64" height="26" rx="6" />
+                <rect x="92" y="92" width="64" height="26" rx="6" />
+                <rect x="168" y="92" width="64" height="26" rx="6" fill="#DEC088" fill-opacity="0.18" stroke="#DEC088" stroke-opacity="0.55" />
+                <rect x="244" y="92" width="64" height="26" rx="6" />
+                <rect x="320" y="92" width="64" height="26" rx="6" fill="#A6D8DC" fill-opacity="0.15" stroke="#A6D8DC" stroke-opacity="0.45" />
+                <rect x="92" y="130" width="64" height="26" rx="6" />
+                <rect x="168" y="130" width="64" height="26" rx="6" />
+                <rect x="244" y="130" width="64" height="26" rx="6" fill="#DEC088" fill-opacity="0.22" stroke="#DEC088" stroke-opacity="0.6" />
+                <rect x="320" y="130" width="64" height="26" rx="6" />
+              </g>
+            </svg>
+          )}
+          {stage.num === '02' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Reads assembling into contigs and MAGs diagram">
+              <rect width="480" height="210" fill="#08090B" />
+              <g stroke-linecap="round">
+                <line x1="88" y1="68" x2="128" y2="68" stroke="#9CB5AB" stroke-width="5" opacity="0.7" />
+                <line x1="112" y1="84" x2="152" y2="84" stroke="#A6D8DC" stroke-width="5" opacity="0.68" />
+                <line x1="94" y1="100" x2="136" y2="100" stroke="#6F7F74" stroke-width="5" opacity="0.7" />
+                <line x1="126" y1="116" x2="164" y2="116" stroke="#9CB5AB" stroke-width="5" opacity="0.62" />
+                <path d="M174 96 L204 96" stroke="#DEC088" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.8" />
+                <line x1="216" y1="82" x2="292" y2="82" stroke="#DCECE5" stroke-width="6.5" opacity="0.82" />
+                <line x1="216" y1="108" x2="306" y2="108" stroke="#DEC088" stroke-width="6.5" opacity="0.78" />
+                <line x1="216" y1="134" x2="278" y2="134" stroke="#9CB5AB" stroke-width="6.5" opacity="0.7" />
+                <path d="M316 106 L342 106" stroke="#DEC088" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.8" />
+                <circle cx="372" cy="106" r="24" fill="none" stroke="#DEC088" stroke-width="4" stroke-dasharray="38 10 22 8 34 10" opacity="0.85" />
+                <circle cx="372" cy="106" r="14" fill="none" stroke="#A6D8DC" stroke-width="2" opacity="0.65" />
+              </g>
+            </svg>
+          )}
+          {stage.num === '03' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="ORFs clustering into profile HMM emission columns diagram">
+              <rect width="480" height="210" fill="#08090B" />
+              <g fill="#DEC088">
+                <rect x="92" y="124" width="16" height="28" rx="4" opacity="0.52" />
+                <rect x="122" y="96" width="16" height="56" rx="4" opacity="0.78" />
+                <rect x="152" y="112" width="16" height="40" rx="4" opacity="0.62" />
+                <rect x="182" y="72" width="16" height="80" rx="4" opacity="0.9" />
+                <rect x="212" y="106" width="16" height="46" rx="4" opacity="0.66" />
+                <rect x="242" y="64" width="16" height="88" rx="4" opacity="0.92" />
+                <rect x="272" y="118" width="16" height="34" rx="4" opacity="0.55" />
+                <rect x="302" y="84" width="16" height="68" rx="4" opacity="0.82" />
+                <rect x="332" y="102" width="16" height="50" rx="4" opacity="0.7" />
+                <rect x="362" y="128" width="16" height="24" rx="4" opacity="0.48" />
+              </g>
+              <line x1="84" y1="152" x2="394" y2="152" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+            </svg>
+          )}
+          {stage.num === '04' && (
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Simplified sequence similarity network preview linked to Lab">
+              <rect width="480" height="210" fill="#08090B" />
+              <g stroke="rgba(230,236,240,0.28)" stroke-width="1.4">
+                <line x1="138" y1="88" x2="168" y2="70" />
+                <line x1="138" y1="88" x2="176" y2="112" />
+                <line x1="168" y1="70" x2="176" y2="112" />
+                <line x1="176" y1="112" x2="242" y2="104" stroke="#DEC088" stroke-opacity="0.65" />
+                <line x1="242" y1="104" x2="306" y2="78" stroke="#DEC088" stroke-opacity="0.65" />
+                <line x1="242" y1="104" x2="320" y2="130" stroke="#DEC088" stroke-opacity="0.6" />
+                <line x1="306" y1="78" x2="346" y2="86" />
+                <line x1="306" y1="78" x2="320" y2="130" />
+                <line x1="346" y1="86" x2="320" y2="130" />
+                <line x1="320" y1="130" x2="368" y2="128" />
+              </g>
+              <g>
+                <circle cx="138" cy="88" r="7" fill="#DCECE5" />
+                <circle cx="168" cy="70" r="6" fill="#A6D8DC" />
+                <circle cx="176" cy="112" r="8" fill="#9CB5AB" />
+                <circle cx="242" cy="104" r="9.5" fill="#DEC088" />
+                <circle cx="306" cy="78" r="7.5" fill="#A6D8DC" />
+                <circle cx="346" cy="86" r="6" fill="#6F7F74" />
+                <circle cx="320" cy="130" r="8" fill="#DCECE5" />
+                <circle cx="368" cy="128" r="6" fill="#9CB5AB" />
+              </g>
+            </svg>
+          )}
+        </div>
+
+        <h3 class="font-display text-lg font-medium tracking-[-0.02em] text-[var(--color-ink)]">
+          {stage.compTitle}
+        </h3>
+        <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">
+          {stage.compDesc}
+        </p>
+        {stage.compLinkHref && stage.compLinkLabel && (
+          <p class="pt-1">
+            <a
+              href={stage.compLinkHref}
+              class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline"
+            >
+              {stage.compLinkLabel}
+            </a>
+          </p>
+        )}
+      </div>
+    </article>
+  ))}
+</div>

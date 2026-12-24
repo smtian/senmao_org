@@ -214,6 +214,84 @@
   color: var(--color-ink);
 }
 
+.prose-academic ul,
+.prose-academic ol {
+  margin: 0 0 1.25rem 1.25rem;
+  color: var(--color-ink-secondary);
+}
+
+.prose-academic ul {
+  list-style-type: disc;
+}
+
+.prose-academic ol {
+  list-style-type: decimal;
+}
+
+.prose-academic li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-academic blockquote {
+  border-left: 2px solid var(--color-amber);
+  background-color: var(--color-bg-elevated);
+  border-radius: 0 14px 14px 0;
+  padding: 0.9rem 1.15rem;
+  margin: 1.5rem 0;
+  color: var(--color-ink-secondary);
+}
+
+.prose-academic blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-academic sup a {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  text-decoration: none;
+  padding: 0 0.15em;
+}
+
+.prose-academic section[data-footnotes] {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.9rem;
+  color: var(--color-ink-secondary);
+}
+
+.code-block-wrap {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.code-block-wrap > pre {
+  margin: 0 !important;
+  padding-right: 5rem !important;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(8, 9, 11, 0.88);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-editorial), color var(--duration-fast) var(--ease-editorial);
+}
+
+.code-copy-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 /* Reduced-motion global override */
 @media (prefers-reduced-motion: reduce) {
   html {

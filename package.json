@@ -17,6 +17,7 @@
     "typecheck": "tsc --noEmit",
     "check:fixtures": "node scripts/check-fixtures.ts",
     "check:prod": "STRICT_NO_FIXTURES=true node scripts/check-fixtures.ts",
+    "import:bib": "node scripts/import-bibtex.ts",
     "cf:dev": "wrangler dev",
     "test:e2e": "playwright test"
   },

@@ -17,9 +17,10 @@ interface Props {
   ogType?: 'website' | 'article';
   hasMath?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  extraMeta?: Array<{ name: string; content: string }>;
 }
 
-const { title, description, canonicalPath, ogType, hasMath = false, jsonLd } = Astro.props;
+const { title, description, canonicalPath, ogType, hasMath = false, jsonLd, extraMeta } = Astro.props;
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -30,6 +31,7 @@ const { title, description, canonicalPath, ogType, hasMath = false, jsonLd } = A
       canonicalPath={canonicalPath}
       ogType={ogType}
       jsonLd={jsonLd}
+      extraMeta={extraMeta}
     />
     {hasMath && <KatexStyles />}
   </head>

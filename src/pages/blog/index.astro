@@ -1,7 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildBreadcrumbJsonLd } from '../../lib/seo';
+import { estimateReadingTime } from '../../lib/reading-time';
 import { siteConfig } from '../../config/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
 const jsonLd = buildBreadcrumbJsonLd([
   { name: 'Home', url: siteConfig.siteUrl },
@@ -13,16 +20,134 @@ const jsonLd = buildBreadcrumbJsonLd([
   description="Academic essays and technical notes on metagenomics, microbial ecology, protein families, and computational biology."
   jsonLd={jsonLd}
 >
-  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-8">
-    <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
-      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Blog</p>
-      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
-        Academic Blog &amp; Research Notes
-      </h1>
-      <p class="max-w-[64ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-        支持 Markdown/MDX、Build-time KaTeX（仅 <code class="font-mono text-xs text-[var(--color-ink)]">hasMath: true</code> 页面按需加载 CSS）与暗色 Shiki 语法高亮（<code class="font-mono text-xs text-[var(--color-ink)]">github-dark-default</code>）。Phase 2 将上线文章详情页、ToC 与 <code class="font-mono text-xs text-[var(--color-ink)]">/rss.xml</code>。
-      </p>
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-10">
+    <header class="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--color-rule)] pb-8">
+      <div class="space-y-4">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Blog</p>
+        <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
+          Academic Blog &amp; Research Notes
+        </h1>
+        <p class="max-w-[64ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+          支持 Markdown/MDX、Build-time KaTeX（仅 <code class="font-mono text-xs text-[var(--color-ink)]">hasMath: true</code> 文章外链加载 <code class="font-mono text-xs text-[var(--color-ink)]">/katex/katex.min.css</code>）与暗色 Shiki 语法高亮（<code class="font-mono text-xs text-[var(--color-ink)]">github-dark-default</code>）。草稿在构建与 RSS 中自动剔除。
+        </p>
+      </div>
+      <a
+        href="/rss.xml"
+        class="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-amber)]/45 px-5 font-mono text-xs text-[var(--color-amber)] hover:bg-white/[0.04] transition-colors"
+      >
+        RSS Feed ↗
+      </a>
     </header>
-    <p class="text-sm text-[var(--color-ink-muted)]">[Phase 1 骨架] 暂无已发布文章。</p>
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter posts by tag">
+        <button
+          type="button"
+          data-blog-tag=""
+          aria-pressed="true"
+          class="blog-tag-btn min-h-[44px] rounded-full border border-[var(--color-accent)] bg-white/[0.06] px-4 font-mono text-xs text-[var(--color-ink)] transition-colors"
+        >
+          All
+        </button>
+        {allTags.map((tag) => (
+          <button
+            type="button"
+            data-blog-tag={tag}
+            aria-pressed="false"
+            class="blog-tag-btn min-h-[44px] rounded-full border border-white/15 px-4 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-white/[0.05] hover:text-[var(--color-ink)] transition-colors"
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+      <p id="blog-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
+        {posts.length} published note(s)
+      </p>
+    </div>
+
+    <div class="border-t border-[var(--color-rule)]">
+      {posts.map((post) => {
+        const readMin = estimateReadingTime(post.body ?? '');
+        return (
+          <article
+            data-blog-item
+            data-tags={post.data.tags.join(',')}
+            class="border-b border-[var(--color-rule)] py-7"
+          >
+            <a
+              href={`/blog/${post.id}`}
+              class="group grid gap-3 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
+            >
+              <div class="sm:col-span-2 space-y-1 font-mono text-xs">
+                <p class="text-[var(--color-ink-muted)] tabular-nums">
+                  {post.data.pubDate.toISOString().slice(0, 10)}
+                </p>
+                <p class="text-[var(--color-ink-secondary)]">{post.data.category}</p>
+              </div>
+              <div class="sm:col-span-8 space-y-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h2 class="font-display text-xl font-normal tracking-[-0.02em] text-[var(--color-ink)] group-hover:text-[var(--color-accent)] transition-colors">
+                    {post.data.title}
+                  </h2>
+                  {post.data.hasMath && (
+                    <span class="rounded-full border border-[var(--color-accent)]/40 px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--color-accent)]">
+                      KaTeX
+                    </span>
+                  )}
+                  {post.data.isSampleFixture && (
+                    <span class="rounded-full border border-[var(--color-amber)]/40 px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--color-amber)]">
+                      SAMPLE
+                    </span>
+                  )}
+                </div>
+                <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">
+                  {post.data.description}
+                </p>
+                <p class="font-mono text-[11px] text-[var(--color-ink-muted)]">
+                  {post.data.tags.join(' · ')}
+                </p>
+              </div>
+              <div class="sm:col-span-2 sm:text-right font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
+                {readMin} min read
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </div>
   </section>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blog-tag]'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-item]'));
+    const countEl = document.getElementById('blog-count');
+
+    function setActiveTag(tag: string): void {
+      let visible = 0;
+      for (const item of items) {
+        const tags = (item.dataset.tags ?? '').split(',');
+        const show = !tag || tags.includes(tag);
+        item.hidden = !show;
+        if (show) visible++;
+      }
+      for (const btn of buttons) {
+        const active = (btn.dataset.blogTag ?? '') === tag;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-[var(--color-accent)]', active);
+        btn.classList.toggle('bg-white/[0.06]', active);
+        btn.classList.toggle('text-[var(--color-ink)]', active);
+        btn.classList.toggle('border-white/15', !active);
+        btn.classList.toggle('text-[var(--color-ink-secondary)]', !active);
+      }
+      if (countEl) {
+        countEl.textContent = tag
+          ? `${visible} note(s) tagged "${tag}"`
+          : `${visible} published note(s)`;
+      }
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => setActiveTag(btn.dataset.blogTag ?? ''));
+    }
+  </script>
 </BaseLayout>

@@ -7,6 +7,7 @@ interface Props {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  extraMeta?: Array<{ name: string; content: string }>;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   jsonLd,
+  extraMeta = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
@@ -27,6 +29,7 @@ const fullTitle = title === siteConfig.authorName ? title : `${title} — ${site
 <link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${siteConfig.authorName} — Blog RSS`} href="/rss.xml" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={ogType} />
@@ -35,6 +38,9 @@ const fullTitle = title === siteConfig.authorName ? title : `${title} — ${site
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
+{extraMeta.map((meta) => (
+  <meta name={meta.name} content={meta.content} />
+))}
 {jsonLd && (
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 )}

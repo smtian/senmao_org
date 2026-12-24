@@ -1,7 +1,7 @@
 # 分阶段实施计划（`TASKS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** **Phase 0 & Phase 1 已全部完成，待确认启动 Phase 2（完整纯静态学术 MVP）**  
+**当前状态：** **Phase 0、Phase 1 与 Phase 2（完整纯静态学术 MVP）已全部完成，待确认启动 Phase 3（首页 3D B-DNA WebGL）**  
 **排期原则：** **MVP 优先** — 先交付结构完整、可部署、经过 Playwright 验证的纯静态站点，再逐步叠加三大科学可视化。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
 
 ---
@@ -31,21 +31,21 @@
 
 ---
 
-## Phase 2 — 完整纯静态学术 MVP（不含重型动效）
+## Phase 2 — 完整纯静态学术 MVP（不含重型动效） *(已完成)*
 
 *目标：一次性交付所有核心学术页面（配高质量静态圆角 SVG 图版）、Zotero/BibTeX 导入脚本与端到端测试。*
 
-- [ ] **P2-01** 制作清晰标记 `isSampleFixture: true` 的示例数据（4 大集合 + `src/data/cv.yaml`）并覆盖所有字段边界。
-- [ ] **P2-02** 实现静态 SVG 图版组件：`EcoScalePlates.astro`（**严格双轨分离物理尺度与计算流程**）与 `ProteinNetFallback.astro`，统一包裹 `.media-seamless`。
-- [ ] **P2-03** 完善首页精选导览行（Research 双轨概要、Selected Publications、Lab 工具、Blog 笔记与 CV/Calendar 入口）。
-- [ ] **P2-04** 完成 `/research` 与 `/research/[id]`（静态双轨图板 + 跨集合论文/工具关联）。
-- [ ] **P2-05** 完成 `src/lib/bibtex.ts`、`scripts/import-bibtex.ts`（Zotero/Better BibTeX 离线增量导入）及 `/publications`（零后端筛选、全文检索、展开 `Takeaway`/`Abstract`、一键复制 BibTeX、仅 `openAccess: true` 标示）。
-- [ ] **P2-06** 完成学术博客（`hasMath` 条件加载 KaTeX、Shiki 暗色代码块复制、脚注、粘性 ToC、`/blog`、`/blog/[id]`、`/rss.xml`）。
-- [ ] **P2-07** 完成 `/lab` 与 `/lab/[id]`（静态 `ProteinNetFallback`、工具筛选、显式开源协议、`SoftwareApplication` JSON-LD、一键复制引用）。
-- [ ] **P2-08** 完善 `/cv`（同步 `publications`/`lab`、白底 `@media print`、读取手动维护 `public/cv/cv.pdf` 字节数与更新日期）。
-- [ ] **P2-09** 补充 MVP Playwright E2E 与 `@axe-core/playwright` 测试（覆盖所有详情页、筛选、BibTeX 复制、KaTeX 按需加载校验）。
+- [x] **P2-01** 制作清晰标记 `isSampleFixture: true` 的示例数据（4 大集合共 13 条 + `src/data/cv.yaml` + `src/lib/cv.ts`，含 `draft: true` 草稿与省略 `openAccess` 验证默认 `false`）。
+- [x] **P2-02** 实现静态 SVG 图版组件：`EcoScalePlates.astro`（**严格双轨分离物理尺度与计算流程**）与 `ProteinNetFallback.astro`，统一包裹 `.media-seamless`。
+- [x] **P2-03** 完善首页精选导览行（Research 双轨概要、Selected Publications、Lab 工具、Blog 笔记与 RSS 入口，保持纯中性 `#08090B` 细线排版）。
+- [x] **P2-04** 完成 `/research` 与 `/research/[id]`（静态双轨图板 + 跨集合论文/工具关联）。
+- [x] **P2-05** 完成 `src/lib/bibtex.ts`、`src/lib/publications.ts`、`scripts/import-bibtex.ts`（基于 `@retorquere/bibtex-parser` WASM `initSync` 增量合并并已实测 `--dry-run`）及 `/publications`（零后端筛选、URL Query 同步、展开 `Takeaway`/`Abstract`/`BibTeX`、一键复制 BibTeX/Citation、仅 `openAccess: true` 标示）。
+- [x] **P2-06** 完成学术博客（`hasMath` 条件外链 KaTeX、可键盘聚焦滚动公式 `tabindex="0"`、Shiki 暗色代码块一键复制、GFM 脚注、粘性 ToC、`/blog` 标签筛选、`/blog/[id]`、`/rss.xml` 剔除草稿）。
+- [x] **P2-07** 完成 `/lab` 与 `/lab/[id]`（静态 `ProteinNetFallback` + 键盘可达集群隔离按钮、工具筛选、显式开源协议、`SoftwareApplication` JSON-LD、一键复制引用）。
+- [x] **P2-08** 完善 `/cv`（同步 `publications`/`lab`、白底 `@media print` 反转实测 `rgb(255,255,255)` / `rgb(0,0,0)`、读取手动维护 `public/cv/cv.pdf` 字节数与更新日期）。
+- [x] **P2-09** 补充 MVP Playwright E2E 与 `@axe-core/playwright` 测试（`tests/e2e/mvp.spec.ts`），连同 `smoke.spec.ts` 在桌面/移动全量实测通过（`43 passed, 1 skipped`）。
 
-**退出条件：** 完整学术站点在**零动画库（无 Three.js、无 GSAP）**状态下即可正式部署使用，全路由通过 Playwright + axe-core WCAG 2.2 AA 测试。
+**退出条件（已满足）：** 完整学术站点在**零动画库（无 Three.js、无 GSAP）**状态下构建 16 页（`3.53s`），全站单页 JS `< 2 KB gz`，全路由通过 `wrangler dev` + Playwright + `@axe-core/playwright` WCAG 2.2 AA 测试（`43 passed, 1 skipped`）。
 
 ---
 

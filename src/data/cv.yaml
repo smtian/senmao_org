@@ -1,8 +1,42 @@
 isSampleFixture: true
-lastUpdated: "待填写"
-summary: "[示例占位] 本文件将在 Phase 2 与真实履历同步；当前仅作为结构验证骨架。"
-education: []
-experience: []
-grants: []
-teaching: []
-service: []
+lastUpdated: "2026-04 (Sample)"
+summary: "[Sample Fixture] Placeholder academic CV synchronized automatically with the publications and lab collections. Replace all bracketed entries and set isSampleFixture: false before production launch."
+education:
+  - period: "[YYYY – YYYY]"
+    degree: "[Degree Placeholder · e.g., Ph.D. in Computational Biology]"
+    institution: "[Institution Placeholder]"
+    location: "[City, Country]"
+    notes: "[Dissertation / advisor placeholder — do not publish unverified credentials.]"
+  - period: "[YYYY – YYYY]"
+    degree: "[Degree Placeholder · e.g., B.Sc. in Bioinformatics]"
+    institution: "[Institution Placeholder]"
+    location: "[City, Country]"
+    notes: "[Honors or thesis topic placeholder.]"
+experience:
+  - period: "[YYYY – Present]"
+    role: "[Role Placeholder · e.g., Postdoctoral / Graduate Researcher]"
+    organization: "[Laboratory / Department Placeholder]"
+    location: "[City, Country]"
+    highlights:
+      - "[Sample highlight] Metagenomic assembly and microbial ecology pipeline maintenance."
+      - "[Sample highlight] Sequence similarity network analysis for uncultivated protein families."
+  - period: "[YYYY – YYYY]"
+    role: "[Prior Research Role Placeholder]"
+    organization: "[Institution Placeholder]"
+    location: "[City, Country]"
+    highlights:
+      - "[Sample highlight] Reproducible open-source bioinformatics tooling."
+grants:
+  - year: "[YYYY]"
+    title: "[Fellowship / Grant Title Placeholder]"
+    funder: "[Funding Agency Placeholder]"
+    note: "[Sample entry]"
+teaching:
+  - period: "[YYYY]"
+    course: "[Course Placeholder · Computational Microbial Ecology]"
+    role: "[Teaching Assistant / Guest Lecturer]"
+    institution: "[Institution Placeholder]"
+service:
+  - role: "[Reviewer Placeholder]"
+    venue: "[Journal / Symposium Placeholder]"
+    period: "[YYYY – Present]"
