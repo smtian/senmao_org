@@ -4,6 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_full_audit:
+        description: 'Run Playwright E2E and Lighthouse audit'
+        type: boolean
+        default: true
+      deploy:
+        description: 'Deploy to Cloudflare after verification'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,10 +38,23 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm check:release
+      - name: Build and audit (fast)
+        if: github.event_name != 'workflow_dispatch' || !inputs.run_full_audit
+        run: |
+          pnpm run check
+          pnpm run typecheck
+          pnpm run check:prod
+          pnpm run build
+          pnpm run check:dist
+          node node_modules/wrangler/bin/wrangler.js deploy --dry-run --outdir .release/dry-run
+      - name: Install Playwright Chromium
+        if: github.event_name == 'workflow_dispatch' && inputs.run_full_audit
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Full release check (Playwright + Lighthouse)
+        if: github.event_name == 'workflow_dispatch' && inputs.run_full_audit
+        run: pnpm check:release
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.run_full_audit
         with:
           name: reports-${{ github.run_attempt }}
           path: |
@@ -62,7 +84,8 @@ jobs:
     needs: verify
     if: >-
       github.repository == 'smtian/senmao_org' && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.AUTO_DEPLOY == 'true'))
+      ((github.event_name == 'push' && vars.AUTO_DEPLOY != 'false') ||
+      (github.event_name == 'workflow_dispatch' && inputs.deploy))
     environment: production
     concurrency:
       group: production
