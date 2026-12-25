@@ -49,7 +49,7 @@ export const siteConfig: SiteConfig = {
     orcid: 'https://orcid.org/0009-0001-2459-0290',
     scholar: 'https://scholar.google.com/citations?user=8SMb1wcAAAAJ&hl=en',
     github: 'https://github.com/smtian',
-    email: 'smtian1204@gmail.com',
+    email: 'tian@senmao.org',
   },
   calendarBookingUrl: 'https://calendar.app.google/MyHTuoouzAA1tsyS6',
   nav: [

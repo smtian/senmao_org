@@ -22,7 +22,7 @@ const jsonLd = buildBreadcrumbJsonLd([
       <p class="reading">I welcome conversations about microbial genomics, computational biology and research software.</p>
     </header>
     <div class="grid gap-8 md:grid-cols-2 border-y border-[var(--color-rule)] py-8">
-      <div>
+      <div id="email">
         <h2 class="text-xl mb-2">Email</h2>
         <a href={'mailto:' + siteConfig.profiles.email} class="block py-2 text-lg hover:underline">{siteConfig.profiles.email}</a>
         <CopyButton label="Copy email" value={siteConfig.profiles.email} />

@@ -7,5 +7,5 @@ const { showEmail = true } = Astro.props;
   {github && <a class="py-3 hover:underline" href={github}>GitHub ↗</a>}
   {orcid && <a class="py-3 hover:underline" href={orcid}>ORCID ↗</a>}
   {scholar && <a class="py-3 hover:underline" href={scholar}>Google Scholar ↗</a>}
-  {showEmail && <a class="py-3 hover:underline" href={'mailto:' + email}>Email ↗</a>}
+  {showEmail && email && <a class="py-3 hover:underline" href="/contact/#email">Email →</a>}
 </div>
