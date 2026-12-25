@@ -13,6 +13,7 @@ interface Finding {
 const findings: Finding[] = [];
 
 function checkYamlObject(relPath: string, data: unknown): void {
+  if (Array.isArray(data)) return data.forEach(item => checkYamlObject(relPath, item));
   if (data && typeof data === 'object' && !Array.isArray(data)) {
     const obj = data as Record<string, unknown>;
     if (obj.isSampleFixture === true) {
@@ -25,15 +26,15 @@ function scanContentDir(collection: string): void {
   const dir = path.join(root, 'src', 'content', collection);
   if (!fs.existsSync(dir)) return;
 
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true, recursive: true })) {
     if (!entry.isFile()) continue;
-    const full = path.join(dir, entry.name);
+    const full = path.join(entry.parentPath, entry.name);
     const rel = path.relative(root, full);
     const ext = path.extname(entry.name).toLowerCase();
     const raw = fs.readFileSync(full, 'utf8');
 
     if (ext === '.md' || ext === '.mdx') {
-      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      const match = raw.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/);
       if (match?.[1]) {
         checkYamlObject(rel, load(match[1]));
       }

@@ -1,6 +1,8 @@
 import { siteConfig } from '../config/site';
 import type { CollectionEntry } from 'astro:content';
 
+const personId = siteConfig.siteUrl + '/#person';
+
 export function buildPersonJsonLd(): Record<string, unknown> {
   const sameAs = [
     siteConfig.profiles.orcid,
@@ -11,6 +13,7 @@ export function buildPersonJsonLd(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': personId,
     name: siteConfig.authorName,
     url: siteConfig.siteUrl,
     jobTitle: siteConfig.isSampleProfile ? undefined : siteConfig.role,
@@ -46,17 +49,17 @@ export function buildScholarlyArticleJsonLd(
     '@context': 'https://schema.org',
     '@type': 'ScholarlyArticle',
     headline: pub.title,
-    author: pub.authors.map((a) => ({ '@type': 'Person', name: a.name })),
+    author: pub.authors.map((a) => ({ '@type': 'Person', name: a.name, '@id': a.isSelf ? personId : undefined })),
     datePublished: pub.month
       ? `${pub.year}-${String(pub.month).padStart(2, '0')}`
       : String(pub.year),
     isPartOf: {
-      '@type': 'Periodical',
+      '@type': pub.type === 'journal' ? 'Periodical' : 'CreativeWork',
       name: pub.venue,
     },
     identifier: pub.doi ? `https://doi.org/${pub.doi}` : undefined,
     url: pub.url ?? pageUrl,
-    isAccessibleForFree: pub.openAccess,
+    isAccessibleForFree: pub.openAccess || undefined,
     keywords: pub.domains.length > 0 ? pub.domains.join(', ') : undefined,
   };
 }
@@ -72,6 +75,7 @@ export function buildBlogPostingJsonLd(
     description: post.description,
     author: {
       '@type': 'Person',
+      '@id': personId,
       name: siteConfig.authorName,
       url: siteConfig.siteUrl,
     },
@@ -104,10 +108,15 @@ export function buildSoftwareApplicationJsonLd(
     softwareVersion: tool.version,
     license: tool.license,
     url: tool.launchUrl ?? pageUrl,
-    codeRepository: tool.repoUrl,
+    hasPart: tool.repoUrl ? {
+      '@type': 'SoftwareSourceCode',
+      name: tool.title,
+      codeRepository: tool.repoUrl,
+    } : undefined,
     sameAs: tool.launchUrl ? pageUrl : undefined,
     author: {
       '@type': 'Person',
+      '@id': personId,
       name: siteConfig.authorName,
       url: siteConfig.siteUrl,
     },

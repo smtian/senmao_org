@@ -15,11 +15,11 @@ const tools = (await getCollection('lab')).sort((a, b) => a.data.order - b.data.
 
 const jsonLd = buildBreadcrumbJsonLd([
   { name: 'Home', url: siteConfig.siteUrl },
-  { name: 'CV', url: `${siteConfig.siteUrl}/cv` },
+  { name: 'CV', url: `${siteConfig.siteUrl}/cv/` },
 ]);
 ---
 <BaseLayout
-  title="CV"
+  title="Curriculum Vitae"
   description="Education, research experience, publications and software by Senmao Tian."
   jsonLd={jsonLd}
 >
@@ -114,20 +114,20 @@ const jsonLd = buildBreadcrumbJsonLd([
           <li class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
             <span class="sm:col-span-3 font-mono text-xs text-[var(--color-accent)]">{pub.data.year} · {pub.data.shortVenue ?? pub.data.venue}</span>
             <div class="sm:col-span-9">
-              <a class="font-medium hover:underline" href={'/publications#' + pub.id}>{publicationTitle(pub)}</a>
+              <a class="font-medium hover:underline" href={'/publications/#' + pub.id}>{publicationTitle(pub)}</a>
               <p class="text-sm text-[var(--color-ink-secondary)]">{formatAuthorList(pub.data.authors)}</p>
               <p class="text-xs text-[var(--color-amber)]">{authorship(pub) === 'first' ? 'First author' : 'Co-first author'}{pub.data.oral && ' · Oral presentation'}</p>
             </div>
           </li>
         ))}
       </ol>
-      <a class="action-link" href="/publications">Full list · {siteConfig.siteUrl}/publications</a>
+      <a class="action-link" href="/publications/">Full list · {siteConfig.siteUrl}/publications</a>
     </section>
 
     {[
       { heading: 'Research projects & software', entries: [
         ...cv.projects,
-        ...tools.map(t => ({period: t.data.stack.join(' · '), title: t.data.title, description: t.data.tagline, href: '/lab/' + t.id})),
+        ...tools.map(t => ({period: t.data.stack.join(' · '), title: t.data.title, description: t.data.tagline, href: '/lab/' + t.id + '/'})),
       ] },
       { heading: 'Honors & awards', entries: cv.awards },
       { heading: 'Volunteer experience', entries: cv.volunteering },

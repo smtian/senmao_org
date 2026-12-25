@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
@@ -10,7 +11,11 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   output: 'static',
   site: 'https://senmao.org',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({
+    // Sitemap runs after Astro has rendered the filtered, non-draft blog.
+    filter: url => new URL(url).pathname !== '/blog/' ||
+      !readFileSync(new URL('./dist/blog/index.html', import.meta.url), 'utf8').includes('noindex, follow'),
+  })],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],

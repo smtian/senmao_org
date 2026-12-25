@@ -30,6 +30,9 @@ volume: '40'
 issue: '31'
 pages: 25914–25922
 booktitle: Proceedings of the AAAI Conference on Artificial Intelligence
+doi: 10.1609/aaai.v40i31.39791
+url: https://ojs.aaai.org/index.php/AAAI/article/view/39791
+preprintUrl: https://arxiv.org/abs/2511.18773
 rawBibtex: |-
   @inproceedings{tian2026sampling,
     title={Sampling control for imbalanced calibration in semi-supervised learning},

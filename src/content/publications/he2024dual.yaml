@@ -34,6 +34,7 @@ citationKey: he2024dual
 bibtexType: inproceedings
 pages: 1487–1493
 booktitle: 2024 IEEE International Conference on Image Processing (ICIP)
+doi: 10.1109/icip51287.2024.10648112
 rawBibtex: |-
   @inproceedings{he2024dual,
     title={Dual attention enhanced transformer for image defocus deblurring},

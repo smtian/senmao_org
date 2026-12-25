@@ -51,11 +51,13 @@ export function supportsWebGL2(): boolean {
   }
 }
 
-export function getCappedDpr(): number {
-  if (typeof window === 'undefined') return 1;
-  const dpr = window.devicePixelRatio || 1;
+export function useLightRendering(): boolean {
   const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
   const cores = navigator.hardwareConcurrency || 8;
-  const cap = (mem !== undefined && mem <= 4) || cores <= 4 ? 1.5 : 2;
-  return Math.min(dpr, cap);
+  return (mem !== undefined && mem <= 4) || cores <= 4 || window.matchMedia('(max-width: 640px)').matches;
+}
+
+export function getCappedDpr(): number {
+  if (typeof window === 'undefined') return 1;
+  return Math.min(window.devicePixelRatio || 1, useLightRendering() ? 1.5 : 2);
 }

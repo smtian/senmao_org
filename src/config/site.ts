@@ -54,12 +54,12 @@ export const siteConfig: SiteConfig = {
   calendarBookingUrl: 'https://calendar.app.google/MyHTuoouzAA1tsyS6',
   nav: [
     { label: 'About', href: '/#about' },
-    { label: 'Research', href: '/research' },
-    { label: 'Publications', href: '/publications' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Lab', href: '/lab' },
-    { label: 'CV', href: '/cv' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Research', href: '/research/' },
+    { label: 'Publications', href: '/publications/' },
+    { label: 'Blog', href: '/blog/' },
+    { label: 'Lab', href: '/lab/' },
+    { label: 'CV', href: '/cv/' },
+    { label: 'Contact', href: '/contact/' },
   ],
   isSampleProfile: false,
 };

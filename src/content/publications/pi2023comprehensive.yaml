@@ -46,6 +46,8 @@ citationKey: pi2023comprehensive
 bibtexType: inproceedings
 pages: 1–5
 booktitle: ICASSP 2023-2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+doi: 10.1109/icassp49357.2023.10096834
+preprintUrl: https://arxiv.org/abs/2304.06497
 rawBibtex: |-
   @inproceedings{pi2023comprehensive,
     title={A comprehensive comparison of projections in omnidirectional super-resolution},

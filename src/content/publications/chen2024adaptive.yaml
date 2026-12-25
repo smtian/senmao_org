@@ -34,6 +34,7 @@ citationKey: chen2024adaptive
 bibtexType: inproceedings
 pages: 6720–6724
 booktitle: ICASSP 2024-2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+doi: 10.1109/icassp48485.2024.10447866
 rawBibtex: |-
   @inproceedings{chen2024adaptive,
     title={Adaptive quantization with mixed-precision based on low-cost proxy},

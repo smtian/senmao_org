@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout
+<BaseLayout notFound
   title="404 Not Found"
   description="The requested page could not be found."
 >
@@ -21,13 +21,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Return Home
       </a>
       <a
-        href="/publications"
+        href="/publications/"
         class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-accent)] hover:underline underline-offset-4"
       >
         Publications
       </a>
       <a
-        href="/lab"
+        href="/lab/"
         class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
       >
         Lab Tools

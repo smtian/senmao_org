@@ -132,3 +132,7 @@
 - 头像同源色 B-DNA 与 `/research` 双轨叙事动效规范：[`ANIMATION.md`](./ANIMATION.md)
 - 开发约束与维护手册：[`AGENTS.md`](./AGENTS.md)
 - Phase 0–8 分阶段任务与当前进度：[`TASKS.md`](./TASKS.md)
+
+## Phase 8 发布约定
+
+分享图 `public/og/default.png` 为 1200 × 630，沿用黑底、首页 DNA 静态图形和本地字体。更新身份或图形后执行 `pnpm build`、`pnpm generate:og`，检查裁剪和文字后重新构建。OG 和 Twitter 大图共用此资源，不加入页面首屏。 详见[发布手册](./DEPLOYMENT.md)。

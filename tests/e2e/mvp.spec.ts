@@ -85,10 +85,10 @@ test.describe('Phase 2 Static Academic MVP', () => {
 
   test('Home links only to four first-author papers', async ({page}) => {
     await page.goto('/');
-    const papers = page.locator('a[href^="/publications#"]');
+    const papers = page.locator('a[href^="/publications/#"]');
     await expect(papers).toHaveCount(4);
     for (const href of await papers.evaluateAll(nodes => nodes.map(a => (a as HTMLAnchorElement).hash))) {
-      await page.goto('/publications' + href);
+      await page.goto('/publications/' + href);
       await expect(page.locator(href)).toHaveAttribute('data-credit', 'first');
     }
   });
@@ -129,8 +129,8 @@ test.describe('Phase 2 Static Academic MVP', () => {
 
   test('Research page renders 4 dual-track stages separating physical scale from computational pipeline', async ({ page }) => {
     await page.goto('/research', { waitUntil: 'networkidle' });
-    await expect(page.locator('main a[href="/lab"]')).toHaveCount(0);
-    await expect(page.locator('main a[href="/research/gmgcv2"]')).toBeInViewport();
+    await expect(page.locator('main a[href="/lab/"]')).toHaveCount(0);
+    await expect(page.locator('main a[href="/research/gmgcv2/"]')).toBeInViewport();
     await expect(page.locator('[data-eco-stage]')).toHaveCount(4);
     const bodyText = await page.locator('main').innerText();
     expect(bodyText).toContain('PHYSICAL SPATIAL SCALE');

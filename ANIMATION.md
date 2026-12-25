@@ -129,3 +129,7 @@ flowchart LR
 - 产品功能分配与无障碍指标：[`PRD.md`](./PRD.md)
 - 开发期强制约束：[`AGENTS.md`](./AGENTS.md)
 - Phase 0–8 分阶段任务清单：[`TASKS.md`](./TASKS.md)
+
+## Phase 8 发布约定
+
+首页初次挂载时，视口宽度 ≤640px、可用内存提示 ≤4 GB 或逻辑核数 ≤4 任一条件触发轻量模式。降低管线细分、优先低功耗 GPU、约 30 fps，轻量 DPR 上限 1.5，普通上限 2。离屏暂停，pagehide 销毁，往返缓存恢复时重新检查动效偏好。WebGL 真渲染测试单独串行执行，性能测试保留页面脚本。 详见[发布手册](./DEPLOYMENT.md)。

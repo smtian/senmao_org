@@ -1,7 +1,7 @@
 # 技术架构、版本锁定与原型验证（`ARCHITECTURE.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–7 已完成，Phase 8 待确认
+**当前状态：** Phase 0–7 已完成，Phase 8 进行中
 **部署目标：** **Cloudflare Workers Static Assets**（纯静态 `output: 'static'`，零后端脚本）
 
 **Phase 7** — 论文按年份、作者身份、月份和题名排序，身份判断集中在 src/lib/publications.ts。shortVenue 与 oral 是可选人工字段，导入时保留。CV 数据新增 projects、awards 和 volunteering 数组，含 period、title、description。Google Scholar 个人链接进入 Person.sameAs。
@@ -217,7 +217,7 @@ senmao_org/
 - **Phase 5** *(已完成)* — **Personal Lab**：重构为个人独立网站、科研软件、实用工具与实验性项目门户（封面/截图、弹性元数据、取消必做 Canvas2D SSN）
 - **Phase 6** *(已完成)* — **Real Academic Content**：完善真实个人资料、论文、CV、学术账号、Calendar 配置，删除虚构示例并支持优雅空状态
 - **Phase 7** *(已完成)* — **Visual & UX Refinement**：统一视觉语言、清除开发态文案/阶段编号/占位字样、完善响应式与博客阅读体验
-- **Phase 8** *(待确认)* — **Production Release**：建立强制发布质量检查门禁，完成真实预约、性能、SEO、安全验收并部署至 Cloudflare `senmao.org`
+- **Phase 8** *(进行中)* — **Production Release**：建立强制发布质量检查门禁，完成真实预约、性能、SEO、安全验收并部署至 Cloudflare `senmao.org`
 
 ---
 
@@ -228,3 +228,7 @@ senmao_org/
 - 可视化细节与降级矩阵：[`ANIMATION.md`](./ANIMATION.md)
 - 工程约束与操作手册：[`AGENTS.md`](./AGENTS.md)
 - Phase 0–8 任务清单：[`TASKS.md`](./TASKS.md)
+
+## Phase 8 发布约定
+
+CI 锁定 Node 22.23.5、pnpm 12.21.0，产物检查使用 parse5 8.1.1 和 es-module-lexer 3.0.6，Lighthouse 13.0.1 使用兼容的 OpenTelemetry API 1.9.0。verify 在本地 Worker 上运行 E2E 和性能检查。仅 main 可将 dist 与 wrangler.jsonc 归档，deploy 核验 SHA-256 与 main HEAD 后直接发布。workers_dev 与 preview_urls 关闭，域名在控制台管理。 详见[发布手册](./DEPLOYMENT.md)。

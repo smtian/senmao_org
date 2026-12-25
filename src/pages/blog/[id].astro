@@ -21,11 +21,11 @@ const readMin = estimateReadingTime(entry.body ?? '');
 const allResearch = await getCollection('research');
 const relatedResearch = allResearch.filter((r) => entry.data.relatedResearchIds.includes(r.id));
 
-const pageUrl = `${siteConfig.siteUrl}/blog/${entry.id}`;
+const pageUrl = `${siteConfig.siteUrl}/blog/${entry.id}/`;
 const jsonLd = [
   buildBreadcrumbJsonLd([
     { name: 'Home', url: siteConfig.siteUrl },
-    { name: 'Blog', url: `${siteConfig.siteUrl}/blog` },
+    { name: 'Blog', url: `${siteConfig.siteUrl}/blog/` },
     { name: entry.data.title, url: pageUrl },
   ]),
   buildBlogPostingJsonLd(entry.data, pageUrl),
@@ -40,7 +40,7 @@ const jsonLd = [
 >
   <article class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20">
     <header class="max-w-3xl space-y-5 border-b border-[var(--color-rule)] pb-8">
-      <a href="/blog" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]">
+      <a href="/blog/" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]">
         ← Back to Blog
       </a>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
@@ -108,7 +108,7 @@ const jsonLd = [
             <ul class="space-y-2">
               {relatedResearch.map((project) => (
                 <li>
-                  <a href={`/research/${project.id}`} class="text-sm text-[var(--color-accent)] hover:underline">
+                  <a href={`/research/${project.id}/`} class="text-sm text-[var(--color-accent)] hover:underline">
                     {project.data.title} →
                   </a>
                 </li>

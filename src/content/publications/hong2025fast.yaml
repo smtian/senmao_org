@@ -40,6 +40,7 @@ citationKey: hong2025fast
 bibtexType: inproceedings
 pages: 1–6
 booktitle: 2025 IEEE International Conference on Multimedia and Expo (ICME)
+doi: 10.1109/icme59968.2025.11209474
 rawBibtex: |-
   @inproceedings{hong2025fast,
     title={FAST: Facial Avatar Animation via Spatial-Temporal Aggregation},

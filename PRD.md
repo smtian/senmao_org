@@ -1,7 +1,7 @@
 # 产品需求文档（`PRD.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–7 已完成，Phase 8 待确认
+**当前状态：** Phase 0–7 已完成，Phase 8 进行中
 **最后更新：** 2026-12-24  
 **架构模式：** Static-First、零后端、长期可维护学术 Web Hub
 
@@ -154,3 +154,7 @@
 - 头像同源色 B-DNA 与 `/research` 双轨叙事动效规范：[`ANIMATION.md`](./ANIMATION.md)
 - 贡献者与 AI Agent 不可违反约束：[`AGENTS.md`](./AGENTS.md)
 - Phase 0–8 实施阶段与门禁清单：[`TASKS.md`](./TASKS.md)
+
+## Phase 8 发布约定
+
+目录链接采用带尾斜杠的规范网址，筛选参数不进入 canonical。空博客 noindex 且不进入站点地图，首篇公开后恢复，RSS 常开。404 无 canonical。论文列表使用 ItemList 和 ScholarlyArticle，共享 Person 标识，不批量写入单篇 Highwire 标签。首页移动、桌面和六个主栏目移动各测三次，性能中位数分别至少 85、90、95，CLS 中位数小于 0.05。现场 INP 待上线后评估。 详见[发布手册](./DEPLOYMENT.md)。

@@ -35,6 +35,7 @@ volume: '3'
 issue: '1'
 pages: 48–58
 publisher: Beijing Zhongke Journal Publising Co. Ltd.
+doi: 10.3724/2097-3063.20260004
 rawBibtex: |-
   @article{guo3applications,
     year={2026},

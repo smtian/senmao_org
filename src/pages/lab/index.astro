@@ -26,11 +26,11 @@ const statusBadgeClass = (status: string): string => {
 
 const jsonLd = buildBreadcrumbJsonLd([
   { name: 'Home', url: siteConfig.siteUrl },
-  { name: 'Lab', url: `${siteConfig.siteUrl}/lab` },
+  { name: 'Lab', url: `${siteConfig.siteUrl}/lab/` },
 ]);
 ---
 <BaseLayout
-  title="Personal Lab"
+  title="Personal Lab – Software & Projects"
   description="Portal for independently built websites, scientific software, utilities, and experimental projects."
   jsonLd={jsonLd}
 >
@@ -116,7 +116,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                 <div class="space-y-4">
                   {project.data.coverImage && (
                     <a
-                      href={`/lab/${project.id}`}
+                      href={`/lab/${project.id}/`}
                       class="block group"
                       aria-label={`View details for ${project.data.title}`}
                     >
@@ -152,7 +152,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                   <div class="space-y-2">
                     <h3 class="font-display text-xl font-normal tracking-[-0.02em]">
                       <a
-                        href={`/lab/${project.id}`}
+                        href={`/lab/${project.id}/`}
                         class="text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
                       >
                         {project.data.title}
@@ -213,7 +213,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                   )}
 
                   <a
-                    href={`/lab/${project.id}`}
+                    href={`/lab/${project.id}/`}
                     class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline ml-auto"
                   >
                     View project →

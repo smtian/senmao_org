@@ -13,11 +13,11 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
 const jsonLd = buildBreadcrumbJsonLd([
   { name: 'Home', url: siteConfig.siteUrl },
-  { name: 'Blog', url: `${siteConfig.siteUrl}/blog` },
+  { name: 'Blog', url: `${siteConfig.siteUrl}/blog/` },
 ]);
 ---
-<BaseLayout
-  title="Blog"
+<BaseLayout noindex={posts.length === 0}
+  title="Notes & Writing"
   description="Academic essays and technical notes on metagenomics, microbial ecology, protein families, and computational biology."
   jsonLd={jsonLd}
 >
@@ -78,7 +78,7 @@ const jsonLd = buildBreadcrumbJsonLd([
             class="border-b border-[var(--color-rule)] py-7"
           >
             <a
-              href={`/blog/${post.id}`}
+              href={`/blog/${post.id}/`}
               class="group grid gap-3 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
             >
               <div class="sm:col-span-2 space-y-1 font-mono text-xs">

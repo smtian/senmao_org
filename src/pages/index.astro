@@ -29,7 +29,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
 ---
 <BaseLayout
   title={siteConfig.authorName}
-  description={siteConfig.heroSummary}
+  description={siteConfig.authorName + ' is a PhD student at Queensland University of Technology studying microbial gene family diversity and distribution across global microbiomes.'}
   jsonLd={jsonLd}
 >
   <!-- HERO: Pure Neutral Space Black + Avatar-Matched B-DNA & Hyphae -->
@@ -73,19 +73,19 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
 
         <div class="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="/research"
+            href="/research/"
             class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-4 sm:px-6 text-[13.5px] font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
           >
             Explore Research
           </a>
           <a
-            href="/publications"
+            href="/publications/"
             class="inline-flex min-h-[44px] items-center border-b border-white/25 text-[13.5px] text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
           >
             Publications
           </a>
           <a
-            href="/cv"
+            href="/cv/"
             class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors"
           >
             CV ↗
@@ -157,14 +157,14 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             Explore the connections between habitats, genomes and gene families.
           </p>
         </div>
-        <a href="/research" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
+        <a href="/research/" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
           All Research →
         </a>
       </div>
       <div class="border-t border-[var(--color-rule)]">
         {featuredResearch.map((project) => (
           <a
-            href={`/research/${project.id}`}
+            href={`/research/${project.id}/`}
             class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
           >
             <span class="sm:col-span-2 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
@@ -195,13 +195,13 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             Selected first‑author publications
           </h2>
         </div>
-        <a href="/publications" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
+        <a href="/publications/" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
           All Publications →
         </a>
       </div>
       <div class="border-t border-[var(--color-rule)]">
         {featuredPubs.map((pub) => (
-          <a href={'/publications#' + pub.id} class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-[9rem_1fr_auto] items-baseline">
+          <a href={'/publications/#' + pub.id} class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-[9rem_1fr_auto] items-baseline">
             <span class="font-mono text-xs text-[var(--color-accent)]">{pub.data.year} · {pub.data.shortVenue ?? pub.data.venue}
               {pub.data.oral && <span class="text-[var(--color-amber)]"> · Oral</span>}
             </span>
@@ -226,7 +226,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             Software and projects
           </h2>
         </div>
-        <a href="/lab" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
+        <a href="/lab/" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
           All Projects →
         </a>
       </div>
@@ -241,7 +241,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             <div class="grid gap-3 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-center">
               <div class="sm:col-span-3">
                 <a
-                  href={`/lab/${tool.id}`}
+                  href={`/lab/${tool.id}/`}
                   class="font-display text-lg font-normal text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
                 >
                   {tool.data.title}
@@ -254,7 +254,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
                 {tool.data.tagline}
               </p>
               <div class="sm:col-span-3 flex sm:justify-end items-center gap-4 font-mono text-xs">
-                <a href={`/lab/${tool.id}`} class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]">
+                <a href={`/lab/${tool.id}/`} class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]">
                   Details
                 </a>
                 {tool.data.launchUrl ? (
@@ -290,10 +290,10 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
           </h2>
         </div>
         <div class="flex items-center gap-5 font-mono text-xs">
-          <a href="/blog#subscribe" class="inline-flex min-h-[44px] items-center text-[var(--color-amber)] hover:underline">
+          <a href="/blog/#subscribe" class="inline-flex min-h-[44px] items-center text-[var(--color-amber)] hover:underline">
             RSS
           </a>
-          <a href="/blog" class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline">
+          <a href="/blog/" class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline">
             All Notes →
           </a>
         </div>
@@ -301,7 +301,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
       <div class="border-t border-[var(--color-rule)]">
         {latestPosts.map((post) => (
           <a
-            href={`/blog/${post.id}`}
+            href={`/blog/${post.id}/`}
             class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
           >
             <span class="sm:col-span-2 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
@@ -331,6 +331,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
       if (!stage) return;
       const myEpoch = ++epoch;
 
+      if (canAnimateAmbient() && controller && stage.dataset.renderer === 'webgl') return;
       if (!canAnimateAmbient() || !supportsWebGL2()) {
         controller?.destroy();
         controller = null;
@@ -338,9 +339,6 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         return;
       }
 
-      if (controller && stage.dataset.renderer === 'webgl') {
-        return;
-      }
       if (controller) {
         controller.destroy();
         controller = null;
@@ -370,6 +368,9 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
 
     window.addEventListener('senmao:motion-change', () => void syncHelix());
     window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => void syncHelix());
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) void syncHelix();
+    });
     window.addEventListener('pagehide', () => {
       epoch++;
       controller?.destroy();

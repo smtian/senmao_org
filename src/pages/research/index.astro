@@ -10,11 +10,11 @@ const projects = (await getCollection('research')).sort((a, b) => a.data.order -
 
 const jsonLd = buildBreadcrumbJsonLd([
   { name: 'Home', url: siteConfig.siteUrl },
-  { name: 'Research', url: `${siteConfig.siteUrl}/research` },
+  { name: 'Research', url: `${siteConfig.siteUrl}/research/` },
 ]);
 ---
 <BaseLayout
-  title="Research"
+  title="Research – Microbial Genomics"
   description={siteConfig.heroSummary}
   jsonLd={jsonLd}
 >
@@ -32,7 +32,7 @@ const jsonLd = buildBreadcrumbJsonLd([
             <h3 class="text-3xl tracking-tight">{project.data.shortTitle ?? project.data.title}</h3>
             {project.id === 'gmgcv2' && <p>Global Microbial Gene Catalogue, version 2</p>}
             <p class="text-sm text-[var(--color-ink-secondary)]">{project.data.period} · {project.data.status}</p>
-            <a class="action-link" href={'/research/' + project.id}>Explore project →</a>
+            <a class="action-link" href={'/research/' + project.id + '/'}>Explore project →</a>
           </div>
           {project.id === 'gmgcv2' ? (
             <dl class="reading">
@@ -58,7 +58,7 @@ const jsonLd = buildBreadcrumbJsonLd([
       <p class="eyebrow">03 / Previous research</p>
       <h2 class="text-3xl tracking-tight">Computer vision and deep learning</h2>
       <p class="reading">Before moving into computational biology, I studied image restoration, model quantization and semi-supervised learning. My work also explored efficient training for multimodal models.</p>
-      <a class="action-link" href="/publications?domain=CS">View CS publications →</a>
+      <a class="action-link" href="/publications/?domain=CS">View CS publications →</a>
     </section>
   </section>
 

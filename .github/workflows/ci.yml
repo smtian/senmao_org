@@ -1,56 +1,101 @@
 name: CI
-
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  WRANGLER_SEND_METRICS: 'false'
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      checksum: ${{ steps.bundle.outputs.checksum }}
+      artifact: ${{ steps.bundle.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
           version: 12.21.0
-
       - uses: actions/setup-node@v4
         with:
-          node-version-file: '.nvmrc'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Astro check
-        run: pnpm check
-
-      - name: TypeScript typecheck
-        run: pnpm typecheck
-
-      - name: Fixture check (warning mode)
-        run: pnpm check:fixtures
-
-      - name: Build static site
-        run: pnpm build
-
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
-
-      - name: Run Playwright E2E against wrangler dev
-        env:
-          CI: 'true'
-          WRANGLER_SEND_METRICS: 'false'
-          BASE_URL: 'http://127.0.0.1:8789'
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm check:release
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ github.run_attempt }}
+          path: |
+            .release/reports/*.json
+            .release/reports/wrangler.log
+            test-results/**/trace.zip
+          include-hidden-files: true
+          retention-days: 7
+      - id: bundle
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-          pnpm exec wrangler dev --port 8789 --ip 127.0.0.1 > /tmp/wrangler.log 2>&1 &
-          WPID=$!
-          trap "kill $WPID 2>/dev/null || true; wait $WPID 2>/dev/null || true" EXIT
-          for i in $(seq 1 40); do
-            if curl -fsS http://127.0.0.1:8789/ > /dev/null 2>&1; then
-              break
-            fi
-            sleep 0.5
-          done
-          pnpm test:e2e
+          tar -cf release.tar dist wrangler.jsonc
+          sha256sum release.tar > SHA256SUMS
+          echo "checksum=$(cut -d' ' -f1 SHA256SUMS)" >> "$GITHUB_OUTPUT"
+          echo "artifact=site-${GITHUB_SHA}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outcome == 'success'
+        with:
+          name: ${{ steps.bundle.outputs.artifact }}
+          path: |
+            release.tar
+            SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy:
+    needs: verify
+    if: >-
+      github.repository == 'smtian/senmao_org' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.AUTO_DEPLOY == 'true'))
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.verify.outputs.artifact }}
+      - name: Verify release and main revision
+        env:
+          SHA256: ${{ needs.verify.outputs.checksum }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$SHA256  release.tar" | sha256sum --check -
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test ! -e dist
+          tar -xf release.tar dist wrangler.jsonc
+      - name: Deploy static assets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || exit 1
+          node node_modules/wrangler/bin/wrangler.js deploy

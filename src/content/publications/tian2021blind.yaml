@@ -28,6 +28,7 @@ citationKey: tian2021blind
 bibtexType: inproceedings
 pages: 1729–1733
 booktitle: 2021 IEEE International Conference on Image Processing (ICIP)
+doi: 10.1109/icip42928.2021.9506342
 rawBibtex: |-
   @inproceedings{tian2021blind,
     title={Blind image deblurring based on dual attention network and 2d blur kernel estimation},

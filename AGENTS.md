@@ -1,7 +1,7 @@
 # AI Agent 与维护者开发指南（`AGENTS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前阶段：** Phase 0–7 已完成，Phase 8 待确认
+**当前阶段：** Phase 0–7 已完成，Phase 8 进行中
 
 **Phase 7** — 英文站点。论文 domains 只填 CS、BIO 或 Other。保留 shortVenue、oral 与 isCoFirst，首页仅展示独立一作，CV 含共同一作。预约使用外链。CV 的 projects、awards、volunteering 仅记录年份和公开内容。
 
@@ -90,7 +90,7 @@ pnpm check:fixtures          # 生产发布使用 STRICT_NO_FIXTURES=true (pnpm 
 pnpm build
 pnpm cf:dev                  # 本地验证 Workers _headers 与 404 状态码
 pnpm test:e2e                # Playwright + @axe-core/playwright (桌面 + 移动)
-# Phase 8 将新增 pnpm check:release 作为上线前强制综合质量门禁
+pnpm check:release           # 正式发布的综合质量门禁
 ```
 
 ---
@@ -99,3 +99,7 @@ pnpm test:e2e                # Playwright + @axe-core/playwright (桌面 + 移�
 
 - 每次变更路由、依赖锁版本、Schema 或部署配置时，同步更新六份文档：[`PRD.md`](./PRD.md)、[`DESIGN.md`](./DESIGN.md)、[`ARCHITECTURE.md`](./ARCHITECTURE.md)、[`ANIMATION.md`](./ANIMATION.md)、`AGENTS.md`、[`TASKS.md`](./TASKS.md)。
 - 采用小粒度、职责清晰的提交信息；严禁提交任何密钥、API Token 或个人隐私凭据。
+
+## Phase 8 发布约定
+
+生产入口为 `pnpm check:release`。本地需安装 Chrome 和 Playwright Chromium。修改公开内容后检查 `pnpm check:dist`，完整克隆可在构建后执行 `pnpm check:history`。令牌仅放 GitHub production 环境。不得在 PR 暴露凭据或跳过工件校验。 详见[发布手册](./DEPLOYMENT.md)。

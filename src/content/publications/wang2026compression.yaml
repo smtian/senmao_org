@@ -51,6 +51,7 @@ openAccess: false
 citationKey: wang2026compression
 bibtexType: article
 publisher: IEEE
+doi: 10.1109/tip.2026.3682128
 rawBibtex: |-
   @article{wang2026compression,
     title={Compression-Oriented Video Super-Resolution},

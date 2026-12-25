@@ -16,3 +16,11 @@ blob-report/
 !.env.example
 .DS_Store
 *.log
+
+# Editor recovery files, local secrets and release reports
+*.swp
+*.swo
+*~
+.dev.vars
+.dev.vars.*
+.release/

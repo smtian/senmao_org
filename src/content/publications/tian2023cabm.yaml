@@ -46,6 +46,9 @@ citationKey: tian2023cabm
 bibtexType: inproceedings
 pages: 1756–1765
 booktitle: 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+doi: 10.1109/cvpr52729.2023.00175
+pdfUrl: https://openaccess.thecvf.com/content/CVPR2023/papers/Tian_CABM_Content-Aware_Bit_Mapping_for_Single_Image_Super-Resolution_Network_With_CVPR_2023_paper.pdf
+preprintUrl: https://arxiv.org/abs/2304.06454
 rawBibtex: |-
   @inproceedings{tian2023cabm,
     title={Cabm: Content-aware bit mapping for single image super-resolution network with large input},

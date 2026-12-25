@@ -52,6 +52,7 @@ citationKey: tian2025qgait
 bibtexType: inproceedings
 pages: 1–10
 booktitle: 2025 IEEE International Joint Conference on Biometrics (IJCB)
+doi: 10.1109/ijcb65343.2025.11411264
 rawBibtex: |-
   @inproceedings{tian2025qgait,
     title={QGait: Toward Accurate Quantization for Gait Recognition},

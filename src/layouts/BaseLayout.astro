@@ -14,19 +14,23 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  noindex?: boolean;
+  notFound?: boolean;
   ogType?: 'website' | 'article';
   hasMath?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   extraMeta?: Array<{ name: string; content: string }>;
 }
 
-const { title, description, canonicalPath, ogType, hasMath = false, jsonLd, extraMeta } = Astro.props;
+const { title, description, noindex, notFound, canonicalPath, ogType, hasMath = false, jsonLd, extraMeta } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <SeoHead
       title={title}
+      noindex={noindex}
+      notFound={notFound}
       description={description}
       canonicalPath={canonicalPath}
       ogType={ogType}

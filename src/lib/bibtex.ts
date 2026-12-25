@@ -79,7 +79,12 @@ function defaultBibtexType(type: PublicationRecord['type']): NonNullable<Publica
 
 export function formatBibtex(pub: PublicationRecord): string {
   if (pub.rawBibtex && pub.rawBibtex.trim().length > 0) {
-    return pub.rawBibtex.trim();
+    const raw = pub.rawBibtex.trim();
+    const added = (['doi', 'url'] as const)
+      .filter(key => pub[key] && !new RegExp('(?:^|,)\\s*' + key + '\\s*=', 'i').test(raw))
+      .map(key => '  ' + key + ' = {' + pub[key] + '}');
+    if (!added.length || !/[})]$/.test(raw)) return raw;
+    return raw.slice(0, -1).trimEnd().replace(/,$/, '') + ',\n' + added.join(',\n') + '\n' + raw.slice(-1);
   }
 
   const entryType = pub.bibtexType ?? defaultBibtexType(pub.type);

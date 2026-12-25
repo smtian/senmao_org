@@ -22,7 +22,7 @@ const filters = [
 const jsonLd = [
   buildBreadcrumbJsonLd([
     { name: 'Home', url: siteConfig.siteUrl },
-    { name: 'Publications', url: `${siteConfig.siteUrl}/publications` },
+    { name: 'Publications', url: `${siteConfig.siteUrl}/publications/` },
   ]),
   {
     '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ const jsonLd = [
     itemListElement: allPubs.map((pub, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      item: buildScholarlyArticleJsonLd(pub.data, `${siteConfig.siteUrl}/publications#${pub.id}`),
+      item: buildScholarlyArticleJsonLd(pub.data, `${siteConfig.siteUrl}/publications/#${pub.id}`),
     })),
   },
 ];
@@ -151,7 +151,6 @@ const jsonLd = [
                   </p>
 
                   <p class="text-sm text-[var(--color-ink-secondary)]">
-                    {pub.data.url && <a href={pub.data.url}>Paper ↗</a>}
                     {pub.data.volume && <span class="font-mono text-xs tabular-nums">Vol. {pub.data.volume}{pub.data.issue ? `(${pub.data.issue})` : ''}</span>}
                     {pub.data.pages && <span class="font-mono text-xs tabular-nums"> pp. {pub.data.pages.replace(/--/g, '–')}</span>}
                     {pub.data.doi && (
@@ -162,6 +161,7 @@ const jsonLd = [
                   </p>
 
                   <div class="paper-actions">
+                    {pub.data.url && <a class="action-link" href={pub.data.url}>Paper ↗</a>}
                     {pub.data.pdfUrl && (
                       <a href={pub.data.pdfUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline">
                         PDF ↗
@@ -228,6 +228,7 @@ const jsonLd = [
     button:hover, summary:hover, label:hover { color:var(--color-ink); }
     select { background:var(--color-bg); border:1px solid var(--color-rule); padding:0 12px; border-radius:12px; }
     article { scroll-margin-top:6rem; padding-inline:1rem; }
+    article a { overflow-wrap:anywhere; }
     article:target { background:rgba(166,216,220,.055); }
     article[data-credit="first"], article[data-credit="co-first"] { border-left:2px solid var(--color-amber); }
     article strong { color:var(--color-amber); text-transform:uppercase; letter-spacing:.06em; font-weight:500; }

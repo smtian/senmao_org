@@ -33,6 +33,7 @@ citationKey: wang2026gaitadapt
 bibtexType: article
 pages: '113816'
 publisher: Pergamon
+doi: 10.1016/j.patcog.2026.113816
 rawBibtex: |-
   @article{wang2026gaitadapt,
     title={GaitAdapt: Continual learning for evolving gait recognition},

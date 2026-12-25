@@ -24,8 +24,8 @@ const relatedTools = allTools.filter((t) => entry.data.relatedToolIds.includes(t
 
 const jsonLd = buildBreadcrumbJsonLd([
   { name: 'Home', url: siteConfig.siteUrl },
-  { name: 'Research', url: `${siteConfig.siteUrl}/research` },
-  { name: entry.data.shortTitle ?? entry.data.title, url: `${siteConfig.siteUrl}/research/${entry.id}` },
+  { name: 'Research', url: `${siteConfig.siteUrl}/research/` },
+  { name: entry.data.shortTitle ?? entry.data.title, url: `${siteConfig.siteUrl}/research/${entry.id}/` },
 ]);
 ---
 <BaseLayout
@@ -36,7 +36,7 @@ const jsonLd = buildBreadcrumbJsonLd([
 >
   <article class="mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20 space-y-12">
     <header class="space-y-5 border-b border-[var(--color-rule)] pb-8">
-      <a href="/research" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]">
+      <a href="/research/" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)]">
         ← Back to Research
       </a>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
@@ -104,7 +104,7 @@ const jsonLd = buildBreadcrumbJsonLd([
         <ul class="divide-y divide-[var(--color-rule)]">
           {relatedPubs.map((pub) => (
             <li class="py-4 space-y-1">
-              <a href="/publications" class="text-[15px] font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors">
+              <a href="/publications/" class="text-[15px] font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors">
                 {pub.data.title}
               </a>
               <p class="text-xs text-[var(--color-ink-secondary)]">
@@ -124,7 +124,7 @@ const jsonLd = buildBreadcrumbJsonLd([
           {relatedTools.map((tool) => (
             <li class="py-4 flex flex-wrap items-baseline justify-between gap-3">
               <div>
-                <a href={`/lab/${tool.id}`} class="text-[15px] font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors">
+                <a href={`/lab/${tool.id}/`} class="text-[15px] font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors">
                   {tool.data.title}
                 </a>
                 <p class="text-xs text-[var(--color-ink-secondary)]">{tool.data.tagline}</p>

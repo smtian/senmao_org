@@ -46,6 +46,7 @@ citationKey: hong2023hqretouch
 bibtexType: inproceedings
 pages: 440–444
 booktitle: 2023 IEEE International Conference on Image Processing (ICIP)
+doi: 10.1109/icip49359.2023.10222306
 rawBibtex: |-
   @inproceedings{hong2023hqretouch,
     title={HQRetouch: Learning professional face retouching via masked feature fusion and semantic-aware modulation},

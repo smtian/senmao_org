@@ -1,7 +1,7 @@
 # 分阶段实施计划（`TASKS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–7 已完成，Phase 8 待确认
+**当前状态：** Phase 0–7 已完成，Phase 8 进行中
 **排期原则：** 保留已完成的两项核心科学可视化（`/` 3D B-DNA 与 `/research` 双轨 GSAP），不再增加缺乏实际使用场景的复杂动效，聚焦 **Personal Lab、真实内容入驻、体验精修与强制发布门禁**。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
 
 **Phase 7** — NeRP 按最新 BibTeX 录为 ICML 2026。当前 13 篇论文中 CS 12 篇、Other 1 篇，5 篇独立一作、1 篇共同一作。Scholar 已接入个人主页。
@@ -116,15 +116,20 @@
 
 ---
 
-## Phase 8 — Production Release（强制发布门禁与 Cloudflare 上线） *(待确认)*
+## Phase 8 — Production Release（进行中）
 
-*目标：建立可重复执行的正式发布质量门禁，完成真实预约、性能、SEO、安全验证并部署至 `senmao.org`。*
+按已确认的上线方案细分原有任务。操作步骤见[发布手册](./DEPLOYMENT.md)。
 
-- [ ] **P8-01** 建立正式发布前强制质量检查脚本（如 `pnpm check:release`）并接入 CI/发布检查：串联 `astro check`、`tsc --noEmit`、`STRICT_NO_FIXTURES=true pnpm check:fixtures`、开发态文案/阶段编号泄漏扫描、静态构建与 JS/CSS 体积预算校验、以及 Playwright + `@axe-core/playwright` 全量测试。
-- [ ] **P8-02** 使用真实 Google Calendar Appointment Scheduling URL 进行在线实链复测，确认点击前零请求、点击后在新标签页打开预约链接且无 CSP 违规。
-- [ ] **P8-03** 全站执行 Lighthouse 性能/无障碍/最佳实践/SEO 审计（桌面 + 移动），核验 CLS / INP / LCP 与分包隔离（Three.js 仅 `/`，GSAP 仅 `/research` 桌面端）。
-- [ ] **P8-04** 校验 SEO 与安全响应头：JSON-LD（`Person`、`ScholarlyArticle`、`BlogPosting`、`SoftwareApplication`）、Highwire/OpenGraph Meta、`sitemap-index.xml`、`robots.txt`、`/rss.xml`、严格 CSP 与缓存策略。
-- [ ] **P8-05** 连接 `smtian/senmao_org` 至 Cloudflare Workers Static Assets 生产构建，绑定自定义域名 `senmao.org`（及按需配置独立项目子域名 CNAME），在线核验 HTTPS、响应头、真实 HTTP `404` 页面及从 `/cv` 打印导出 PDF，最后打 `v1.0.0` Tag。
+- [x] **P8-01** 取消跟踪编辑器交换文件，忽略本地凭据，检查历史和产物风险。
+- [x] **P8-02** 实现 `pnpm check:release`，串联严格内容、构建、产物、Wrangler 预演、Playwright、axe 与性能检查。
+- [x] **P8-03** 统一规范网址、站点地图与结构化数据，核对论文出版链接。
+- [x] **P8-04** 生成自托管分享封面并接入 Open Graph 和 Twitter。
+- [x] **P8-05** 首页轻量渲染和生命周期优化，加入资源预算与 Lighthouse 三轮中位数门禁。
+- [x] **P8-06** 编写 CI 验证、工件校验与受保护的生产部署流程，默认手动首发。
+- [ ] **P8-07** 配置 GitHub 保护规则、production 环境及 Cloudflare 授权，在远端验证 CI。
+- [ ] **P8-08** 手动发布，绑定主域与 www，核验 HTTPS、重定向和邮件。
+- [ ] **P8-09** 公网核验 Calendar、404、安全头、缓存、打印、SEO、真机性能与 Search Console。
+- [ ] **P8-10** 确认回滚路径和首发版本，验收后打 `v1.0.0`，按需开启自动部署。
 
 **退出条件：** `pnpm check:release` 全绿，真实预约、SEO、安全与 Lighthouse 达标，`https://senmao.org` 正式稳定上线。
 

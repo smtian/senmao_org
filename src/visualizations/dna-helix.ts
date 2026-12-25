@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { getCappedDpr } from '../lib/motion';
+import { getCappedDpr, useLightRendering } from '../lib/motion';
 
 export interface DnaHelixController {
   destroy: () => void;
@@ -50,11 +50,12 @@ export function mountDnaHelix(container: HTMLElement): DnaHelixController {
   let width = container.clientWidth || 400;
   let height = container.clientHeight || 360;
 
+  const light = useLightRendering();
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
     alpha: true,
-    powerPreference: 'high-performance',
+    powerPreference: light ? 'low-power' : 'high-performance',
   });
   renderer.setClearColor(0x08090b, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -142,8 +143,8 @@ export function mountDnaHelix(container: HTMLElement): DnaHelixController {
     opacity: 0.84,
   });
 
-  const leadTube = new THREE.Mesh(new THREE.TubeGeometry(leadCurve, 168, 0.068, 14, false), leadMat);
-  const lagTube = new THREE.Mesh(new THREE.TubeGeometry(lagCurve, 168, 0.068, 14, false), lagMat);
+  const leadTube = new THREE.Mesh(new THREE.TubeGeometry(leadCurve, light ? 112 : 168, 0.068, light ? 10 : 14, false), leadMat);
+  const lagTube = new THREE.Mesh(new THREE.TubeGeometry(lagCurve, light ? 112 : 168, 0.068, light ? 10 : 14, false), lagMat);
   helixRoot.add(leadTube, lagTube);
 
   // Phosphate pearl nodes (InstancedMesh)
@@ -301,7 +302,7 @@ export function mountDnaHelix(container: HTMLElement): DnaHelixController {
       transparent: true,
       opacity: 0.36,
     });
-    helixRoot.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, spec.radius, 8, false), mat));
+    helixRoot.add(new THREE.Mesh(new THREE.TubeGeometry(curve, light ? 20 : 32, spec.radius, light ? 6 : 8, false), mat));
 
     const endPt = spec.pts[spec.pts.length - 1]!;
     const tipMat = new THREE.MeshBasicMaterial({
@@ -415,6 +416,10 @@ export function mountDnaHelix(container: HTMLElement): DnaHelixController {
     rafId = 0;
     if (destroyed || !inView || document.hidden) return;
 
+    if (light && now - lastTime < 32) {
+      rafId = window.requestAnimationFrame(tick);
+      return;
+    }
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
     elapsed += dt;
@@ -439,6 +444,8 @@ export function mountDnaHelix(container: HTMLElement): DnaHelixController {
 
   const resizeObserver = new ResizeObserver(() => {
     if (destroyed) return;
+    if (width === container.clientWidth && height === container.clientHeight &&
+        renderer.getPixelRatio() === getCappedDpr()) return;
     width = container.clientWidth || width;
     height = container.clientHeight || height;
     if (width <= 0 || height <= 0) return;
@@ -458,7 +465,7 @@ export function mountDnaHelix(container: HTMLElement): DnaHelixController {
         stopLoop();
       }
     },
-    { rootMargin: '100px' }
+    { rootMargin: '0px' }
   );
   intersectionObserver.observe(container);
 
