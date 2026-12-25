@@ -21,6 +21,7 @@
     "cf:dev": "wrangler dev",
     "test:e2e": "playwright test",
     "check:release": "node scripts/release.mjs",
+    "check:release:full": "LH_FULL=1 node scripts/release.mjs",
     "check:dist": "node scripts/audit-dist.mjs",
     "check:history": "node scripts/audit-dist.mjs --history",
     "generate:og": "node scripts/share-image.mjs"
