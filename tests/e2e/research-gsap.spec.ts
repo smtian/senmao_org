@@ -77,7 +77,7 @@ test.describe('Phase 4 /research Dual-Track GSAP Choreography', () => {
 
     await expect(page.locator('[data-eco-stage="04"]')).toHaveAttribute('data-active', 'true');
     await expect(page.locator('[data-eco-active-phys]')).toContainText('10⁻⁹ m – 10⁻¹⁰ m (Å)');
-    await expect(page.locator('[data-eco-active-comp]')).toContainText('SSN / Phylogeny / Niche');
+    await expect(page.locator('[data-eco-active-comp]')).toContainText('Gene families × Habitats');
 
     const cspv = await page.evaluate(() => (window as unknown as { __cspv?: string[] }).__cspv ?? []);
     expect(cspv).toEqual([]);

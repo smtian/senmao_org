@@ -44,21 +44,13 @@ if (entry.data.launchUrl) {
 }
 
 const metadataItems: Array<{ label: string; value: string; accent?: boolean; href?: string }> = [
-  { label: 'Category', value: entry.data.category },
-  { label: 'Status', value: entry.data.status, accent: true },
 ];
 
-if (entry.data.version) {
-  metadataItems.push({ label: 'Version', value: `v${entry.data.version}` });
-}
 if (entry.data.license) {
   metadataItems.push({ label: 'License', value: entry.data.license });
 }
 if (entry.data.lastUpdated) {
   metadataItems.push({ label: 'Last Updated', value: entry.data.lastUpdated.toISOString().slice(0, 10) });
-}
-if (entry.data.runtimeType) {
-  metadataItems.push({ label: 'Runtime', value: entry.data.runtimeType });
 }
 if (entry.data.stack.length > 0) {
   metadataItems.push({ label: 'Stack', value: entry.data.stack.join(' · ') });
@@ -128,11 +120,7 @@ if (entry.data.doi) {
           >
             Launch Project ↗
           </a>
-        ) : (
-          <span class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-[var(--color-ink-secondary)]">
-            Status: {entry.data.status} (Not publicly deployed)
-          </span>
-        )}
+        ) : null}
 
         {entry.data.repoUrl && (
           <a
@@ -191,7 +179,7 @@ if (entry.data.doi) {
       </figure>
     )}
 
-    <dl class="grid gap-6 rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-6 sm:grid-cols-3 text-xs">
+    {metadataItems.length > 0 && <dl class="grid gap-6 rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-6 sm:grid-cols-2 text-xs">
       {metadataItems.map((item) => (
         <div>
           <dt class="font-mono text-[var(--color-ink-secondary)] mb-1">{item.label}</dt>
@@ -206,7 +194,7 @@ if (entry.data.doi) {
           </dd>
         </div>
       ))}
-    </dl>
+    </dl>}
 
     {entry.data.screenshots.length > 0 && (
       <section aria-labelledby="screenshots-heading" class="border-t border-[var(--color-rule)] pt-8 space-y-6">
@@ -244,7 +232,7 @@ if (entry.data.doi) {
       <section class="border-t border-[var(--color-rule)] pt-6 space-y-1.5">
         <h2 class="font-mono text-xs uppercase tracking-wider text-[var(--color-ink-muted)]">Independent Deployment</h2>
         <p class="text-sm font-light text-[var(--color-ink-secondary)]">
-          独立部署于子域名 <code class="font-mono text-xs text-[var(--color-ink)]">{subdomainHost}</code>，拥有独立的构建流程与界面风格，与主站零运行时耦合。
+          Open the project at <code>{subdomainHost}</code>.
         </p>
       </section>
     )}

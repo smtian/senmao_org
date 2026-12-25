@@ -67,6 +67,8 @@ const publications = defineCollection({
     year: z.number().int().min(1990).max(2100),
     month: z.number().int().min(1).max(12).optional(),
     venue: z.string(),
+    shortVenue: z.string().optional(),
+    oral: z.boolean().default(false),
     type: z.enum(['journal', 'preprint', 'conference', 'software', 'chapter', 'thesis']),
     status: z.enum(['published', 'in-press', 'preprint', 'submitted']).default('published'),
     // Explicitly default to false so paywalled articles are never mislabeled Open Access
@@ -89,7 +91,7 @@ const publications = defineCollection({
     url: z.url().optional(),
     doi: z.string().optional(),
     rawBibtex: z.string().optional(),
-    domains: z.array(z.string()).default([]),
+    domains: z.array(z.enum(['CS', 'BIO', 'Other'])).default([]),
     takeaway: z.string(),
     abstract: z.string().optional(),
     pdfUrl: z.url().optional(),

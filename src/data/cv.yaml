@@ -1,42 +1,50 @@
-isSampleFixture: true
-lastUpdated: "2026-04 (Sample)"
-summary: "[Sample Fixture] Placeholder academic CV synchronized automatically with the publications and lab collections. Replace all bracketed entries and set isSampleFixture: false before production launch."
+isSampleFixture: false
+summary: I study how microbial gene families vary across environments using large-scale metagenomic data.
 education:
-  - period: "[YYYY – YYYY]"
-    degree: "[Degree Placeholder · e.g., Ph.D. in Computational Biology]"
-    institution: "[Institution Placeholder]"
-    location: "[City, Country]"
-    notes: "[Dissertation / advisor placeholder — do not publish unverified credentials.]"
-  - period: "[YYYY – YYYY]"
-    degree: "[Degree Placeholder · e.g., B.Sc. in Bioinformatics]"
-    institution: "[Institution Placeholder]"
-    location: "[City, Country]"
-    notes: "[Honors or thesis topic placeholder.]"
+  - period: 2026 – Present
+    degree: PhD (in progress)
+    institution: Queensland University of Technology
+    location: Brisbane, Australia
+  - period: 2023 – 2026
+    degree: Master's degree in Software Engineering
+    institution: Beijing Jiaotong University
+    location: Beijing, China
+  - period: 2019 – 2023
+    degree: Bachelor's degree in Software Engineering
+    institution: Beijing Jiaotong University
+    location: Beijing, China
 experience:
-  - period: "[YYYY – Present]"
-    role: "[Role Placeholder · e.g., Postdoctoral / Graduate Researcher]"
-    organization: "[Laboratory / Department Placeholder]"
-    location: "[City, Country]"
+  - period: 2026 – Present
+    role: PhD Student
+    currentResearch: true
+    organization: Big Data Biology Lab, Centre for Microbiome Research, QUT
     highlights:
-      - "[Sample highlight] Metagenomic assembly and microbial ecology pipeline maintenance."
-      - "[Sample highlight] Sequence similarity network analysis for uncultivated protein families."
-  - period: "[YYYY – YYYY]"
-    role: "[Prior Research Role Placeholder]"
-    organization: "[Institution Placeholder]"
-    location: "[City, Country]"
+      - Contributing to the construction of GMGCv2 and analysing the global distribution of microbial gene families.
+  - period: 2023 – 2024
+    role: Research Intern
+    organization: ByteDance
     highlights:
-      - "[Sample highlight] Reproducible open-source bioinformatics tooling."
-grants:
-  - year: "[YYYY]"
-    title: "[Fellowship / Grant Title Placeholder]"
-    funder: "[Funding Agency Placeholder]"
-    note: "[Sample entry]"
-teaching:
-  - period: "[YYYY]"
-    course: "[Course Placeholder · Computational Microbial Ecology]"
-    role: "[Teaching Assistant / Guest Lecturer]"
-    institution: "[Institution Placeholder]"
-service:
-  - role: "[Reviewer Placeholder]"
-    venue: "[Journal / Symposium Placeholder]"
-    period: "[YYYY – Present]"
+      - Investigated efficient training strategies for multimodal large language models.
+  - period: "2022"
+    role: Research Intern
+    organization: OPPO Research Institute
+    highlights:
+      - Studied neural network quantization for efficient model compression.
+projects:
+  - period: "2025"
+    title: "AIRR-ML-25: Adaptive Immune Profiling Challenge"
+    description: Explored sequence features and repertoire-level aggregation for immune profiling.
+awards:
+  - period: "2024"
+    title: First-Class Academic Scholarship
+    description: Beijing Jiaotong University
+  - period: "2023"
+    title: Outstanding Graduate Thesis
+    description: Beijing
+  - period: "2022"
+    title: The Siyuan Times Scholarship
+    description: Beijing Jiaotong University
+volunteering:
+  - period: "2024"
+    title: Volunteer, Nihewan Archaeological Site, China
+    description: Assisted archaeologists in analysing Paleolithic artefacts using machine learning techniques.

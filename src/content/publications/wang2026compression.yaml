@@ -1,0 +1,66 @@
+title: Compression-Oriented Video Super-Resolution
+authors:
+  - name: Shuyun Wang
+    family: Wang
+    given: Shuyun
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Yanbin Liu
+    family: Liu
+    given: Yanbin
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Ming Lu
+    family: Lu
+    given: Ming
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Zhuojie Wu
+    family: Wu
+    given: Zhuojie
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Yandong Guo
+    family: Guo
+    given: Yandong
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Xin Yu
+    family: Yu
+    given: Xin
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2026
+venue: IEEE Transactions on Image Processing
+shortVenue: IEEE TIP
+type: journal
+status: published
+openAccess: false
+citationKey: wang2026compression
+bibtexType: article
+publisher: IEEE
+rawBibtex: |-
+  @article{wang2026compression,
+    title={Compression-Oriented Video Super-Resolution},
+    author={Wang, Shuyun and Liu, Yanbin and Lu, Ming and Wu, Zhuojie and Tian, Senmao and Guo, Yandong and Yu, Xin},
+    journal={IEEE Transactions on Image Processing},
+    year={2026},
+    publisher={IEEE}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

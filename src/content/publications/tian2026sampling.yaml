@@ -1,0 +1,47 @@
+title: Sampling control for imbalanced calibration in semi-supervised learning
+authors:
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Xiang Wei
+    family: Wei
+    given: Xiang
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2026
+venue: Proceedings of the AAAI Conference on Artificial Intelligence
+shortVenue: AAAI
+type: conference
+status: published
+openAccess: false
+citationKey: tian2026sampling
+bibtexType: inproceedings
+volume: '40'
+issue: '31'
+pages: 25914–25922
+booktitle: Proceedings of the AAAI Conference on Artificial Intelligence
+rawBibtex: |-
+  @inproceedings{tian2026sampling,
+    title={Sampling control for imbalanced calibration in semi-supervised learning},
+    author={Tian, Senmao and Wei, Xiang and Zhang, Shunli},
+    booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+    volume={40},
+    number={31},
+    pages={25914--25922},
+    year={2026}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

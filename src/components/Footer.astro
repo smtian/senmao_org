@@ -7,7 +7,6 @@ const year = new Date().getFullYear();
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 sm:px-10 py-8 text-xs text-[var(--color-ink-muted)]">
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
       <span class="font-mono tabular-nums">&copy; {year} {siteConfig.authorName}</span>
-      <span>Static-first · Zero backend</span>
       {siteConfig.profiles.github && (
         <a
           href={siteConfig.profiles.github}

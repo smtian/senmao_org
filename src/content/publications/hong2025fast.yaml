@@ -1,0 +1,56 @@
+title: 'FAST: Facial Avatar Animation via Spatial-Temporal Aggregation'
+authors:
+  - name: Gangyi Hong
+    family: Hong
+    given: Gangyi
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Ming Lu
+    family: Lu
+    given: Ming
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Xiangyi Chen
+    family: Chen
+    given: Xiangyi
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Hui Zhang
+    family: Zhang
+    given: Hui
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2025
+venue: 2025 IEEE International Conference on Multimedia and Expo (ICME)
+shortVenue: ICME
+type: conference
+status: published
+openAccess: false
+citationKey: hong2025fast
+bibtexType: inproceedings
+pages: 1–6
+booktitle: 2025 IEEE International Conference on Multimedia and Expo (ICME)
+rawBibtex: |-
+  @inproceedings{hong2025fast,
+    title={FAST: Facial Avatar Animation via Spatial-Temporal Aggregation},
+    author={Hong, Gangyi and Lu, Ming and Tian, Senmao and Chen, Xiangyi and Zhang, Hui},
+    booktitle={2025 IEEE International Conference on Multimedia and Expo (ICME)},
+    pages={1--6},
+    year={2025},
+    organization={IEEE}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

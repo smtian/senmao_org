@@ -1,0 +1,53 @@
+title: 'Applications of artificial intelligence in lithic analysis: a case study of the Banjingzi site'
+authors:
+  - name: Beiheng GUO
+    family: GUO
+    given: Beiheng
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Senmao TIAN
+    family: TIAN
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Ke SHEN
+    family: SHEN
+    given: Ke
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Feng LI
+    family: LI
+    given: Feng
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2026
+venue: Prehistoric Archaeology
+type: journal
+status: published
+openAccess: false
+citationKey: guo3applications
+bibtexType: article
+volume: '3'
+issue: '1'
+pages: 48–58
+publisher: Beijing Zhongke Journal Publising Co. Ltd.
+rawBibtex: |-
+  @article{guo3applications,
+    year={2026},
+    title={Applications of artificial intelligence in lithic analysis: a case study of the Banjingzi site},
+    author={GUO, Beiheng and TIAN, Senmao and SHEN, Ke and LI, Feng},
+    journal={Prehistoric Archaeology},
+    volume={3},
+    number={1},
+    pages={48--58},
+    publisher={Beijing Zhongke Journal Publising Co. Ltd.}
+  }
+domains:
+  - Other
+takeaway: ''
+featured: false
+isSampleFixture: false

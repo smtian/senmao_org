@@ -1,0 +1,50 @@
+title: Dual attention enhanced transformer for image defocus deblurring
+authors:
+  - name: Yuhang He
+    family: He
+    given: Yuhang
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Jian Zhang
+    family: Zhang
+    given: Jian
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2024
+venue: 2024 IEEE International Conference on Image Processing (ICIP)
+shortVenue: ICIP
+type: conference
+status: published
+openAccess: false
+citationKey: he2024dual
+bibtexType: inproceedings
+pages: 1487–1493
+booktitle: 2024 IEEE International Conference on Image Processing (ICIP)
+rawBibtex: |-
+  @inproceedings{he2024dual,
+    title={Dual attention enhanced transformer for image defocus deblurring},
+    author={He, Yuhang and Tian, Senmao and Zhang, Jian and Zhang, Shunli},
+    booktitle={2024 IEEE International Conference on Image Processing (ICIP)},
+    pages={1487--1493},
+    year={2024},
+    organization={IEEE}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

@@ -11,6 +11,7 @@ export interface CvEducation {
 }
 
 export interface CvExperience {
+  currentResearch?: boolean;
   period: string;
   role: string;
   organization: string;
@@ -38,7 +39,16 @@ export interface CvService {
   period: string;
 }
 
+interface CvEntry {
+  period: string;
+  title: string;
+  description: string;
+}
+
 export interface CvData {
+  projects: CvEntry[];
+  awards: CvEntry[];
+  volunteering: CvEntry[];
   isSampleFixture: boolean;
   lastUpdated: string;
   summary: string;
@@ -62,6 +72,9 @@ export function loadCvData(): CvData {
     summary: parsed.summary ?? '',
     education: Array.isArray(parsed.education) ? parsed.education : [],
     experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+    projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+    awards: Array.isArray(parsed.awards) ? parsed.awards : [],
+    volunteering: Array.isArray(parsed.volunteering) ? parsed.volunteering : [],
     grants: Array.isArray(parsed.grants) ? parsed.grants : [],
     teaching: Array.isArray(parsed.teaching) ? parsed.teaching : [],
     service: Array.isArray(parsed.service) ? parsed.service : [],

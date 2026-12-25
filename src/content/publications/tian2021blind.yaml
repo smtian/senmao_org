@@ -1,0 +1,44 @@
+title: Blind image deblurring based on dual attention network and 2d blur kernel estimation
+authors:
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Beibei Lin
+    family: Lin
+    given: Beibei
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2021
+venue: 2021 IEEE International Conference on Image Processing (ICIP)
+shortVenue: ICIP
+type: conference
+status: published
+openAccess: false
+citationKey: tian2021blind
+bibtexType: inproceedings
+pages: 1729–1733
+booktitle: 2021 IEEE International Conference on Image Processing (ICIP)
+rawBibtex: |-
+  @inproceedings{tian2021blind,
+    title={Blind image deblurring based on dual attention network and 2d blur kernel estimation},
+    author={Tian, Senmao and Zhang, Shunli and Lin, Beibei},
+    booktitle={2021 IEEE International Conference on Image Processing (ICIP)},
+    pages={1729--1733},
+    year={2021},
+    organization={IEEE}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

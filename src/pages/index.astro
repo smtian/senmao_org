@@ -6,7 +6,8 @@ import DnaFallback from '../components/svg/DnaFallback.astro';
 import MotionToggle from '../components/MotionToggle.astro';
 import { siteConfig } from '../config/site';
 import { buildPersonJsonLd } from '../lib/seo';
-import { sortPublications } from '../lib/publications';
+import Profiles from '../components/Profiles.astro';
+import { authorship, publicationTitle, sortPublications } from '../lib/publications';
 import { formatAuthorList } from '../lib/bibtex';
 import { estimateReadingTime } from '../lib/reading-time';
 import avatarImg from '../assets/avatar.jpg';
@@ -17,7 +18,7 @@ const allResearch = (await getCollection('research')).sort((a, b) => a.data.orde
 const featuredResearch = allResearch.filter((r) => r.data.featured).slice(0, 3);
 
 const allPubs = sortPublications(await getCollection('publications'));
-const featuredPubs = allPubs.filter((p) => p.data.featured).slice(0, 3);
+const featuredPubs = allPubs.filter(pub => authorship(pub) === 'first').slice(0, 4);
 
 const allTools = (await getCollection('lab')).sort((a, b) => a.data.order - b.data.order);
 const featuredTools = allTools.filter((t) => t.data.featured).slice(0, 3);
@@ -28,12 +29,12 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
 ---
 <BaseLayout
   title={siteConfig.authorName}
-  description="Personal academic research hub exploring metagenomics, microbial ecology, computational biology, protein families, and bioinformatics."
+  description={siteConfig.heroSummary}
   jsonLd={jsonLd}
 >
   <!-- HERO: Pure Neutral Space Black + Avatar-Matched B-DNA & Hyphae -->
-  <section class="mx-auto max-w-6xl px-6 sm:px-10 pt-14 pb-16 sm:pt-20 sm:pb-24">
-    <div class="grid items-center gap-12 lg:grid-cols-12">
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 pt-8 pb-8 sm:pt-20 sm:pb-24">
+    <div class="grid items-center gap-6 lg:gap-12 lg:grid-cols-12">
       <div class="lg:col-span-6 space-y-6">
         <div class="flex items-center gap-3.5">
           <div class="avatar-chip h-11 w-11 shrink-0">
@@ -48,12 +49,12 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             />
           </div>
           <div class="space-y-0.5 min-w-0">
-            <p class="text-[13px] font-medium text-[var(--color-ink)] truncate">{siteConfig.role}</p>
-            <p class="text-[12.5px] text-[var(--color-ink-muted)] truncate">{siteConfig.affiliation}</p>
+            <p class="text-[15px] font-medium text-[var(--color-ink)]">{siteConfig.role}</p>
+            <p class="text-sm text-[var(--color-ink-secondary)]">{siteConfig.affiliation}<br />{siteConfig.location}</p>
           </div>
         </div>
 
-        <h1 class="font-display text-[clamp(2.55rem,5.2vw,4.25rem)] font-light leading-[1.03] tracking-[-0.04em] text-[var(--color-ink)]">
+        <h1 class="font-display text-[clamp(2.75rem,5.2vw,4.75rem)] font-light leading-[1.03] tracking-[-0.04em] text-[var(--color-ink)]">
           {siteConfig.authorName}
         </h1>
 
@@ -70,24 +71,24 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
           ))}
         </ul>
 
-        <div class="flex flex-wrap items-center gap-5 pt-2">
+        <div class="flex flex-wrap items-center gap-4 pt-2">
           <a
             href="/research"
-            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-6 text-[13.5px] font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-4 sm:px-6 text-[13.5px] font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
           >
             Explore Research
           </a>
           <a
-            href="#about"
+            href="/publications"
             class="inline-flex min-h-[44px] items-center border-b border-white/25 text-[13.5px] text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
           >
-            About Me
+            Publications
           </a>
           <a
-            href="/contact"
+            href="/cv"
             class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors"
           >
-            CV · Calendar ↗
+            CV ↗
           </a>
         </div>
       </div>
@@ -96,13 +97,13 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         <div
           id="dna-stage"
           data-renderer="svg"
-          class="relative h-[340px] sm:h-[380px] w-full max-w-[440px] bg-[radial-gradient(ellipse_at_center,rgba(235,240,242,0.05)_0%,transparent_66%)] [&>#dna-fallback-svg]:transition-opacity [&>#dna-fallback-svg]:duration-300"
+          class="relative h-[268px] sm:h-[380px] w-full max-w-[440px] bg-[radial-gradient(ellipse_at_center,rgba(235,240,242,0.05)_0%,transparent_66%)] [&>#dna-fallback-svg]:transition-opacity [&>#dna-fallback-svg]:duration-300"
         >
           <DnaFallback />
         </div>
         <div class="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
           <p class="font-mono text-[11px] text-[var(--color-ink-muted)] tabular-nums">
-            Fig. 01 — B-DNA (10.5 bp/turn) · Avatar-Matched Palette
+            Fig. 01 — B-DNA (10.5 bp/turn)
           </p>
           <MotionToggle />
         </div>
@@ -111,13 +112,13 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
   </section>
 
   <!-- DEDICATED ABOUT ME SECTION -->
-  <section id="about" class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl grid gap-12 md:grid-cols-12 items-center">
+  <section id="about" class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-8 sm:py-16">
+    <div class="mx-auto max-w-6xl grid gap-6 lg:gap-12 md:grid-cols-12 items-center">
       <div class="md:col-span-5 flex justify-center">
-        <figure class="media-seamless media-seamless-avatar w-72 sm:w-80 aspect-square">
+        <figure class="media-seamless media-seamless-avatar w-48 sm:w-64 lg:w-80 aspect-square">
           <Image
             src={avatarImg}
-            alt="Translucent bioluminescent mycelial tree rising from mossy woodland, blended seamlessly into Space Black"
+            alt="Translucent bioluminescent mycelial tree rising from mossy woodland"
             width={640}
             height={640}
             loading="lazy"
@@ -138,42 +139,22 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             {paragraph}
           </p>
         ))}
-        <dl class="grid gap-4 border-t border-[var(--color-rule)] pt-5 sm:grid-cols-3 text-[12.5px]">
-          <div>
-            <dt class="text-[var(--color-ink-muted)] mb-1">Affiliation</dt>
-            <dd class="text-[var(--color-ink)]">{siteConfig.affiliation}</dd>
-          </div>
-          <div>
-            <dt class="text-[var(--color-ink-muted)] mb-1">Profiles</dt>
-            <dd class="text-[var(--color-accent)]">
-              {siteConfig.profiles.github ? (
-                <a href={siteConfig.profiles.github} target="_blank" rel="noopener noreferrer" class="hover:underline">
-                  GitHub
-                </a>
-              ) : '待配置'}
-              <span class="text-[var(--color-ink-muted)]"> · ORCID / Scholar</span>
-            </dd>
-          </div>
-          <div>
-            <dt class="text-[var(--color-ink-muted)] mb-1">Timezone</dt>
-            <dd class="font-mono tabular-nums text-[var(--color-amber)]">{siteConfig.locationTimezone}</dd>
-          </div>
-        </dl>
+        <Profiles />
       </div>
     </div>
   </section>
 
   <!-- 02 / RESEARCH PREVIEW -->
-  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-14 sm:py-18">
+  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-7 sm:py-14">
     <div class="mx-auto max-w-6xl space-y-6">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div class="space-y-1.5">
           <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-accent)]">02 / Research</p>
           <h2 class="font-display text-2xl sm:text-[1.75rem] font-light tracking-[-0.025em]">
-            Ecosystem-to-Genome 双轨研究
+            Microbial gene families across environments
           </h2>
           <p class="text-sm font-light text-[var(--color-ink-secondary)]">
-            严格分离物理空间尺度（m → Å）与计算生物学分析流程（bp → kb → Mb / Profile HMM / SSN）。
+            Explore the connections between habitats, genomes and gene families.
           </p>
         </div>
         <a href="/research" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
@@ -184,7 +165,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         {featuredResearch.map((project) => (
           <a
             href={`/research/${project.id}`}
-            class="group grid gap-2 border-b border-[var(--color-rule)] py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
+            class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
           >
             <span class="sm:col-span-2 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
               {project.data.period}
@@ -205,13 +186,13 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
   </section>
 
   <!-- 03 / SELECTED PUBLICATIONS -->
-  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-14 sm:py-18">
+  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-7 sm:py-14">
     <div class="mx-auto max-w-6xl space-y-6">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div class="space-y-1.5">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-accent)]">03 / Selected Publications</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-accent)]">03 / Publications</p>
           <h2 class="font-display text-2xl sm:text-[1.75rem] font-light tracking-[-0.025em]">
-            代表性论文与预印本
+            Selected first‑author publications
           </h2>
         </div>
         <a href="/publications" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
@@ -220,40 +201,29 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
       </div>
       <div class="border-t border-[var(--color-rule)]">
         {featuredPubs.map((pub) => (
-          <div class="grid gap-2 border-b border-[var(--color-rule)] py-5 sm:grid-cols-12 items-baseline">
-            <span class="sm:col-span-1 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
-              {pub.data.year}
+          <a href={'/publications#' + pub.id} class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-[9rem_1fr_auto] items-baseline">
+            <span class="font-mono text-xs text-[var(--color-accent)]">{pub.data.year} · {pub.data.shortVenue ?? pub.data.venue}
+              {pub.data.oral && <span class="text-[var(--color-amber)]"> · Oral</span>}
             </span>
-            <div class="sm:col-span-9 space-y-1">
-              <p class="text-[15.5px] font-medium text-[var(--color-ink)] leading-snug">
-                {pub.data.title}
-              </p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">
-                {formatAuthorList(pub.data.authors)} · <span class="text-[var(--color-ink)]/85">{pub.data.venue}</span>
-              </p>
+            <div class="space-y-1">
+              <h3 class="text-lg font-medium group-hover:text-[var(--color-accent)]">{publicationTitle(pub)}</h3>
+              <p class="text-sm text-[var(--color-ink-secondary)]">{formatAuthorList(pub.data.authors)}</p>
             </div>
-            <div class="sm:col-span-2 flex sm:justify-end items-center gap-2 font-mono text-[11px]">
-              {pub.data.openAccess && (
-                <span class="rounded-full border border-[var(--color-accent)]/40 px-2.5 py-0.5 text-[var(--color-accent)]">
-                  OPEN ACCESS
-                </span>
-              )}
-              <span class="uppercase text-[var(--color-ink-muted)]">{pub.data.type}</span>
-            </div>
-          </div>
+            <span class="hidden sm:block" aria-hidden="true">→</span>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
   <!-- 04 / PERSONAL LAB -->
-  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-14 sm:py-18">
+  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-7 sm:py-14">
     <div class="mx-auto max-w-6xl space-y-6">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div class="space-y-1.5">
           <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-accent)]">04 / Lab</p>
           <h2 class="font-display text-2xl sm:text-[1.75rem] font-light tracking-[-0.025em]">
-            Personal Lab · 应用与项目
+            Software and projects
           </h2>
         </div>
         <a href="/lab" class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline">
@@ -268,7 +238,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             tool.data.license,
           ].filter(Boolean);
           return (
-            <div class="grid gap-3 border-b border-[var(--color-rule)] py-5 sm:grid-cols-12 items-center">
+            <div class="grid gap-3 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-center">
               <div class="sm:col-span-3">
                 <a
                   href={`/lab/${tool.id}`}
@@ -309,18 +279,18 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
     </div>
   </section>
 
-  <!-- 05 / BLOG NOTES -->
-  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-14 sm:py-18">
+  {latestPosts.length > 0 && (
+  <section class="border-t border-[var(--color-rule)] px-6 sm:px-10 py-7 sm:py-14">
     <div class="mx-auto max-w-6xl space-y-6">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <div class="space-y-1.5">
           <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-accent)]">05 / Blog</p>
           <h2 class="font-display text-2xl sm:text-[1.75rem] font-light tracking-[-0.025em]">
-            学术笔记与方法探讨
+            Research notes
           </h2>
         </div>
         <div class="flex items-center gap-5 font-mono text-xs">
-          <a href="/rss.xml" class="inline-flex min-h-[44px] items-center text-[var(--color-amber)] hover:underline">
+          <a href="/blog#subscribe" class="inline-flex min-h-[44px] items-center text-[var(--color-amber)] hover:underline">
             RSS
           </a>
           <a href="/blog" class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline">
@@ -332,7 +302,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         {latestPosts.map((post) => (
           <a
             href={`/blog/${post.id}`}
-            class="group grid gap-2 border-b border-[var(--color-rule)] py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
+            class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
           >
             <span class="sm:col-span-2 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
               {post.data.pubDate.toISOString().slice(0, 10)}
@@ -348,6 +318,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
       </div>
     </div>
   </section>
+  )}
 
   <script>
     import { canAnimateAmbient, supportsWebGL2 } from '../lib/motion';

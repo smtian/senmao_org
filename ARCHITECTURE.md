@@ -1,8 +1,10 @@
 # 技术架构、版本锁定与原型验证（`ARCHITECTURE.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–5 已完成 — **Phase 6–8 待确认**  
+**当前状态：** Phase 0–7 已完成，Phase 8 待确认
 **部署目标：** **Cloudflare Workers Static Assets**（纯静态 `output: 'static'`，零后端脚本）
+
+**Phase 7** — 论文按年份、作者身份、月份和题名排序，身份判断集中在 src/lib/publications.ts。shortVenue 与 oral 是可选人工字段，导入时保留。CV 数据新增 projects、awards 和 volunteering 数组，含 period、title、description。Google Scholar 个人链接进入 Person.sameAs。
 
 ---
 
@@ -19,10 +21,10 @@
 | **Personal Lab 门户** | **Astro `astro:assets` 图片优化 + `.media-seamless`**（Phase 5 重构） | 零动画库/Canvas 开销，聚焦真实封面、截图与状态展示 | 需合理适配不同比例截图 | **取消必做 Canvas2D 蛋白质家族网络**；支持未部署、非开源及非科研项目 |
 | **博客与数学** | **MDX + Build-time KaTeX + Shiki 暗色主题** | 编译期静态输出 HTML/MathML，零运行时公式 JS | Vite 会将组件内 CSS import 提升至共享 `BaseLayout.css` | `@astrojs/markdown-remark@7.4.0`（`markdown.processor: unified(...)`）+ `remark-math` + `rehype-katex`；`prebuild` 运行 `scripts/sync-katex.ts` 将 `katex.min.css` 与 `.woff2` 拷贝至 gitignored `public/katex/`，**`KatexStyles.astro` 仅在 `hasMath: true` 页面通过 `<link>` 引入**；Shiki 采用 `github-dark-default` |
 | **文献管理** | **Zotero / BibTeX 离线 CLI 导入** | 复用学术工作流，纯静态零后端 | 需保护手工补充字段 | `scripts/import-bibtex.ts` 基于 `@retorquere/bibtex-parser` 增量合并并经 Zod 校验 |
-| **日程预约** | **Google Calendar click-to-load 门面** | 自动时区转换、零后端 | 直接嵌入 iframe 会带来 Cookie 与首屏拖累 | 点击前网络请求严格为 `0`；点击后在 CSP `frame-src https://calendar.google.com` 下挂载 |
+| **日程预约** | **Google Calendar 预约外链** | 自动时区转换、零后端 | 直接嵌入 iframe 会带来 Cookie 与首屏拖累 | 点击前网络请求严格为 `0`；点击后在 CSP `frame-src https://calendar.google.com` 下挂载 |
 | **独立项目接入** | **可选子域名联邦 + 弹性静态注册表** | 故障与依赖完全隔离，支持任意技术栈与视觉主题 | 需按需在 Cloudflare DNS 配置 `<tool>` CNAME | 独立部署可绑定 `https://<tool>.senmao.org`，**不强制使用相同技术栈或主题**（`/shared/tokens.css` 仅作可选） |
 | **静态托管** | **Cloudflare Workers Static Assets** | 2026 Cloudflare 官方新项目首选；原生支持 `_headers`/`_redirects` 与 `404-page` | 需维护 `wrangler.jsonc` | **主选 Workers Static Assets**（`assets.directory: "./dist"`，无 SSR 适配器） |
-| **CV PDF** | **手动维护 `public/cv/cv.pdf`（v1）** | 零额外 CI 构建风险，兼容既有 LaTeX/Typst/Word 简历 | 需同步更新 `cv.yaml` 日期 | 第一版手动维护，构建期读大小；`/cv` `@media print` 强制白底黑字反转 |
+| **CV PDF** | 浏览器打印预览 | 自动同步网页资料 | 导出时选择保存为 PDF |
 | **自动化验证** | **Playwright 1.66.1 + `@axe-core/playwright` 4.14.1** | 实测 CSP、降级、404、无障碍与双端视口 | 需 CI 安装/复用 Chromium | Phase 1 起接入；Phase 8 汇入强制发布门禁 `pnpm check:release` |
 
 ---
@@ -90,7 +92,7 @@ flowchart TD
     Content --> Research["Research 专论 (MDX)"]
     Content --> LabReg["Personal Lab 项目注册表 (MDX，含可选封面/截图)"]
     Assets["src/assets/{avatar.jpg,lab/*} (astro:assets 优化)"] --> Build["Astro 7.5.3 Static Build (Tailwind v4 + Manrope/Inter/JetBrains Mono)"]
-    CVData["src/data/cv.yaml + 手动 public/cv/cv.pdf"] --> Build
+    CVData["src/data/cv.yaml"] --> Build
     Blog --> Build
     Research --> Build
     LabReg --> Build
@@ -102,7 +104,7 @@ flowchart TD
     Workers -. "可选参考 public/shared/tokens.css" .-> ExtDeploy
 
     Visitor["访问者浏览器"] --> Workers
-    Visitor -- "点击门面后按需加载 (frame-src)" --> GCal["Google Calendar Appointment Scheduling"]
+    Visitor -- "点击打开新标签页" --> GCal["Google Calendar Appointment Scheduling"]
     Visitor -- "按需跳转" --> ExtDeploy
 ```
 
@@ -136,7 +138,6 @@ senmao_org/
 │   ├── robots.txt
 │   ├── favicon.svg                # 星空黑极简发光节点图标
 │   ├── katex/                     # (gitignored) prebuild 生成，仅 hasMath 页面按需外链
-│   ├── cv/cv.pdf                  # 手动维护并提交的 PDF 简历（v1）
 │   └── shared/tokens.css          # 供独立项目按需参考的 Space Black 变量（非强制）
 ├── tests/e2e/                     # Playwright + @axe-core/playwright 测试套件
 ├── src/
@@ -153,14 +154,14 @@ senmao_org/
 │   │   ├── 404.astro
 │   │   ├── rss.xml.ts             # Phase 2: 静态 /rss.xml
 │   │   ├── cv.astro               # 网页 CV + 白底打印 + 手动 PDF 下载
-│   │   ├── contact.astro          # Google Calendar click-to-load 门面
+│   │   ├── contact.astro          # Google Calendar 预约外链
 │   │   ├── publications.astro     # Phase 2: 多维筛选 + BibTeX 复制
 │   │   ├── research/{index.astro,[id].astro}   # Phase 2/4: 双轨叙事
 │   │   ├── blog/{index.astro,[id].astro}       # Phase 2: MDX + KaTeX + Shiki Dark
 │   │   └── lab/{index.astro,[id].astro}        # Phase 5: Personal Lab 独立项目展示门户
 │   ├── components/
 │   │   ├── svg/{DnaFallback,EcoScalePlates}.astro  # ProteinNetFallback.astro 于 Phase 5 下线/归档
-│   │   └── {Header,Footer,SeoHead,MotionToggle,CalendarFacade,KatexStyles}.astro
+│   │   └── {Header,Footer,SeoHead,MotionToggle,KatexStyles}.astro
 │   ├── visualizations/            # 仅 dna-helix.ts (Phase 3) 与 eco-journey.ts (Phase 4)
 │   ├── lib/{motion,seo,bibtex,publications,reading-time,cv}.ts
 │   └── styles/{tokens,global,print}.css
@@ -181,7 +182,7 @@ senmao_org/
 
 - **`blog`**：`title`、`description` (`max(180)`)、`pubDate`、`updatedDate?`、`category`、`tags[]`、`hasMath` (`default(false)`)、`draft` (`default(false)`)、`relatedResearchIds[]`、`ogImage?`、**`isSampleFixture`**
 - **`research`**：`title`、`shortTitle?`、`summary`、`status`、`period`、`domains[]`、`order`、`featured`、`collaborators[]`、`funding[]`、`repoUrl?`、`dataUrl?`、`relatedPublicationIds[]`、`relatedToolIds[]`、**`isSampleFixture`**
-- **`publications`**：`title`、`authors[]`（含 `name`/`family?`/`given?`/`isSelf`/`isCoFirst`/`isCorresponding`）、`year`、`month?`、`venue`、`type`、`status`、**`openAccess: z.boolean().default(false)`**、完整结构化 BibTeX 字段（`citationKey?`、`bibtexType?`、`volume?`、`issue?`、`pages?`、`publisher?`、`booktitle?`、`editor?`、`eprint?`、`archivePrefix?`、`issn?`、`isbn?`、`url?`、`doi?`、`rawBibtex?`）、`domains[]`、`takeaway`、`abstract?`、`pdfUrl?`、`preprintUrl?`、`codeUrl?`、`dataUrl?`、`featured`、**`isSampleFixture`**
+- **`publications`**：`title`、`authors[]`（含 `name`/`family?`/`given?`/`isSelf`/`isCoFirst`/`isCorresponding`）、`year`、`month?`、`venue`、`shortVenue?`、`oral?`、`type`、`status`、**`openAccess: z.boolean().default(false)`**、完整结构化 BibTeX 字段（`citationKey?`、`bibtexType?`、`volume?`、`issue?`、`pages?`、`publisher?`、`booktitle?`、`editor?`、`eprint?`、`archivePrefix?`、`issn?`、`isbn?`、`url?`、`doi?`、`rawBibtex?`）、`domains[]`、`takeaway`、`abstract?`、`pdfUrl?`、`preprintUrl?`、`codeUrl?`、`dataUrl?`、`featured`、**`isSampleFixture`**
 - **`lab`（Phase 5 弹性 Schema，已生效）**：
   - 核心必填：`title`、`tagline`、`category`（`'Website' | 'Scientific Software' | 'Utility' | 'Experiment'`）、`status`（`'Live' | 'Beta' | 'In Development' | 'Local' | 'Concept' | 'Archived'`）、**`isSampleFixture`**
   - 全部可选：`coverImage?`、`coverAlt?`、`screenshots?`（含 `src`/`alt`/`caption?`）、`launchUrl?`、`repoUrl?`、`docsUrl?`、`runtimeType?`、`version?`、`lastUpdated?`、`domains[]`、`tags[]`、`stack[]`、**`license?`（可选，但严禁默认 `MIT`，仅显式填写时展示）**、`paperId?`、`doi?`、`citation?`、`featured`、`order`
@@ -198,9 +199,6 @@ senmao_org/
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/cv/cv.pdf
-  Cache-Control: public, max-age=3600, must-revalidate
-  Content-Disposition: inline; filename="cv.pdf"
 
 /shared/tokens.css
   Access-Control-Allow-Origin: *
@@ -217,8 +215,8 @@ senmao_org/
 - **Phase 3** *(已完成)* — 首页主视觉：头像同源色 3D B-DNA 双螺旋动画（Three.js）
 - **Phase 4** *(已完成)* — `/research` 页面：Ecosystem-to-Genome 双轨视觉叙事（GSAP）
 - **Phase 5** *(已完成)* — **Personal Lab**：重构为个人独立网站、科研软件、实用工具与实验性项目门户（封面/截图、弹性元数据、取消必做 Canvas2D SSN）
-- **Phase 6** *(待确认)* — **Real Academic Content**：完善真实个人资料、论文、CV、学术账号、Calendar 配置，删除虚构示例并支持优雅空状态
-- **Phase 7** *(待确认)* — **Visual & UX Refinement**：统一视觉语言、清除开发态文案/阶段编号/占位字样、完善响应式与博客阅读体验
+- **Phase 6** *(已完成)* — **Real Academic Content**：完善真实个人资料、论文、CV、学术账号、Calendar 配置，删除虚构示例并支持优雅空状态
+- **Phase 7** *(已完成)* — **Visual & UX Refinement**：统一视觉语言、清除开发态文案/阶段编号/占位字样、完善响应式与博客阅读体验
 - **Phase 8** *(待确认)* — **Production Release**：建立强制发布质量检查门禁，完成真实预约、性能、SEO、安全验收并部署至 Cloudflare `senmao.org`
 
 ---

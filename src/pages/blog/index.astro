@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import CopyButton from '../../components/CopyButton.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildBreadcrumbJsonLd } from '../../lib/seo';
 import { estimateReadingTime } from '../../lib/reading-time';
@@ -25,20 +26,22 @@ const jsonLd = buildBreadcrumbJsonLd([
       <div class="space-y-4">
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Blog</p>
         <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
-          Academic Blog &amp; Research Notes
+          Notes &amp; writing
         </h1>
         <p class="max-w-[64ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-          支持 Markdown/MDX、Build-time KaTeX（仅 <code class="font-mono text-xs text-[var(--color-ink)]">hasMath: true</code> 文章外链加载 <code class="font-mono text-xs text-[var(--color-ink)]">/katex/katex.min.css</code>）与暗色 Shiki 语法高亮（<code class="font-mono text-xs text-[var(--color-ink)]">github-dark-default</code>）。草稿在构建与 RSS 中自动剔除。
+          Notes on microbial genomics, computational methods and software.
         </p>
       </div>
-      <a
-        href="/rss.xml"
-        class="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-amber)]/45 px-5 font-mono text-xs text-[var(--color-amber)] hover:bg-white/[0.04] transition-colors"
-      >
-        RSS Feed ↗
-      </a>
+      {posts.length > 0 && (
+        <div id="subscribe" class="text-sm space-y-1">
+          <p>Subscribe in your RSS reader</p>
+          <a href="/rss.xml" class="mr-4 underline">{siteConfig.siteUrl}/rss.xml</a>
+          <CopyButton value={siteConfig.siteUrl + '/rss.xml'} label="Copy URL" />
+        </div>
+      )}
     </header>
 
+    {posts.length === 0 ? <p class="text-[var(--color-ink-secondary)]">No posts yet.</p> : (<>
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter posts by tag">
         <button
@@ -115,6 +118,7 @@ const jsonLd = buildBreadcrumbJsonLd([
         );
       })}
     </div>
+    </>)}
   </section>
 
   <script>

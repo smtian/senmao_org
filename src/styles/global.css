@@ -345,3 +345,31 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.eyebrow {
+  font: 500 .75rem/1.6 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  letter-spacing: .12em;
+}
+.reading { max-width: 68ch; line-height: 1.7; color: var(--color-ink-secondary); }
+.action-link {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--color-accent);
+  font-size:.9rem;
+  cursor:pointer;
+}
+.action-link:hover { text-decoration:underline; text-underline-offset:.25em; }
+main h1, main h2 { text-wrap:balance; }
+@media screen {
+  main .font-light { font-weight:400; }
+  main h2.font-light { font-weight:450; }
+  main .font-mono { font-size:0.75rem; }
+  main .text-xs:not(.font-mono) { font-size:.8125rem; }
+  main .cv-sheet h2 { font-size:1.4rem; font-weight:500; letter-spacing:-.025em; }
+  .cv-sheet .cv-entry { line-height:1.6; }
+  .cv-sheet a:hover { text-decoration:underline; }
+  .prose-academic {max-width:72ch; font-size:1rem; line-height:1.75}
+}

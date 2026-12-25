@@ -23,6 +23,8 @@ interface PubYaml {
   year: number;
   month?: number;
   venue: string;
+  shortVenue?: string;
+  oral?: boolean;
   type: PubType;
   status: PubStatus;
   openAccess: boolean;
@@ -264,10 +266,12 @@ function main(): void {
     const { type, status, bibtexType } = inferType(entry);
 
     const parsedAuthors = Array.isArray(f.author) ? f.author.map((n) => normalizeName(n, selfNameLower)) : [];
+    const booktitle = asString(entry.verbatim.booktitle) ? cleanBraces(entry.verbatim.booktitle!) : asString(f.booktitle);
     const venue =
+      (asString(entry.verbatim.journal) ? cleanBraces(entry.verbatim.journal!) : undefined) ??
       asString(f.journal) ??
       asString(f.journaltitle) ??
-      asString(f.booktitle) ??
+      booktitle ??
       asString(f.publisher) ??
       asString(f.archiveprefix) ??
       'Unspecified Venue';
@@ -307,6 +311,8 @@ function main(): void {
       year: Number.isNaN(yearNum) ? 0 : yearNum,
       ...(month ? { month } : prev?.month ? { month: prev.month } : {}),
       venue,
+      ...(prev?.shortVenue ? { shortVenue: prev.shortVenue } : {}),
+      ...(prev?.oral ? { oral: true } : {}),
       type: prev?.type ?? type,
       status: prev?.status ?? status,
       // Blocking invariant: never default openAccess to true
@@ -317,7 +323,7 @@ function main(): void {
       ...(asString(f.number) ? { issue: asString(f.number) } : prev?.issue ? { issue: prev.issue } : {}),
       ...(asString(f.pages) ? { pages: asString(f.pages) } : prev?.pages ? { pages: prev.pages } : {}),
       ...(asString(f.publisher) ? { publisher: asString(f.publisher) } : prev?.publisher ? { publisher: prev.publisher } : {}),
-      ...(asString(f.booktitle) ? { booktitle: asString(f.booktitle) } : prev?.booktitle ? { booktitle: prev.booktitle } : {}),
+      ...(booktitle ? { booktitle } : prev?.booktitle ? { booktitle: prev.booktitle } : {}),
       ...(editorStr ? { editor: editorStr } : prev?.editor ? { editor: prev.editor } : {}),
       ...(asString(f.eprint) ? { eprint: asString(f.eprint) } : prev?.eprint ? { eprint: prev.eprint } : {}),
       ...(asString(f.archiveprefix) ? { archivePrefix: asString(f.archiveprefix) } : prev?.archivePrefix ? { archivePrefix: prev.archivePrefix } : {}),
@@ -327,7 +333,7 @@ function main(): void {
       ...(doi ? { doi } : prev?.doi ? { doi: prev.doi } : {}),
       rawBibtex: entry.input.trim(),
       domains: Array.isArray(prev?.domains) ? prev.domains : [],
-      takeaway: prev?.takeaway ?? `[Pending review] Imported from BibTeX key ${entry.key}.`,
+      takeaway: prev?.takeaway ?? '',
       ...(asString(f.abstract) ? { abstract: asString(f.abstract) } : prev?.abstract ? { abstract: prev.abstract } : {}),
       ...(prev?.pdfUrl ? { pdfUrl: prev.pdfUrl } : {}),
       ...(prev?.preprintUrl ? { preprintUrl: prev.preprintUrl } : {}),

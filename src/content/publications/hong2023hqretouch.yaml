@@ -1,0 +1,62 @@
+title: 'HQRetouch: Learning professional face retouching via masked feature fusion and semantic-aware modulation'
+authors:
+  - name: Gangyi Hong
+    family: Hong
+    given: Gangyi
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Fangshi Wang
+    family: Wang
+    given: Fangshi
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Ming Lu
+    family: Lu
+    given: Ming
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Jiaming Liu
+    family: Liu
+    given: Jiaming
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2023
+venue: 2023 IEEE International Conference on Image Processing (ICIP)
+shortVenue: ICIP
+type: conference
+status: published
+openAccess: false
+citationKey: hong2023hqretouch
+bibtexType: inproceedings
+pages: 440–444
+booktitle: 2023 IEEE International Conference on Image Processing (ICIP)
+rawBibtex: |-
+  @inproceedings{hong2023hqretouch,
+    title={HQRetouch: Learning professional face retouching via masked feature fusion and semantic-aware modulation},
+    author={Hong, Gangyi and Wang, Fangshi and Tian, Senmao and Lu, Ming and Liu, Jiaming and Zhang, Shunli},
+    booktitle={2023 IEEE International Conference on Image Processing (ICIP)},
+    pages={440--444},
+    year={2023},
+    organization={IEEE}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

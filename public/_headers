@@ -8,10 +8,6 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/cv/cv.pdf
-  Cache-Control: public, max-age=3600, must-revalidate
-  Content-Disposition: inline; filename="cv.pdf"
-
 /shared/tokens.css
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400

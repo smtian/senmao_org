@@ -1,6 +1,7 @@
 ---
+import Profiles from '../components/Profiles.astro';
+import CopyButton from '../components/CopyButton.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CalendarFacade from '../components/CalendarFacade.astro';
 import { siteConfig } from '../config/site';
 import { buildBreadcrumbJsonLd } from '../lib/seo';
 
@@ -14,47 +15,29 @@ const jsonLd = buildBreadcrumbJsonLd([
   description="Schedule a meeting via privacy-first Google Calendar appointment scheduling and find academic contact profiles."
   jsonLd={jsonLd}
 >
-  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20">
-    <div class="grid gap-12 lg:grid-cols-12 items-start">
-      <div class="lg:col-span-5 space-y-6">
-        <div class="space-y-3 border-b border-[var(--color-rule)] pb-6">
-          <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Contact &amp; Scheduling</p>
-          <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
-            Meeting Booking
-          </h1>
-          <p class="text-[15px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-            主时区：<span class="font-mono text-xs text-[var(--color-amber)]">{siteConfig.locationTimezone}</span>（Google Calendar 会自动转换为您的本地时区）。
-          </p>
-        </div>
-
-        <ul class="space-y-4">
-          {siteConfig.calendarMeetings.map((m) => (
-            <li class="border-b border-[var(--color-rule)] pb-4 space-y-1">
-              <div class="flex items-baseline justify-between gap-2">
-                <span class="text-[15px] font-medium text-[var(--color-ink)]">{m.title}</span>
-                <span class="font-mono text-xs text-[var(--color-accent)] tabular-nums">{m.duration}</span>
-              </div>
-              <p class="text-xs leading-relaxed text-[var(--color-ink-secondary)]">{m.description}</p>
-            </li>
-          ))}
-        </ul>
-
-        <div class="space-y-1.5 text-xs text-[var(--color-ink-muted)]">
-          <p>Email: <span class="font-mono text-[var(--color-ink)]">{siteConfig.emailPlaceholder}</span></p>
-          {siteConfig.profiles.github && (
-            <p>
-              GitHub:{' '}
-              <a href={siteConfig.profiles.github} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">
-                {siteConfig.profiles.github}
-              </a>
-            </p>
-          )}
-        </div>
+  <section class="mx-auto max-w-5xl px-6 sm:px-10 py-12 sm:py-20 space-y-9">
+    <header class="space-y-4">
+      <p class="eyebrow">Contact</p>
+      <h1 class="text-[clamp(2.4rem,4vw,3.4rem)] tracking-tight">Let’s connect.</h1>
+      <p class="reading">I welcome conversations about microbial genomics, computational biology and research software.</p>
+    </header>
+    <div class="grid gap-8 md:grid-cols-2 border-y border-[var(--color-rule)] py-8">
+      <div>
+        <h2 class="text-xl mb-2">Email</h2>
+        <a href={'mailto:' + siteConfig.profiles.email} class="block py-2 text-lg hover:underline">{siteConfig.profiles.email}</a>
+        <CopyButton label="Copy email" value={siteConfig.profiles.email} />
+        <h2 class="text-xl mt-5">Academic profiles</h2>
+        <Profiles showEmail={false} />
       </div>
-
-      <div class="lg:col-span-7">
-        <CalendarFacade calendarUrl={siteConfig.calendarBookingUrl} />
+      <div class="space-y-4">
+        <h2 class="text-xl">Schedule a meeting</h2>
+        <p class="reading">{siteConfig.location} · {siteConfig.timezone}</p>
+        <a class="inline-flex min-h-11 items-center rounded-full px-5 bg-[var(--color-ink)] text-[var(--color-on-starlight)] text-sm font-medium" href={siteConfig.calendarBookingUrl} target="_blank" rel="noopener noreferrer">Book a meeting on Google Calendar ↗</a>
       </div>
+    </div>
+    <div class="space-y-3">
+      <h2 class="eyebrow">Research location</h2>
+      <p>{siteConfig.researchLocation}</p>
     </div>
   </section>
 </BaseLayout>

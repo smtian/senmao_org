@@ -1,0 +1,69 @@
+title: 'QGait: Toward Accurate Quantization for Gait Recognition'
+authors:
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Haoyu Gao
+    family: Gao
+    given: Haoyu
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Gangyi Hong
+    family: Hong
+    given: Gangyi
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shuyun Wang
+    family: Wang
+    given: Shuyun
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: JingJie Wang
+    family: Wang
+    given: JingJie
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Xin Yu
+    family: Yu
+    given: Xin
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2025
+venue: 2025 IEEE International Joint Conference on Biometrics (IJCB)
+shortVenue: IJCB
+type: conference
+status: published
+openAccess: false
+citationKey: tian2025qgait
+bibtexType: inproceedings
+pages: 1–10
+booktitle: 2025 IEEE International Joint Conference on Biometrics (IJCB)
+rawBibtex: |-
+  @inproceedings{tian2025qgait,
+    title={QGait: Toward Accurate Quantization for Gait Recognition},
+    author={Tian, Senmao and Gao, Haoyu and Hong, Gangyi and Wang, Shuyun and Wang, JingJie and Yu, Xin and Zhang, Shunli},
+    booktitle={2025 IEEE International Joint Conference on Biometrics (IJCB)},
+    pages={1--10},
+    year={2025},
+    organization={IEEE}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false
+oral: true

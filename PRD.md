@@ -1,9 +1,11 @@
 # 产品需求文档（`PRD.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** Phase 0–5 已完成（方案二 v3：Pure Space Black + 3D B-DNA + `/research` 双轨 GSAP + Personal Lab 门户）— **Phase 6–8 待确认**  
+**当前状态：** Phase 0–7 已完成，Phase 8 待确认
 **最后更新：** 2026-12-24  
 **架构模式：** Static-First、零后端、长期可维护学术 Web Hub
+
+**Phase 7** — 英文站点。首页精选最近四篇独立一作，CV 包含共同一作。论文领域为 CS、BIO、Other，软件单列于 Lab。Lab 单项目全宽，四个项目起按需显示分类，多种状态才显示状态筛选。空博客保留 RSS 接口但隐藏订阅入口。
 
 ---
 
@@ -19,7 +21,7 @@
 4. **MVP 优先、克制动效**：已完成两项核心科学可视化——**`/` 首页 3D B-DNA（Three.js）** 与 **`/research` 双轨滚动画卷（GSAP ScrollTrigger，仅桌面端）**；**取消 `/lab` 必做的蛋白质家族 Canvas2D 网络**，避免堆砌缺乏实际使用场景的复杂功能。
 5. **独立项目与自由技术栈**：Personal Lab 面向本人独立开发的网站、科研软件、实用工具与实验性项目（允许未部署、非开源和非科研项目）；支持可选子域名独立部署（`<tool>.senmao.org`），不强制使用相同技术栈或视觉主题。
 
-> **内容真实性原则：** 本规划文档不虚构任何个人任职、基金、合作者、DOI 或论文记录。Phase 6 将全部替换为作者提供并确认可公开的真实资料，未填充栏目保持优雅空状态，并在 Phase 8 发布门禁中通过 `STRICT_NO_FIXTURES=true` 强制清零遗留示例。
+> **内容真实性原则：** 本规划文档不虚构任何个人任职、基金、合作者、DOI 或论文记录。Phase 6 使用作者提供并确认可公开的真实资料，未填充栏目保持优雅空状态，并在 Phase 8 发布门禁中通过 `STRICT_NO_FIXTURES=true` 强制清零遗留示例。
 
 ---
 
@@ -28,7 +30,7 @@
 | 受众角色 | 核心诉求 | 主要入口 | 成功标准 |
 | :--- | :--- | :--- | :--- |
 | **学术合作者 / PI** | 快速了解研究者身份、研究主题、代表性论文与方法，发起合作沟通 | `/`, `/#about`, `/research`, `/publications`, `/contact` | 首屏即识别研究者身份与方向；2 次点击内复制 BibTeX/DOI 或完成日程预约 |
-| **招聘 / 基金 / 评审委员会** | 核验学术轨迹、论文产出、软件与项目影响力与正式 CV | `/`, `/cv`, `/publications`, `/research`, `/lab` | 直接下载最新 `cv.pdf` 或白底清晰打印 `/cv`；查验 ORCID/Scholar |
+| **招聘 / 基金 / 评审委员会** | 核验学术轨迹、论文产出、软件与项目影响力与正式 CV | `/`, `/cv`, `/publications`, `/research`, `/lab` | 从网页导出 CV 或白底清晰打印 `/cv`；查验 ORCID/Scholar |
 | **潜在研究生 / 博士后** | 理解核心科学问题、技术路线、阅读材料及联系礼仪 | `/`, `/#about`, `/research`, `/blog`, `/contact` | 顺畅理解双轨研究框架，阅读技术文章，明确预约前准备事项 |
 | **项目访客 / 工具用户** | 浏览并访问独立开发的网站、科研软件、实用工具与实验性项目 | `/lab`, `/lab/[id]` | 通过封面/截图、状态与简介快速了解项目，直达在线地址、源码或文档 |
 | **跨学科科学读者** | 理解生态、宏基因组组装与蛋白质演化的联系与数学基础 | `/research`, `/blog`, `/blog/[id]` | 无障碍浏览双轨图解与 build-time KaTeX 公式文章 |
@@ -49,9 +51,8 @@
 | `/blog/[id]` | 长篇 MDX 技术/科学文章 | `src/content/blog/*.mdx` | Build-time KaTeX（按需加载 CSS）、Shiki 暗色代码高亮、脚注、桌面端粘性 ToC、复制代码 |
 | `/lab` | **Personal Lab**：个人独立应用与项目展示门户 | `src/content/lab/`、`src/assets/lab/` | 展示独立开发的网站、科研软件、实用工具及实验性项目（封面/截图、状态、类别筛选与可选入口）；**取消必做 Canvas2D SSN，零 WebGL、零 GSAP** |
 | `/lab/[id]` | 单个 Personal Lab 项目详情页 | `src/content/lab/*.mdx` | 截图画廊、按存在条件渲染元信息（状态/在线地址/源码/文档/版本/显式协议/技术栈/伴随论文）与正文说明 |
-| `/cv` | 网页版结构化 CV + 白底打印视图 | `src/data/cv.yaml` + 自动同步 `publications`/`lab` | 下载手动维护的 `cv.pdf`（构建期显示文件大小与更新时间）、浏览器 `@media print` 反转为白底黑字打印 |
-| `/cv/cv.pdf` | 手动维护并提交的 PDF 简历 | `public/cv/cv.pdf` | 静态下载；v1 **暂缓 Typst CI 自动化** |
-| `/contact` | 会议预约与学术联系渠道 | `src/config/site.ts` | 隐私优先的 Google Calendar Appointment Scheduling **click-to-load 门面** + 直链降级 |
+| `/cv` | 网页简历 | `src/data/cv.yaml` + 论文及软件 | Print / Save as PDF |
+| `/contact` | 预约与联系 | `src/config/site.ts` | Google Calendar 外链 |
 | `/rss.xml` | 学术博客订阅源 | `src/content/blog/`（排除草稿） | 构建期生成静态 XML |
 | `/sitemap-index.xml` | 搜索引擎站点地图 | `@astrojs/sitemap` | 构建期自动生成 |
 | `/404` | 极简星空黑错误页 | `src/pages/404.astro` | Workers Static Assets `not_found_handling: "404-page"` 返回真实 HTTP `404` |
@@ -97,12 +98,11 @@
 - 禁止在浏览器端实时请求 GitHub REST API，禁止在主站仓库打包外部应用源码。
 
 ### FR-6：会议预约与联系（`/contact`）
-- **Google Calendar Appointment Scheduling**：采用**隐私优先的 click-to-load iframe 门面**（暗色圆角容器），用户点击前对 `calendar.google.com` 发起的网络请求严格为 `0`，同时保留外部直链降级（`Open directly in Google Calendar ↗`）。
-- 清晰展示会议类型与建议时长、研究者主时区（及 Google Calendar 自动本地时区转换提示）、预约备注建议以及 Email / ORCID / Google Scholar / GitHub 链接。
+- 展示时区与联系方式，点击预约链接后在新标签页打开 Google Calendar。
 
-### FR-7：可下载 CV（`/cv`, `/cv/cv.pdf`）
+### FR-7：网页版 CV（`/cv`）
 - 网页端 `/cv` 读取 `src/data/cv.yaml` 并自动同步 `publications` 与 `lab`（按实际公开内容呈现；空栏目优雅隐藏或留白），配备 `@media print` **白底黑字反转打印样式**，确保纸质印刷与浏览器导出 PDF 清晰专业。
-- **第一版 PDF 维护策略**：采用**手动维护并提交 `public/cv/cv.pdf`**（来自个人既有 LaTeX/Typst/Word 导出），构建期读取文件大小并在页面标注 `cvLastUpdated`；**暂缓 Typst CI 自动化**（列入 Post-v1 可选演进）。
+- 通过浏览器打印预览导出 PDF，无需上传独立文件。
 
 ---
 
@@ -143,7 +143,7 @@
 | 论文数据 | Zotero / Better BibTeX 导出的 `.bib` 文件（及哪些为 `openAccess: true`） | 暂空时展示优雅空状态 |
 | 研究项目与博客 | 确认可公开的研究项目专论、技术文章或研究笔记 | 暂空时展示优雅空状态 |
 | Personal Lab 项目 | 项目封面/实际截图、简介、状态及可选在线地址/源码/文档/协议 | 暂空时展示优雅空状态；允许未部署/非开源/非科研 |
-| CV | 确认可公开的 `src/data/cv.yaml` + 手动导出的 `public/cv/cv.pdf` | 未填分节自动隐藏，无 PDF 时优雅提示 |
+| CV | 公开的教育与研究经历 | 白底黑字打印预览 |
 
 ---
 

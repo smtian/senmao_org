@@ -3,9 +3,26 @@ import type { PubAuthor } from './bibtex';
 
 export type PublicationEntry = CollectionEntry<'publications'>;
 
+export function authorship(pub: PublicationEntry) {
+  const authors = pub.data.authors;
+  const self = authors.find(a => a.isSelf);
+  if (self?.isCoFirst) return 'co-first';
+  if (authors[0]?.isSelf) return 'first';
+  if (self?.isCorresponding) return 'corresponding';
+  return 'coauthor';
+}
+
+const priority = { first: 0, 'co-first': 1, corresponding: 2, coauthor: 3 };
+
+export function publicationTitle(pub: PublicationEntry): string {
+  return pub.data.title.replace(/--/g, '–').replace(/^Cabm:/, 'CABM:');
+}
+
 export function sortPublications(entries: PublicationEntry[]): PublicationEntry[] {
   return [...entries].sort((a, b) => {
     if (b.data.year !== a.data.year) return b.data.year - a.data.year;
+    const order = priority[authorship(a)] - priority[authorship(b)];
+    if (order) return order;
     const bm = b.data.month ?? 0;
     const am = a.data.month ?? 0;
     if (bm !== am) return bm - am;
@@ -45,7 +62,7 @@ export function getPublicationFacets(entries: PublicationEntry[]): {
   types: string[];
 } {
   const years = [...new Set(entries.map((e) => e.data.year))].sort((a, b) => b - a);
-  const domains = [...new Set(entries.flatMap((e) => e.data.domains))].sort();
-  const types = [...new Set(entries.map((e) => e.data.type))].sort();
+  const domains = ['CS', 'BIO', 'Other'];
+  const types = [...new Set(entries.map((e) => e.data.type).filter((type) => type !== 'software'))].sort();
   return { years, domains, types };
 }

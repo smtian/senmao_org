@@ -1,7 +1,9 @@
 # AI Agent 与维护者开发指南（`AGENTS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前阶段：** Phase 0–5 已完成 — **Phase 6–8 待确认**
+**当前阶段：** Phase 0–7 已完成，Phase 8 待确认
+
+**Phase 7** — 英文站点。论文 domains 只填 CS、BIO 或 Other。保留 shortVenue、oral 与 isCoFirst，首页仅展示独立一作，CV 含共同一作。预约使用外链。CV 的 projects、awards、volunteering 仅记录年份和公开内容。
 
 ---
 
@@ -20,7 +22,7 @@
    - **Personal Lab 弹性字段（Phase 5）**：允许未部署、非开源和非科研项目存在，不强制填写全部元数据；**`lab.license` 改为可选，但严禁默认 `MIT`**（仅显式声明时展示）。
    - **`publications.openAccess` 默认 `false`**，严禁默认 `true`。
    - **真实内容与空状态（Phase 6–7）**：未填充栏目保持优雅空状态；正式对外页面零开发态说明、零阶段编号（`Phase X`）与零测试占位文字。
-   - 第一版 CV PDF 采用**手动维护 `public/cv/cv.pdf`**，`/cv` `@media print` 强制白底黑字反转；暂缓 Typst CI 自动化。
+   - CV 从 `/cv` 打印预览导出 PDF，白底黑字，保留个人信息，无需上传文件。
 7. **隐私与 CSP 严格兼容**：禁止首屏直接嵌入 Google Calendar iframe、禁止请求 Google Fonts CDN、禁止 Cookie 统计；`astro.config.mjs` 保持 `inlineStylesheets: 'never'` 与 `assetsInlineLimit: 0`，确保零违规通过 `script-src 'self'`。
 8. **无障碍与自动化门禁**：所有动效必须服从 `src/lib/motion.ts` 并提供静态内联 SVG 兜底；合并前必须通过 Playwright E2E + `@axe-core/playwright`（WCAG 2.2 AA）检查；Phase 8 正式上线须通过 `pnpm check:release` 强制质量门禁。
 
@@ -42,7 +44,7 @@
 | :--- | :--- | :--- |
 | `src/assets/avatar.jpg` | 真实上传的个人头像 | 仅通过 `astro:assets` + `.media-seamless` + `.avatar-grade` 渲染 |
 | `src/assets/lab/` | Personal Lab 项目封面与实际截图（Phase 5+） | 经 `astro:assets` + `.media-seamless` 优化渲染 |
-| `src/config/site.ts` | 身份、域名、导航、社交链接、Google Calendar URL、CV 信息 | 禁止在组件内硬编码个人 URL 或邮箱 |
+| `src/config/site.ts` | 身份、域名、导航、社交链接、Google Calendar 外链 | 禁止在组件内硬编码个人 URL 或邮箱 |
 | `src/styles/tokens.css` | Tailwind v4 `@theme` 色板、生物采样色、字体、缓动 Tokens | 改色必须同步更新 `DESIGN.md` 对比度表 |
 | `src/content.config.ts` | 4 大集合 Content Layer 与 Zod v4 Schema | 变更字段必须同步更新内容与导入脚本 |
 | `scripts/import-bibtex.ts` | Zotero / Better BibTeX 离线增量导入脚本 | 使用 `@retorquere/bibtex-parser`，保留手工字段 |
@@ -73,9 +75,8 @@
 2. 将可选封面/实际截图存入 `src/assets/lab/`。
 3. 在 `src/content/lab/<project-id>.mdx` 登记：`title`、`tagline`、`category`、`status` 与 `isSampleFixture: false`；其余元信息（`launchUrl`、`repoUrl`、`docsUrl`、`version`、`stack`、**`license` [严禁默认 `MIT`]** 等）均按实际情况可选填写。
 
-### 4.4 更新手动维护的 CV PDF（v1）
-1. 导出最新 PDF 覆盖 `public/cv/cv.pdf`。
-2. 同步更新 `src/data/cv.yaml` 条目与 `src/config/site.ts` 中 `cvLastUpdated`（构建期自动重算文件大小）。
+### 4.4 更新 CV
+维护 `src/data/cv.yaml`，在 `/cv` 使用 Print / Save as PDF 检查打印预览。
 
 ---
 

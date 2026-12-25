@@ -4,6 +4,8 @@
 **当前状态：** Phase 0–4 已完成（首页 3D B-DNA Three.js 与 `/research` 桌面端 GSAP ScrollTrigger 均已验证；**Phase 5 已取消必做 `/lab` Canvas2D SSN**）  
 **渲染分工：** **`/` 仅 B-DNA（唯一 WebGL，已完成）** · **`/research` 双轨叙事（GSAP，已完成）** · **`/lab` 零动画库（Personal Lab 门户）**
 
+**Phase 7** — GMGCv2 位于双轨图之前。计算轨由环境元数据、宏基因组数据、基因目录和家族分布组成，不再链接 Lab。物理尺度独立，保留原有动效开关、降级与资源隔离。
+
 ---
 
 ## 1. 动效哲学与页面职责分配
@@ -78,8 +80,8 @@ flowchart LR
 | :---: | :--- | :--- |
 | **01** | **生态系统与生境（Biome & Habitat）**<br>`10⁴ m – 10⁰ m` · 地形等高线与环境梯度 | **环境采样与生态元数据建模**<br>`Samples & Metadata` · 采样点理化因子与生态位映射 |
 | **02** | **微生物群落与单细胞（Community & Cell）**<br>`10⁻⁴ m – 10⁻⁶ m` · 杆/球/丝状菌及微环境生态位 | **宏基因组测序与序列组装**<br>`bp → kb → Mb`（信息长度）· `Reads → Contigs → MAGs` |
-| **03** | **核酸大分子与基因组构象（Genomic Macromolecule）**<br>`10⁻⁸ m – 10⁻⁹ m` · 如 ~2 nm B-DNA 双螺旋与区段 | **基因预测与同源建模**<br>`aa → Domain → Family` · `ORFs → Clustering → Profile HMM` |
-| **04** | **蛋白质结构域与催化位点（Domain & Active Site）**<br>`10⁻⁹ m – 10⁻¹⁰ m` · 1–5 nm 结构域至 Å 级残基 | **蛋白质家族演化与功能推断**<br>`SSN / Phylogeny / Niche` · 衔接至 `/lab` 独立科研软件与工具 |
+| **03** | **核酸大分子与基因组构象（Genomic Macromolecule）**<br>`10⁻⁸ m – 10⁻⁹ m` · 如 ~2 nm B-DNA 双螺旋与区段 | **基因目录构建**<br>`Predicted genes → Gene catalogue` |
+| **04** | **蛋白质结构域与催化位点（Domain & Active Site）**<br>`10⁻⁹ m – 10⁻¹⁰ m` · 1–5 nm 结构域至 Å 级残基 | **基因家族分布**<br>`Gene families × Habitats` · 比较不同环境中的分布 |
 
 ### 4.2 视觉与编排
 - 采用 `#08090B` / `#111216` 底面、`#A6D8DC`（物理轨道标）与 `#DEC088`（计算轨道标），所有图版容器统一套用 `.media-seamless` 圆角无痕融合。

@@ -3,12 +3,21 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildBreadcrumbJsonLd, buildScholarlyArticleJsonLd } from '../lib/seo';
 import { formatBibtex, formatCitationText } from '../lib/bibtex';
-import { getAuthorRoles, getPublicationFacets, groupPublicationsByYear, sortPublications } from '../lib/publications';
+import { authorship, publicationTitle, getAuthorRoles, getPublicationFacets, groupPublicationsByYear, sortPublications } from '../lib/publications';
 import { siteConfig } from '../config/site';
 
 const allPubs = sortPublications(await getCollection('publications'));
 const grouped = groupPublicationsByYear(allPubs);
 const facets = getPublicationFacets(allPubs);
+
+const first = allPubs.filter(p => authorship(p) === 'first').length;
+const shared = allPubs.filter(p => authorship(p) === 'co-first').length;
+const filters = [
+  ['', 'All', allPubs.length],
+  ['first', 'First & co-first', first + shared],
+  ['coauthor', 'Co-author', allPubs.filter(p => getAuthorRoles(p.data.authors).includes('coauthor')).length],
+  ['corresponding', 'Corresponding', allPubs.filter(p => getAuthorRoles(p.data.authors).includes('corresponding')).length],
+] as const;
 
 const jsonLd = [
   buildBreadcrumbJsonLd([
@@ -28,124 +37,50 @@ const jsonLd = [
 ---
 <BaseLayout
   title="Publications"
-  description="Academic publications index with zero-backend filtering, URL query sync, BibTeX export, and Zotero offline import."
+  description="Publications by Senmao Tian in computer science and biology."
   jsonLd={jsonLd}
 >
-  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-10">
-    <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
-      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Publications</p>
-      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
-        Publications
-      </h1>
-      <p class="max-w-[66ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-        支持零后端多维筛选与 URL 查询参数同步。书目默认 <code class="font-mono text-xs text-[var(--color-ink)]">openAccess: false</code>（仅显式标记为 <code class="font-mono text-xs text-[var(--color-ink)]">true</code> 的条目展示 <code class="font-mono text-xs text-[var(--color-accent)]">OPEN ACCESS</code>），并可通过 <code class="font-mono text-xs text-[var(--color-ink)]">pnpm import:bib</code> 从 Zotero / Better BibTeX 离线增量导入。
-      </p>
-      <p class="font-mono text-[11px] text-[var(--color-amber)]">
-        当前显示 {allPubs.length} 条明确标记为 isSampleFixture: true 的示例占位条目（* 共同第一作者 · † 通讯作者）。
-      </p>
+  <section class="mx-auto max-w-5xl px-5 sm:px-10 py-10 sm:py-14">
+    <header class="space-y-3">
+      <h1 class="text-[clamp(2.25rem,4vw,3.25rem)] tracking-tight">Publications</h1>
+      <p class="text-sm text-[var(--color-ink-secondary)]">{allPubs.length} publications · {first} first-author · {shared} co-first-author</p>
     </header>
-
-    <!-- Accessible Zero-Backend Filter Bar -->
-    <form
-      id="pub-filter-form"
-      class="rounded-[24px] border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] p-5 sm:p-6 space-y-4"
-      aria-label="Filter publications"
-    >
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div class="sm:col-span-2 lg:col-span-2 space-y-1.5">
-          <label for="pub-search" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
-            Search
-          </label>
-          <input
-            id="pub-search"
-            name="q"
-            type="search"
-            placeholder="Title, author, venue, DOI..."
-            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-accent)]"
-          />
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="pub-year" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
-            Year
-          </label>
-          <select
-            id="pub-year"
-            name="year"
-            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
-          >
-            <option value="">All years</option>
-            {facets.years.map((year) => (
-              <option value={String(year)}>{year}</option>
-            ))}
-          </select>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="pub-domain" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
-            Domain
-          </label>
-          <select
-            id="pub-domain"
-            name="domain"
-            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
-          >
-            <option value="">All domains</option>
-            {facets.domains.map((domain) => (
-              <option value={domain}>{domain}</option>
-            ))}
-          </select>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="pub-type" class="block font-mono text-xs text-[var(--color-ink-secondary)]">
-            Type
-          </label>
-          <select
-            id="pub-type"
-            name="type"
-            class="w-full min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
-          >
-            <option value="">All types</option>
-            {facets.types.map((type) => (
-              <option value={type}>{type}</option>
-            ))}
-          </select>
-        </div>
+    <form id="pub-filter-form" aria-label="Filter publications" class="mt-5 mb-6">
+      <fieldset class="choices border-b border-[var(--color-rule)] mb-4">
+        <legend class="sr-only">Author role</legend>
+        {filters.map(([value, label, count]) => (count > 0 || !value) && (
+          <label><input type="radio" name="role" value={value} checked={!value} />{label} ({count})</label>
+        ))}
+      </fieldset>
+      <div class="flex gap-3 items-start">
+        <input id="pub-search" name="q" aria-label="Search publications" type="search"
+          placeholder="Search title, author, venue or DOI" class="min-w-0 flex-1 h-11 rounded-xl border border-white/20 px-3 text-sm" />
+        <button type="button" id="more-filters" aria-controls="advanced" aria-expanded="false">Filters +</button>
       </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-rule)] pt-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <label for="pub-role" class="font-mono text-xs text-[var(--color-ink-secondary)]">
-            Author role
-          </label>
-          <select
-            id="pub-role"
-            name="role"
-            class="min-h-[44px] rounded-xl border border-white/12 bg-[var(--color-bg)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)]"
-          >
-            <option value="">Any role</option>
-            <option value="first">First / Co-First</option>
-            <option value="corresponding">Corresponding</option>
-          </select>
-          <button
-            id="pub-reset"
-            type="button"
-            class="min-h-[44px] rounded-full border border-white/15 px-4 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-white/[0.06] hover:text-[var(--color-ink)] transition-colors"
-          >
-            Reset
-          </button>
-        </div>
-
-        <div class="flex items-center gap-4">
-          <p id="pub-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-secondary)] tabular-nums">
-            Showing {allPubs.length} of {allPubs.length} publication(s)
-          </p>
-          <p id="pub-copy-status" aria-live="polite" class="font-mono text-xs text-[var(--color-accent)] min-h-[1rem]"></p>
+      <div id="advanced" hidden class="mt-3 grid grid-cols-2 gap-4">
+        <select aria-label="Year" id="pub-year" name="year">
+          <option value="">All years</option>
+          {facets.years.map(year => <option value={year}>{year}</option>)}
+        </select>
+        <select aria-label="Type" id="pub-type" name="type">
+          <option value="">All types</option>
+          {facets.types.map(type => <option value={type}>{type}</option>)}
+        </select>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 justify-between">
+        <fieldset class="choices">
+          <legend class="sr-only">Domain</legend>
+          {['', ...facets.domains].map(domain => (
+            <label><input type="radio" name="domain" value={domain} checked={!domain} />{domain || 'All domains'}</label>
+          ))}
+        </fieldset>
+        <div class="flex items-center gap-3 text-xs">
+          <span id="pub-count" aria-live="polite"></span>
+          <button id="pub-reset" type="button">Reset</button>
         </div>
       </div>
     </form>
-
+    <p id="pub-copy-status" role="status"></p>
     <!-- Year-Grouped Hairline Publication List -->
     <div id="pub-list" class="space-y-12">
       {grouped.map(({ year, items }) => (
@@ -160,7 +95,7 @@ const jsonLd = [
               const citation = formatCitationText(pub.data);
               const searchBlob = [
                 pub.data.title,
-                pub.data.venue,
+                pub.data.venue, pub.data.shortVenue, publicationTitle(pub),
                 pub.data.doi ?? '',
                 pub.data.authors.map((a) => a.name).join(' '),
                 pub.data.domains.join(' '),
@@ -172,17 +107,19 @@ const jsonLd = [
                 <article
                   id={pub.id}
                   data-pub-item
+                  data-credit={authorship(pub)}
                   data-year={String(pub.data.year)}
                   data-domains={pub.data.domains.join(',')}
                   data-type={pub.data.type}
                   data-roles={roles.join(',')}
                   data-search={searchBlob}
-                  class="border-b border-[var(--color-rule)] py-7 space-y-3"
+                  class="border-b border-[var(--color-rule)] py-5 space-y-1.5"
                 >
                   <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
-                    <span class="uppercase text-[var(--color-ink-secondary)]">{pub.data.type}</span>
-                    <span class="text-[var(--color-ink-muted)]" aria-hidden="true">·</span>
-                    <span class="text-[var(--color-ink-muted)]">{pub.data.status}</span>
+                    <span title={pub.data.venue}>{pub.data.shortVenue ?? pub.data.venue} · {pub.data.year}</span>
+                    {roles.includes('first') && <strong>{authorship(pub) === 'co-first' ? 'Co-first author *' : 'First author'}</strong>}
+                    {pub.data.oral && <strong>Oral</strong>}
+                    {pub.data.status !== 'published' && <span>{pub.data.status}</span>}
                     {pub.data.openAccess && (
                       <span
                         data-oa-badge
@@ -199,13 +136,13 @@ const jsonLd = [
                   </div>
 
                   <h3 class="font-display text-lg sm:text-[1.2rem] font-medium leading-snug tracking-[-0.015em] text-[var(--color-ink)]">
-                    {pub.data.title}
+                    {publicationTitle(pub)}
                   </h3>
 
                   <p class="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
                     {pub.data.authors.map((author, idx) => (
                       <>
-                        <span class={author.isSelf ? 'font-medium text-[var(--color-ink)]' : ''}>
+                        <span class={author.isSelf ? 'font-semibold text-[var(--color-accent)]' : ''}>
                           {author.name}{author.isCoFirst ? '*' : ''}{author.isCorresponding ? '†' : ''}
                         </span>
                         {idx < pub.data.authors.length - 1 && ', '}
@@ -214,9 +151,9 @@ const jsonLd = [
                   </p>
 
                   <p class="text-sm text-[var(--color-ink-secondary)]">
-                    <span class="text-[var(--color-ink)]/90">{pub.data.venue}</span>
-                    {pub.data.volume && <span class="font-mono text-xs tabular-nums">, {pub.data.volume}{pub.data.issue ? `(${pub.data.issue})` : ''}</span>}
-                    {pub.data.pages && <span class="font-mono text-xs tabular-nums">, {pub.data.pages.replace(/--/g, '–')}</span>}
+                    {pub.data.url && <a href={pub.data.url}>Paper ↗</a>}
+                    {pub.data.volume && <span class="font-mono text-xs tabular-nums">Vol. {pub.data.volume}{pub.data.issue ? `(${pub.data.issue})` : ''}</span>}
+                    {pub.data.pages && <span class="font-mono text-xs tabular-nums"> pp. {pub.data.pages.replace(/--/g, '–')}</span>}
                     {pub.data.doi && (
                       <span class="font-mono text-xs text-[var(--color-ink-muted)]">
                         {' '}· DOI: <a href={`https://doi.org/${pub.data.doi}`} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">{pub.data.doi}</a>
@@ -224,7 +161,7 @@ const jsonLd = [
                     )}
                   </p>
 
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-mono text-xs">
+                  <div class="paper-actions">
                     {pub.data.pdfUrl && (
                       <a href={pub.data.pdfUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline">
                         PDF ↗
@@ -245,43 +182,30 @@ const jsonLd = [
                         Data ↗
                       </a>
                     )}
-                    <button
-                      type="button"
-                      data-copy-bibtex={bibtex}
-                      class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-3.5 text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
-                    >
-                      Copy BibTeX
-                    </button>
-                    <button
-                      type="button"
-                      data-copy-citation={citation}
-                      class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-3.5 text-[var(--color-ink-secondary)] hover:bg-white/[0.06] hover:text-[var(--color-ink)] transition-colors"
-                    >
-                      Copy Citation
-                    </button>
-                  </div>
-
-                  <details class="rounded-2xl border border-[var(--color-rule)] bg-[var(--color-bg-elevated)] px-4 py-1 text-sm">
-                    <summary class="cursor-pointer min-h-[44px] flex items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]">
-                      Takeaway · Abstract · BibTeX
-                    </summary>
-                    <div class="space-y-4 border-t border-[var(--color-rule)] py-4">
-                      <div>
-                        <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent)] mb-1">Takeaway</p>
-                        <p class="text-sm font-light leading-relaxed text-[var(--color-ink)]">{pub.data.takeaway}</p>
-                      </div>
-                      {pub.data.abstract && (
+                    <button type="button" data-copy-citation={citation}>Copy citation</button>
+                    <details class="text-sm">
+                      <summary class="cursor-pointer min-h-[44px] flex items-center font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]">
+                        {pub.data.takeaway && "Takeaway · "}{pub.data.abstract && "Abstract · "}BibTeX
+                      </summary>
+                      <button type="button" data-copy-bibtex={bibtex}>Copy BibTeX</button>
+                      <div class="space-y-4 border-t border-[var(--color-rule)] py-4">
+                        {pub.data.takeaway && <div>
+                          <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent)] mb-1">Takeaway</p>
+                          <p class="text-sm font-light leading-relaxed text-[var(--color-ink)]">{pub.data.takeaway}</p>
+                        </div>}
+                        {pub.data.abstract && (
+                          <div>
+                            <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ink-secondary)] mb-1">Abstract</p>
+                            <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">{pub.data.abstract}</p>
+                          </div>
+                        )}
                         <div>
-                          <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ink-secondary)] mb-1">Abstract</p>
-                          <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">{pub.data.abstract}</p>
+                          <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ink-secondary)] mb-1">BibTeX</p>
+                          <pre class="overflow-x-auto rounded-xl border border-white/10 bg-[var(--color-bg)] p-3.5 font-mono text-xs leading-relaxed text-[var(--color-ink)]"><code>{bibtex}</code></pre>
                         </div>
-                      )}
-                      <div>
-                        <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ink-secondary)] mb-1">BibTeX</p>
-                        <pre class="overflow-x-auto rounded-xl border border-white/10 bg-[var(--color-bg)] p-3.5 font-mono text-xs leading-relaxed text-[var(--color-ink)]"><code>{bibtex}</code></pre>
                       </div>
-                    </div>
-                  </details>
+                    </details>
+                  </div>
                 </article>
               );
             })}
@@ -291,17 +215,45 @@ const jsonLd = [
     </div>
 
     <p id="pub-empty" hidden class="py-10 text-center text-sm text-[var(--color-ink-secondary)]">
-      没有符合当前筛选条件的论文条目，请尝试调整关键词或点击 Reset。
+      No matching publications. Try another search or reset the filters.
     </p>
   </section>
 
+  <style>
+    .choices { display:flex; flex-wrap:wrap; gap:0 clamp(.8rem, 3vw, 2rem); }
+    .choices label, button, select, summary { cursor:pointer; min-height:44px; display:inline-flex; align-items:center; font-size:.875rem; color:var(--color-ink-secondary); }
+    .choices input { position:absolute; opacity:0; width:1px; height:1px; }
+    .choices label:has(:focus-visible) { outline:2px solid var(--color-accent); }
+    .choices label:has(:checked) { box-shadow:inset 0 -2px var(--color-accent); color:var(--color-accent); font-weight:600; }
+    button:hover, summary:hover, label:hover { color:var(--color-ink); }
+    select { background:var(--color-bg); border:1px solid var(--color-rule); padding:0 12px; border-radius:12px; }
+    article { scroll-margin-top:6rem; padding-inline:1rem; }
+    article:target { background:rgba(166,216,220,.055); }
+    article[data-credit="first"], article[data-credit="co-first"] { border-left:2px solid var(--color-amber); }
+    article strong { color:var(--color-amber); text-transform:uppercase; letter-spacing:.06em; font-weight:500; }
+    article h3 { font-size:clamp(1.125rem,2vw,1.3rem); text-wrap:pretty; }
+    article[data-credit="coauthor"] h3 { font-size:1.0625rem; font-weight:400; }
+    .paper-actions { display:flex; gap:0 1.4rem; flex-wrap:wrap; align-items:start; }
+    .paper-actions details[open] { width:100%; min-width:0; }
+    .paper-actions button, .paper-actions summary { font-size:.8125rem; color:var(--color-accent); }
+    summary::after { content:' +'; margin-left:.4rem; }
+    details[open] summary::after { content:' −'; }
+    #pub-copy-status:not(:empty) { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); background:var(--color-ink); color:var(--color-bg); padding:.75rem 1rem; border-radius:2rem; z-index:5; }
+    @media(max-width:480px) { .choices label, button {font-size:.78rem} article {padding-inline:.7rem} }
+  </style>
   <script>
     const form = document.getElementById('pub-filter-form') as HTMLFormElement | null;
     const searchInput = document.getElementById('pub-search') as HTMLInputElement | null;
     const yearSelect = document.getElementById('pub-year') as HTMLSelectElement | null;
-    const domainSelect = document.getElementById('pub-domain') as HTMLSelectElement | null;
     const typeSelect = document.getElementById('pub-type') as HTMLSelectElement | null;
-    const roleSelect = document.getElementById('pub-role') as HTMLSelectElement | null;
+    const advanced = document.getElementById('advanced')!;
+    const more = document.getElementById('more-filters')!;
+    function showAdvanced(open: boolean) {
+      advanced.hidden = !open;
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? 'Filters −' : yearSelect?.value || typeSelect?.value ? 'Filters •' : 'Filters +';
+    }
+    more.addEventListener('click', () => showAdvanced(Boolean(advanced.hidden)));
     const resetBtn = document.getElementById('pub-reset');
     const countEl = document.getElementById('pub-count');
     const emptyEl = document.getElementById('pub-empty');
@@ -312,9 +264,9 @@ const jsonLd = [
     function applyFilters(syncUrl = true): void {
       const q = (searchInput?.value ?? '').trim().toLowerCase();
       const year = yearSelect?.value ?? '';
-      const domain = domainSelect?.value ?? '';
+      const domain = form?.querySelector<HTMLInputElement>('[name=domain]:checked')?.value ?? '';
       const type = typeSelect?.value ?? '';
-      const role = roleSelect?.value ?? '';
+      const role = form?.querySelector<HTMLInputElement>('[name=role]:checked')?.value ?? '';
 
       let visible = 0;
       for (const el of items) {
@@ -334,7 +286,7 @@ const jsonLd = [
       }
 
       if (countEl) {
-        countEl.textContent = `Showing ${visible} of ${items.length} publication(s)`;
+        countEl.textContent = `${visible} of ${items.length}`;
       }
       if (emptyEl) emptyEl.hidden = visible > 0;
 
@@ -355,9 +307,12 @@ const jsonLd = [
       const params = new URLSearchParams(window.location.search);
       if (searchInput) searchInput.value = params.get('q') ?? '';
       if (yearSelect) yearSelect.value = params.get('year') ?? '';
-      if (domainSelect) domainSelect.value = params.get('domain') ?? '';
+
       if (typeSelect) typeSelect.value = params.get('type') ?? '';
-      if (roleSelect) roleSelect.value = params.get('role') ?? '';
+      for (const input of form?.querySelectorAll<HTMLInputElement>('input[type=radio]') ?? []) {
+        if (input.value === params.get(input.name)) input.checked = true;
+      }
+      showAdvanced(Boolean(yearSelect?.value || typeSelect?.value));
       applyFilters(false);
     }
 
@@ -371,8 +326,13 @@ const jsonLd = [
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        const success = document.execCommand('copy');
         ta.remove();
+        if (!success) {
+          if (copyStatusEl) copyStatusEl.textContent = 'Could not copy. Select the text manually.';
+          setTimeout(() => { if (copyStatusEl) copyStatusEl.textContent = ''; }, 3000);
+          return;
+        }
       }
       if (copyStatusEl) {
         copyStatusEl.textContent = `Copied ${label}.`;
@@ -389,12 +349,10 @@ const jsonLd = [
       applyFilters(true);
     });
     searchInput?.addEventListener('input', () => applyFilters(true));
-    yearSelect?.addEventListener('change', () => applyFilters(true));
-    domainSelect?.addEventListener('change', () => applyFilters(true));
-    typeSelect?.addEventListener('change', () => applyFilters(true));
-    roleSelect?.addEventListener('change', () => applyFilters(true));
+    form?.addEventListener('change', () => applyFilters(true));
     resetBtn?.addEventListener('click', () => {
       form?.reset();
+      showAdvanced(false);
       applyFilters(true);
     });
 

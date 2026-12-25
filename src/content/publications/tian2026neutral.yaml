@@ -1,0 +1,45 @@
+title: Neutral-Reference Prompting for Vision--Language Models
+authors:
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+  - name: Xiang Wei
+    family: Wei
+    given: Xiang
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2026
+venue: Proceedings of the 43rd International Conference on Machine Learning
+shortVenue: ICML
+type: conference
+status: published
+openAccess: false
+citationKey: tian2026neutral
+bibtexType: inproceedings
+volume: '306'
+pages: 120994–121019
+booktitle: Proceedings of the 43rd International Conference on Machine Learning
+rawBibtex: |-
+  @inproceedings{tian2026neutral,
+    title={Neutral-Reference Prompting for Vision--Language Models},
+    author={Tian, Senmao and Wei, Xiang and Zhang, Shunli},
+    booktitle={Proceedings of the 43rd International Conference on Machine Learning},
+    volume={306},
+    pages={120994--121019},
+    year={2026}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

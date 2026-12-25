@@ -1,8 +1,10 @@
 # 分阶段实施计划（`TASKS.md`）
 
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
-**当前状态：** **Phase 0–5 已完成 — Phase 6–8 待确认**  
+**当前状态：** Phase 0–7 已完成，Phase 8 待确认
 **排期原则：** 保留已完成的两项核心科学可视化（`/` 3D B-DNA 与 `/research` 双轨 GSAP），不再增加缺乏实际使用场景的复杂动效，聚焦 **Personal Lab、真实内容入驻、体验精修与强制发布门禁**。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
+
+**Phase 7** — NeRP 按最新 BibTeX 录为 ICML 2026。当前 13 篇论文中 CS 12 篇、Other 1 篇，5 篇独立一作、1 篇共同一作。Scholar 已接入个人主页。
 
 ---
 
@@ -85,30 +87,32 @@
 
 ---
 
-## Phase 6 — Real Academic Content（真实学术内容入驻与 Fixture 清零） *(待确认)*
+## Phase 6 — Real Academic Content（真实学术内容入驻与 Fixture 清零） *(已完成)*
 
 *目标：仅基于作者提供并确认可公开的真实资料完善全站内容，彻底删除虚构示例数据，并为未填充栏目设计体面的空状态。*
 
-- [ ] **P6-01** 更新 `src/config/site.ts` 真实身份信息（全名、职位/身份、所属机构、时区、个人简介、Email、ORCID、Google Scholar、GitHub、真实 Google Calendar Appointment URL），并将 `isSampleProfile` 设为 `false`。
-- [ ] **P6-02** 入驻作者确认可公开的研究项目（`src/content/research/`）、博客文章（`src/content/blog/`）与真实 Personal Lab 项目及实际封面/截图（`src/content/lab/`、`src/assets/lab/`）。
-- [ ] **P6-03** 使用 `pnpm import:bib` 从真实 Zotero / Better BibTeX `.bib` 文件导入论文至 `src/content/publications/`，逐条核对 `takeaway`、`domains`、作者角色与 `openAccess`（保持默认 `false`）。
-- [ ] **P6-04** 填写真实 `src/data/cv.yaml`（严格核验后公开）并替换手动维护的 `public/cv/cv.pdf` 与更新日期。
-- [ ] **P6-05** 彻底删除全部 `isSampleFixture: true` 示例文件；为尚未填充或暂时为空的栏目（如暂无博客、暂无某类项目或暂无论文）设计简洁克制的正式空状态；运行 `STRICT_NO_FIXTURES=true pnpm check:fixtures` 确认归零。
+- [x] **P6-01** 更新 `src/config/site.ts` 真实身份信息（全名、职位/身份、所属机构、时区、个人简介、Email、ORCID、Google Scholar、GitHub、真实 Google Calendar Appointment URL），并将 `isSampleProfile` 设为 `false`。
+- [x] **P6-02** 入驻 GMGCv2 和 ResearchLib。按作者要求博客留空，项目无截图时采用纯文字展示。
+- [x] **P6-03** 导入 13 篇 CS 论文，核对署名和年份。未提供的摘要、共同一作和通讯标记留空，开放获取默认关闭。
+- [x] **P6-04** 填写真实 `src/data/cv.yaml`（严格核验后公开）并支持网页打印预览导出 PDF。
+- [x] **P6-05** 彻底删除全部 `isSampleFixture: true` 示例文件；为尚未填充或暂时为空的栏目（如暂无博客、暂无某类项目或暂无论文）设计简洁克制的正式空状态；运行 `STRICT_NO_FIXTURES=true pnpm check:fixtures` 确认归零。
 
 **退出条件：** 全站零虚构履历/论文/占位示例，`pnpm check:prod` 退出码为 `0`；空栏目均展示清晰友好的自然空状态，无报错或破损布局。
 
 ---
 
-## Phase 7 — Visual & UX Refinement（视觉统一、去开发态文案与阅读体验） *(待确认)*
+## Phase 7 — Visual & UX Refinement *(已完成)*
 
-*目标：以最终真实内容审视全站细节，统一 Premium Scientific Minimalism 语言并彻底清除面向开发者的内部文字。*
-
-- [ ] **P7-01** 全站视觉一致性走查：校准 Pure Space Black 留白、字号层级、分割线节奏、`.media-seamless` 圆角羽化效果、空状态样式与 `/cv` 白底打印排版。
-- [ ] **P7-02** 彻底清除面向用户的页面中所有开发者技术说明、阶段编号（`Phase X`）以及测试/占位提示文字（如 `isSampleFixture`、`openAccess 默认 false`、`SAMPLE` 徽章、内部技术栈说明等）。
-- [ ] **P7-03** 平衡动效与内容主体：保留 `/` 3D B-DNA 与 `/research` 双轨 GSAP 动画，优化首屏与关键板块视觉重心，突出真实个人身份、科研项目与 Personal Lab 应用入口。
-- [ ] **P7-04** 精细打磨桌面端 / 平板 / 移动端响应式体验与博客阅读体验（行宽、标题间距、公式横向滚动、代码块复制按钮、图注、脚注与 ToC 导航）。
-
-**退出条件：** 全站公开文案零开发态术语与阶段编号；桌面/平板/移动三端与深色/打印两套媒介均呈现完整一致的学术个人品牌质感。
+- [x] **P7-01** 统一字号、字重、留白和阅读行宽
+- [x] **P7-02** 首页身份、学术链接和最近四篇独立一作
+- [x] **P7-03** GMGCv2 前置、双轨解说、既往 CS 研究
+- [x] **P7-04** 论文分类、作者贡献、口头报告、筛选与复制
+- [x] **P7-05** CV 教育、经历、项目、奖项与志愿经历
+- [x] **P7-06** 博客空状态与 RSS 订阅地址复制
+- [x] **P7-07** Personal Lab 按项目数量安排布局和筛选
+- [x] **P7-08** 联系页面与 TRI 研究地点
+- [x] **P7-09** 三种视口与 A4 打印预览
+- [x] **P7-10** 静态构建、内容门禁、Playwright 与 axe 回归检查
 
 ---
 
@@ -117,10 +121,10 @@
 *目标：建立可重复执行的正式发布质量门禁，完成真实预约、性能、SEO、安全验证并部署至 `senmao.org`。*
 
 - [ ] **P8-01** 建立正式发布前强制质量检查脚本（如 `pnpm check:release`）并接入 CI/发布检查：串联 `astro check`、`tsc --noEmit`、`STRICT_NO_FIXTURES=true pnpm check:fixtures`、开发态文案/阶段编号泄漏扫描、静态构建与 JS/CSS 体积预算校验、以及 Playwright + `@axe-core/playwright` 全量测试。
-- [ ] **P8-02** 使用真实 Google Calendar Appointment Scheduling URL 进行在线实链复测，确认点击前零请求、点击后在 `frame-src https://calendar.google.com` 下正常渲染且无 CSP 违规。
+- [ ] **P8-02** 使用真实 Google Calendar Appointment Scheduling URL 进行在线实链复测，确认点击前零请求、点击后在新标签页打开预约链接且无 CSP 违规。
 - [ ] **P8-03** 全站执行 Lighthouse 性能/无障碍/最佳实践/SEO 审计（桌面 + 移动），核验 CLS / INP / LCP 与分包隔离（Three.js 仅 `/`，GSAP 仅 `/research` 桌面端）。
 - [ ] **P8-04** 校验 SEO 与安全响应头：JSON-LD（`Person`、`ScholarlyArticle`、`BlogPosting`、`SoftwareApplication`）、Highwire/OpenGraph Meta、`sitemap-index.xml`、`robots.txt`、`/rss.xml`、严格 CSP 与缓存策略。
-- [ ] **P8-05** 连接 `smtian/senmao_org` 至 Cloudflare Workers Static Assets 生产构建，绑定自定义域名 `senmao.org`（及按需配置独立项目子域名 CNAME），在线核验 HTTPS、响应头、真实 HTTP `404` 页面及下载 `/cv/cv.pdf`，最后打 `v1.0.0` Tag。
+- [ ] **P8-05** 连接 `smtian/senmao_org` 至 Cloudflare Workers Static Assets 生产构建，绑定自定义域名 `senmao.org`（及按需配置独立项目子域名 CNAME），在线核验 HTTPS、响应头、真实 HTTP `404` 页面及从 `/cv` 打印导出 PDF，最后打 `v1.0.0` Tag。
 
 **退出条件：** `pnpm check:release` 全绿，真实预约、SEO、安全与 Lighthouse 达标，`https://senmao.org` 正式稳定上线。
 

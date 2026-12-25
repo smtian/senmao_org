@@ -13,48 +13,44 @@ interface EcoStage {
   compTitle: string;
   compUnits: string;
   compDesc: string;
-  compLinkHref?: string;
-  compLinkLabel?: string;
 }
 
 const stages: EcoStage[] = [
   {
     num: '01',
-    physTitle: '生态系统与生境 · Biome & Habitat',
+    physTitle: 'Biome & Habitat',
     physScale: '10⁴ m – 10⁰ m',
-    physDesc: '地形等高线、水土界面与温度/盐度/氧浓度环境梯度，构成微生物分布的宏观物理舞台。',
-    compTitle: '环境采样与生态元数据建模',
+    physDesc: 'Terrain, water, temperature and salinity shape microbial habitats.',
+    compTitle: 'Global sampling & metadata',
     compUnits: 'Samples & Metadata',
-    compDesc: '记录采样坐标、理化因子与测序深度矩阵，建立可复现的生态位关联表（无物理米制单位）。',
+    compDesc: 'Record the habitat, environmental conditions and sequencing depth of each sample.',
   },
   {
     num: '02',
-    physTitle: '微生物群落与单细胞 · Community & Cell',
+    physTitle: 'Community & Cell',
     physScale: '10⁻⁴ m – 10⁻⁶ m',
-    physDesc: '杆菌、球菌与半透明丝状菌群在微米级孔隙与生物膜微环境中形成共生与竞争结构。',
-    compTitle: '宏基因组测序与序列组装',
+    physDesc: 'Microbes share small spaces in soil pores and biofilms.',
+    compTitle: 'Metagenomic data',
     compUnits: 'bp → kb → Mb · Reads → Contigs → MAGs',
-    compDesc: '从原始读长（Reads）经从头组装为重叠群（Contigs），再分箱重构宏基因组组装基因组（MAGs）。',
+    compDesc: 'Assemble reads into contigs and group them into metagenome-assembled genomes.',
   },
   {
     num: '03',
-    physTitle: '核酸大分子构象 · Genomic Macromolecule',
+    physTitle: 'Genomic DNA',
     physScale: '10⁻⁸ m – 10⁻⁹ m',
-    physDesc: '双链 B-DNA（直径 ~2 nm）及染色体局部三维构象，承载遗传编码与调控元件。',
-    compTitle: '基因预测与同源建模',
-    compUnits: 'aa → Domain → Family · ORFs → Clustering → Profile HMM',
-    compDesc: '由开放阅读框（ORFs）翻译为氨基酸序列，聚类后构建隐马尔可夫轮廓（Profile HMM）捕获远缘同源。',
+    physDesc: 'The DNA double helix is about two nanometres wide.',
+    compTitle: 'Gene catalogue construction',
+    compUnits: 'Predicted genes → Gene catalogue',
+    compDesc: 'Group related sequences to build a common reference for comparing samples.',
   },
   {
     num: '04',
-    physTitle: '蛋白质结构域与催化位点 · Domain & Active Site',
+    physTitle: 'Domain & Active Site',
     physScale: '10⁻⁹ m – 10⁻¹⁰ m (Å)',
-    physDesc: '折叠为 1–5 nm 结构域并精确定位至埃（Å）级催化口袋与配体结合残基。',
-    compTitle: '蛋白质家族演化与功能推断',
-    compUnits: 'SSN / Phylogeny / Niche',
-    compDesc: '结合序列相似性网络（SSN）、系统发育与生态位映射，衔接至独立科研工具门户。',
-    compLinkHref: '/lab',
-    compLinkLabel: 'Explore SSN in Lab →',
+    physDesc: 'Protein domains fold at the nanometre scale. Individual atoms interact at the ångström scale.',
+    compTitle: 'Gene family distribution',
+    compUnits: 'Gene families × Habitats',
+    compDesc: 'Compare related sequences and examine how gene families vary across environments.',
   },
 ];
 ---
@@ -100,7 +96,7 @@ const stages: EcoStage[] = [
           </span>
         </div>
         <p class="hidden md:flex min-h-[44px] items-center text-[11px] text-[var(--color-ink-muted)]">
-          Information representations only (bp / kb / Mb / aa / HMM / SSN) — never metric units.
+          Trace each sample from its habitat to the gene families detected there.
         </p>
         <div class="h-[2px] w-full bg-white/10 overflow-hidden rounded-full" aria-hidden="true">
           <div data-eco-comp-bar class="h-full w-full origin-left bg-[var(--color-amber)] scale-x-100"></div>
@@ -257,7 +253,7 @@ const stages: EcoStage[] = [
             </svg>
           )}
           {stage.num === '03' && (
-            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="ORFs clustering into profile HMM emission columns diagram">
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Schematic counts of sequences grouped into gene families">
               <rect width="480" height="210" fill="#08090B" />
               <g data-eco-svg-layer>
                 <g fill="#DEC088">
@@ -277,31 +273,18 @@ const stages: EcoStage[] = [
             </svg>
           )}
           {stage.num === '04' && (
-            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Simplified sequence similarity network preview linked to Lab">
-              <rect width="480" height="210" fill="#08090B" />
+            <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Illustrative matrix comparing the presence of gene families across habitats. Rows are families and columns are habitats.">
               <g data-eco-svg-layer>
-                <g stroke="rgba(230,236,240,0.28)" stroke-width="1.4">
-                  <line x1="138" y1="88" x2="168" y2="70" />
-                  <line x1="138" y1="88" x2="176" y2="112" />
-                  <line x1="168" y1="70" x2="176" y2="112" />
-                  <line x1="176" y1="112" x2="242" y2="104" stroke="#DEC088" stroke-opacity="0.65" />
-                  <line x1="242" y1="104" x2="306" y2="78" stroke="#DEC088" stroke-opacity="0.65" />
-                  <line x1="242" y1="104" x2="320" y2="130" stroke="#DEC088" stroke-opacity="0.6" />
-                  <line x1="306" y1="78" x2="346" y2="86" />
-                  <line x1="306" y1="78" x2="320" y2="130" />
-                  <line x1="346" y1="86" x2="320" y2="130" />
-                  <line x1="320" y1="130" x2="368" y2="128" />
-                </g>
-                <g>
-                  <circle cx="138" cy="88" r="7" fill="#DCECE5" />
-                  <circle cx="168" cy="70" r="6" fill="#A6D8DC" />
-                  <circle cx="176" cy="112" r="8" fill="#9CB5AB" />
-                  <circle cx="242" cy="104" r="9.5" fill="#DEC088" />
-                  <circle cx="306" cy="78" r="7.5" fill="#A6D8DC" />
-                  <circle cx="346" cy="86" r="6" fill="#6F7F74" />
-                  <circle cx="320" cy="130" r="8" fill="#DCECE5" />
-                  <circle cx="368" cy="128" r="6" fill="#9CB5AB" />
-                </g>
+                <text x="260" y="27" text-anchor="middle" font-size="15" fill="#A6D8DC">Habitats</text>
+                <text transform="translate(55 108) rotate(-90)" text-anchor="middle" font-size="15" fill="#DEC088">Gene families</text>
+                {['111111111111', '111100000000', '001111101110', '000000000011', '011101101111'].map((row, i) =>
+                  row.split('').map((present, j) => (
+                    <circle cx={96 + j * 29} cy={52 + i * 28} r={present === '1' ? 8 : 3}
+                      fill={present === '1' ? (i === 1 || i === 3 ? '#DEC088' : '#A6D8DC') : '#7D7E84'}
+                      opacity={present === '1' ? 0.85 : 0.45} />
+                  ))
+                )}
+                <text x="258" y="198" text-anchor="middle" font-size="13" fill="#A1A1A6">Illustrative distribution</text>
               </g>
             </svg>
           )}
@@ -313,16 +296,6 @@ const stages: EcoStage[] = [
         <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">
           {stage.compDesc}
         </p>
-        {stage.compLinkHref && stage.compLinkLabel && (
-          <p class="pt-1">
-            <a
-              href={stage.compLinkHref}
-              class="inline-flex min-h-[44px] items-center font-mono text-xs text-[var(--color-accent)] hover:underline"
-            >
-              {stage.compLinkLabel}
-            </a>
-          </p>
-        )}
       </div>
     </article>
   ))}

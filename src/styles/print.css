@@ -16,7 +16,7 @@
     line-height: 1.45 !important;
   }
 
-  header,
+  body > header,
   footer,
   .no-print,
   [data-no-print] {
@@ -35,7 +35,9 @@
     page-break-after: avoid;
   }
 
-  section,
+  main > section { padding: 0 !important; }
+
+  li,
   article,
   .cv-entry {
     break-inside: avoid;
@@ -44,11 +46,31 @@
 
   a {
     color: #000000 !important;
-    text-decoration: underline !important;
+    text-decoration: none !important;
   }
 
   main {
     padding: 0 !important;
     max-width: 100% !important;
   }
+
+  .cv-sheet { width:100%; max-width:none; }
+  .cv-sheet > section, .cv-sheet > header {
+    margin:0 0 10pt;
+    padding:8pt 0 0;
+    border-color:#bbb;
+  }
+  .cv-sheet header {padding-bottom:12pt}
+  .cv-sheet header h1 {font-size:25pt}
+  .cv-sheet .cv-publications { break-before:page; }
+  .cv-sheet > section:has(~ .cv-publications) {padding-top:14pt; margin-bottom:16pt}
+  .cv-sheet > section:has(~ .cv-publications) .cv-entry {margin-bottom:12pt}
+  .cv-sheet > section:has(~ .cv-publications) :is(p, li, span) {font-size:10.5pt; line-height:1.45}
+  .cv-sheet .cv-entry a {font-weight:600}
+  .cv-sheet .cv-entry { display:grid; grid-template-columns: 25% 1fr; gap:5pt; margin:0 0 6pt; }
+  .cv-sheet .cv-entry > * { grid-column:auto; }
+  .cv-sheet .cv-entry :is(p, li, a, span), .cv-sheet p { font-size:9.5pt; line-height:1.32; margin:0; }
+  .cv-sheet h2 {font-size:14pt; margin-bottom:6pt}
+  .cv-sheet a {min-height:0; padding:0; text-decoration:none}
+  .cv-sheet ol {margin:0}
 }

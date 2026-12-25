@@ -1,0 +1,11 @@
+---
+import { siteConfig } from '../config/site';
+const { github, orcid, scholar, email } = siteConfig.profiles;
+const { showEmail = true } = Astro.props;
+---
+<div class="flex items-center flex-wrap gap-x-5 text-sm text-[var(--color-accent)]">
+  {github && <a class="py-3 hover:underline" href={github}>GitHub ↗</a>}
+  {orcid && <a class="py-3 hover:underline" href={orcid}>ORCID ↗</a>}
+  {scholar && <a class="py-3 hover:underline" href={scholar}>Google Scholar ↗</a>}
+  {showEmail && <a class="py-3 hover:underline" href={'mailto:' + email}>Email ↗</a>}
+</div>

@@ -87,33 +87,13 @@ test.describe('Phase 1 Smoke, CSP, and Accessibility', () => {
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('Contact Google Calendar facade sends zero pre-click requests and mounts cleanly', async ({ page }) => {
-    const gcalRequests: string[] = [];
-    page.on('request', (req) => {
-      if (req.url().includes('calendar.google.com')) gcalRequests.push(req.url());
-    });
-    await page.addInitScript(() => {
-      const w = window as unknown as { __cspv?: string[] };
-      w.__cspv = [];
-      window.addEventListener('securitypolicyviolation', (e) => {
-        w.__cspv?.push(`${e.violatedDirective}: ${e.blockedURI}`);
-      });
-    });
-    await page.route('https://calendar.google.com/**', (route) =>
-      route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>Calendar Stub</body></html>' })
-    );
-
+  test('Booking uses an external link without contacting Google on load', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', req => { if (req.url().includes('calendar.')) requests.push(req.url()); });
     await page.goto('/contact', { waitUntil: 'networkidle' });
-    expect(gcalRequests).toEqual([]);
     await expect(page.locator('iframe')).toHaveCount(0);
-
-    await page.locator('#load-calendar-btn').click();
-    await expect(page.locator('iframe')).toHaveCount(1);
-    await expect(page.locator('iframe')).toHaveAttribute('src', /https:\/\/calendar\.google\.com/);
-
-    await page.waitForTimeout(250);
-    const cspv = await page.evaluate(() => (window as unknown as { __cspv?: string[] }).__cspv ?? []);
-    expect(cspv).toEqual([]);
+    await expect(page.getByRole('link', { name: /Google Calendar/ })).toHaveAttribute('href', /^https:\/\/calendar\.app\.google\//);
+    expect(requests).toEqual([]);
   });
 
   test('Custom 404 returns HTTP 404 status with security headers via Workers Static Assets', async ({ page }) => {

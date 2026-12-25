@@ -1,0 +1,49 @@
+title: 'GaitAdapt: Continual learning for evolving gait recognition'
+authors:
+  - name: Jingjie Wang
+    family: Wang
+    given: Jingjie
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Xiang Wei
+    family: Wei
+    given: Xiang
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: false
+    isCorresponding: false
+year: 2026
+venue: Pattern Recognition
+type: journal
+status: published
+openAccess: false
+citationKey: wang2026gaitadapt
+bibtexType: article
+pages: '113816'
+publisher: Pergamon
+rawBibtex: |-
+  @article{wang2026gaitadapt,
+    title={GaitAdapt: Continual learning for evolving gait recognition},
+    author={Wang, Jingjie and Zhang, Shunli and Wei, Xiang and Tian, Senmao},
+    journal={Pattern Recognition},
+    pages={113816},
+    year={2026},
+    publisher={Pergamon}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false

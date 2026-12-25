@@ -23,7 +23,7 @@ interface Props {
 const { title, description, canonicalPath, ogType, hasMath = false, jsonLd, extraMeta } = Astro.props;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <SeoHead
       title={title}
@@ -40,7 +40,7 @@ const { title, description, canonicalPath, ogType, hasMath = false, jsonLd, extr
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-on-starlight)]"
     >
-      跳至正文
+      Skip to content
     </a>
     <Header />
     <main id="main-content" class="flex-1">

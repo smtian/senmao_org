@@ -1,11 +1,10 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { load } from 'js-yaml';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const DETAIL_ROUTES = [
-  '/research/sample-metagenomic-niche-reconstruction',
-  '/blog/sample-profile-hmm-viterbi-notes',
-  '/blog/sample-reproducible-metagenome-pipelines',
-  '/lab/sample-ssn-viewer',
+  '/research/gmgcv2',
 ];
 
 test.describe('Phase 2 Static Academic MVP', () => {
@@ -49,73 +48,89 @@ test.describe('Phase 2 Static Academic MVP', () => {
     });
   }
 
-  test('KaTeX assets load ONLY on hasMath: true blog posts', async ({ page }) => {
-    const mathReqs: string[] = [];
-    page.on('request', (req) => {
-      if (req.url().toLowerCase().includes('katex')) mathReqs.push(req.url());
-    });
-
-    await page.goto('/blog/sample-profile-hmm-viterbi-notes', { waitUntil: 'networkidle' });
-    await expect(page.locator('.katex-display').first()).toBeVisible();
-    await expect(page.locator('link[href="/katex/katex.min.css"]')).toHaveCount(1);
-    expect(mathReqs.some((u) => u.includes('/katex/katex.min.css'))).toBe(true);
-
-    const nonMathReqs: string[] = [];
-    page.on('request', (req) => {
-      if (req.url().toLowerCase().includes('katex')) nonMathReqs.push(req.url());
-    });
-    await page.goto('/blog/sample-reproducible-metagenome-pipelines', { waitUntil: 'networkidle' });
-    await expect(page.locator('link[href="/katex/katex.min.css"]')).toHaveCount(0);
-    expect(nonMathReqs).toEqual([]);
+  test('Blog and RSS expose only published notes and load math styles on demand', async ({ page, request }) => {
+    const files = readdirSync('src/content/blog').filter(file => /\.mdx?$/.test(file));
+    const response = await request.get('/rss.xml');
+    expect(response.ok()).toBeTruthy();
+    const xml = await response.text();
+    expect(xml).toContain('<language>en</language>');
+    let published = 0;
+    for (const file of files) {
+      const raw = readFileSync(`src/content/blog/${file}`, 'utf8');
+      const meta = load(raw.split(/^---\s*$/m)[1] ?? '') as { draft?: boolean; hasMath?: boolean };
+      const path = '/blog/' + file.replace(/\.mdx?$/, '');
+      if (meta.draft) {
+        expect((await request.get(path)).status()).toBe(404);
+        expect(xml).not.toContain(path + '/');
+        continue;
+      }
+      published++;
+      expect(xml).toContain(path + '/');
+      expect((await page.goto(path))?.status()).toBe(200);
+      await expect(page.locator('link[href="/katex/katex.min.css"]')).toHaveCount(meta.hasMath ? 1 : 0);
+      if (await page.locator('pre code').count()) {
+        await page.locator('.code-copy-btn').first().click();
+        await expect(page.locator('#code-copy-status')).toContainText('Copied code block');
+      }
+    }
+    await page.goto('/blog');
+    await expect(page.locator('[data-blog-item]')).toHaveCount(published);
+    if (!published) {
+      await expect(page.locator('main')).toContainText('No posts yet.');
+      await expect(page.locator('[data-blog-tag]')).toHaveCount(0);
+      expect(xml).not.toContain('<item>');
+      await expect(page.locator('main a[href="/rss.xml"]')).toHaveCount(0);
+    }
   });
 
-  test('Draft blog post is excluded from /blog, detail route returns 404, and /rss.xml is valid', async ({ page, request }) => {
-    await page.goto('/blog', { waitUntil: 'networkidle' });
-    await expect(page.locator('body')).not.toContainText('Unpublished Draft Note');
-
-    const draftResp = await request.get('/blog/sample-unpublished-draft-note');
-    expect(draftResp.status()).toBe(404);
-
-    const rssResp = await request.get('/rss.xml');
-    expect(rssResp.status()).toBe(200);
-    const xml = await rssResp.text();
-    expect(xml).toContain('<rss');
-    expect(xml).toContain('sample-profile-hmm-viterbi-notes');
-    expect(xml).toContain('sample-reproducible-metagenome-pipelines');
-    expect(xml).not.toContain('sample-unpublished-draft-note');
-  });
-
-  test('Blog code block copy button updates aria-live status', async ({ page }) => {
-    await page.goto('/blog/sample-profile-hmm-viterbi-notes', { waitUntil: 'networkidle' });
-    const copyBtn = page.locator('.code-copy-btn').first();
-    await expect(copyBtn).toBeVisible();
-    await copyBtn.click();
-    await expect(page.locator('#code-copy-status')).toContainText('Copied code block');
+  test('Home links only to four first-author papers', async ({page}) => {
+    await page.goto('/');
+    const papers = page.locator('a[href^="/publications#"]');
+    await expect(papers).toHaveCount(4);
+    for (const href of await papers.evaluateAll(nodes => nodes.map(a => (a as HTMLAnchorElement).hash))) {
+      await page.goto('/publications' + href);
+      await expect(page.locator(href)).toHaveAttribute('data-credit', 'first');
+    }
   });
 
   test('Publications supports filtering, URL query sync, strict OA badges, and BibTeX copy', async ({ page }) => {
     await page.goto('/publications', { waitUntil: 'networkidle' });
-    await expect(page.locator('[data-pub-item]')).toHaveCount(4);
-    // Strict OA invariant: only 2 explicit openAccess: true entries show badge (omitted defaults false)
-    await expect(page.locator('[data-oa-badge]')).toHaveCount(2);
-
-    await page.selectOption('#pub-role', 'corresponding');
-    await expect(page.locator('[data-pub-item]:visible')).toHaveCount(1);
-    expect(page.url()).toContain('role=corresponding');
-
-    await page.reload({ waitUntil: 'networkidle' });
-    await expect(page.locator('#pub-role')).toHaveValue('corresponding');
-    await expect(page.locator('[data-pub-item]:visible')).toHaveCount(1);
-
+    const total = await page.locator('[data-pub-item]').count();
+    expect(total).toBeGreaterThanOrEqual(13);
+    await expect(page.locator('#tian2025qgait [data-oa-badge]')).toHaveCount(0);
+    await expect(page.locator('#pub-type option[value="software"]')).toHaveCount(0);
+    await page.getByText('Other', {exact:true}).click();
+    await expect(page.locator('#guo3applications')).toBeVisible();
     await page.click('#pub-reset');
-    await expect(page.locator('[data-pub-item]:visible')).toHaveCount(4);
+    await page.locator('label:has([name=role][value=first])').click();
+    await expect(page.locator('#pi2023comprehensive')).toBeVisible();
+    await expect(page.locator('#guo3applications')).toBeHidden();
+    await page.click('#more-filters');
+    await page.selectOption('#pub-year', '2025');
+    await expect(page.locator('#tian2025qgait')).toBeVisible();
+    await expect(page.locator('#pi2023comprehensive')).toBeHidden();
+    await page.click('#pub-reset');
+    await page.fill('#pub-search', 'QGait');
+    await page.getByText('BIO', {exact:true}).click();
+    await expect(page.locator('[data-pub-item]:visible')).toHaveCount(0);
+    await page.getByText('CS', {exact:true}).click();
+    await page.locator('label:has([name=role][value=first])').click();
+    expect(page.url()).toContain('role=first');
+    await page.reload();
+    await expect(page.locator('[name=domain]:checked')).toHaveValue('CS');
+    await expect(page.locator('[data-pub-item]:visible')).toHaveCount(1);
+    await page.click('#pub-reset');
+    await expect(page.locator('[data-pub-item]:visible')).toHaveCount(total);
 
+    await page.locator('[data-pub-item] summary').first().click();
     await page.locator('[data-copy-bibtex]').first().click();
     await expect(page.locator('#pub-copy-status')).toContainText('Copied BibTeX');
   });
 
   test('Research page renders 4 dual-track stages separating physical scale from computational pipeline', async ({ page }) => {
     await page.goto('/research', { waitUntil: 'networkidle' });
+    await expect(page.locator('main a[href="/lab"]')).toHaveCount(0);
+    await expect(page.locator('main a[href="/research/gmgcv2"]')).toBeInViewport();
     await expect(page.locator('[data-eco-stage]')).toHaveCount(4);
     const bodyText = await page.locator('main').innerText();
     expect(bodyText).toContain('PHYSICAL SPATIAL SCALE');
@@ -124,7 +139,7 @@ test.describe('Phase 2 Static Academic MVP', () => {
     expect(bodyText).toContain('Reads → Contigs → MAGs');
   });
 
-  test('Lab page renders Personal Lab directory with explicit licenses, no SSN SVG, and zero GitHub API calls', async ({ page }) => {
+  test('Lab page renders Personal Lab directory with ResearchLib, no SSN SVG, and zero GitHub API calls', async ({ page }) => {
     const ghApiReqs: string[] = [];
     page.on('request', (req) => {
       if (req.url().includes('api.github.com')) ghApiReqs.push(req.url());
@@ -135,20 +150,27 @@ test.describe('Phase 2 Static Academic MVP', () => {
     await expect(page.locator('canvas')).toHaveCount(0);
 
     const text = await page.locator('main').innerText();
-    expect(text).toContain('Apache-2.0');
-    expect(text).toContain('BSD-3-Clause');
-    expect(text).toContain('GPL-3.0-or-later');
+    expect(text).toContain('ResearchLib');
     expect(ghApiReqs).toEqual([]);
   });
 
   test('CV page syncs publications/tools and inverts to white background in print media', async ({ page }) => {
     await page.goto('/cv', { waitUntil: 'networkidle' });
     const cvText = await page.locator('main').innerText();
-    expect(cvText).toContain('Atlas of Multidomain Bridge Nodes');
-    expect(cvText).toContain('SSN Viewer (Sample)');
-    expect(cvText).toContain('Apache-2.0');
+    expect(cvText).toContain('Translational Research Institute');
+    expect(cvText).toContain('ByteDance');
+    expect(cvText).toContain('OPPO');
+    expect(cvText).not.toMatch(/GPA|IELTS|Self-learned|Cattle/);
+    await expect(page.locator('.cv-publications li')).toHaveCount(6);
+    expect(cvText).toContain('QGait');
+    expect(cvText).toContain('ResearchLib');
+    await page.evaluate(() => { window.print = () => document.body.setAttribute('data-printed', 'yes'); });
+    await page.click('#cv-print-btn');
+    await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');
 
     await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('#cv-print-btn')).toBeHidden();
     const printColors = await page.evaluate(() => {
       const body = getComputedStyle(document.body);
       const h1 = getComputedStyle(document.querySelector('h1')!);

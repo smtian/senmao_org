@@ -38,32 +38,21 @@ const jsonLd = buildBreadcrumbJsonLd([
     <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Personal Lab</p>
       <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
-        Apps, Software &amp; Experiments
+        Software &amp; independent projects
       </h1>
       <p class="max-w-[66ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-        本人独立开发的网站、科研软件、实用工具与实验性项目门户。各项目保持独立仓库、技术栈与视觉风格，支持按需挂载至子域名（<code class="font-mono text-xs text-[var(--color-ink)]">&lt;tool&gt;.senmao.org</code>），也收录本地运行、开发中或非开源项目。
+        Software and independent projects I build for research and everyday work.
       </p>
     </header>
 
     {projects.length === 0 ? (
       <div class="border-t border-[var(--color-rule)] py-16 text-center space-y-2">
-        <p class="font-display text-lg font-light text-[var(--color-ink)]">暂无已公开的 Personal Lab 项目</p>
-        <p class="text-sm font-light text-[var(--color-ink-secondary)]">
-          后续独立开发的网站、科研软件与实用工具将陆续收录于此。
-        </p>
+        <p>No projects published yet.</p>
       </div>
     ) : (
-      <section aria-labelledby="projects-heading" class="space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-1">
-            <h2 id="projects-heading" class="font-display text-2xl font-light tracking-[-0.025em]">
-              Projects Directory
-            </h2>
-            <p class="text-sm font-light text-[var(--color-ink-secondary)]">
-              按类别与上线状态筛选；未部署或私有项目自动隐藏对应外链，仅在显式声明时展示开源协议。
-            </p>
-          </div>
-
+      <section aria-label="Projects" class="space-y-5">
+        <h2 class="sr-only">Projects</h2>
+        {statuses.length > 1 && (
           <div class="flex flex-wrap items-center gap-3">
             <label for="lab-status" class="sr-only">Filter by status</label>
             <select
@@ -76,8 +65,8 @@ const jsonLd = buildBreadcrumbJsonLd([
               ))}
             </select>
           </div>
-        </div>
-
+        )}
+        {projects.length >= 4 && categories.length > 1 && (
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by project category">
           <button
             type="button"
@@ -102,11 +91,12 @@ const jsonLd = buildBreadcrumbJsonLd([
           })}
         </div>
 
-        <p id="lab-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
-          Showing {projects.length} of {projects.length} project(s)
-        </p>
+        )}
+        {(projects.length >= 4 || statuses.length > 1) && <p id="lab-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
+          Showing {projects.length} of {projects.length} projects
+        </p>}
 
-        <div class="grid gap-10 border-t border-[var(--color-rule)] pt-10 md:grid-cols-2">
+        <div class:list={["grid gap-10", projects.length > 1 && "md:grid-cols-2", projects.length === 1 && "solo"]}>
           {projects.map((project) => {
             const metaLine = [
               project.data.runtimeType,
@@ -114,7 +104,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                 ? `Updated ${project.data.lastUpdated.toISOString().slice(0, 10)}`
                 : undefined,
             ].filter(Boolean);
-            const topicTags = [...project.data.stack, ...project.data.domains, ...project.data.tags].slice(0, 5);
+            const topicTags = [...project.data.stack, ...project.data.domains, ...project.data.tags].slice(0, projects.length === 1 ? undefined : 5);
 
             return (
               <article
@@ -198,11 +188,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                     >
                       Launch ↗
                     </a>
-                  ) : (
-                    <span class="inline-flex min-h-[44px] items-center text-[var(--color-ink-muted)]">
-                      {project.data.status} · Not deployed
-                    </span>
-                  )}
+                  ) : null}
 
                   {project.data.repoUrl && (
                     <a
@@ -211,7 +197,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                       rel="noopener noreferrer"
                       class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
                     >
-                      Source ↗
+                      {project.data.repoUrl.startsWith("https://github.com/") ? "GitHub" : "Source"} ↗
                     </a>
                   )}
 
@@ -230,7 +216,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                     href={`/lab/${project.id}`}
                     class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline ml-auto"
                   >
-                    Details →
+                    View project →
                   </a>
                 </div>
               </article>
@@ -265,7 +251,7 @@ const jsonLd = buildBreadcrumbJsonLd([
         if (show) visible++;
       }
       if (labCount) {
-        labCount.textContent = `Showing ${visible} of ${labItems.length} project(s)`;
+        labCount.textContent = `Showing ${visible} of ${labItems.length} projects`;
       }
       if (emptyState) {
         emptyState.hidden = visible > 0;
@@ -291,3 +277,11 @@ const jsonLd = buildBreadcrumbJsonLd([
     statusSel?.addEventListener('change', applyFilters);
   </script>
 </BaseLayout>
+
+<style>
+  .solo article {gap:1rem}
+  .solo h3 {font-size:2rem; letter-spacing:-.035em}
+  .solo h3 + p {font-size:1.1rem; max-width:58ch}
+  .solo article > div:last-child {max-width:32rem}
+  .solo article > div:last-child a:last-child {margin-left:0}
+</style>

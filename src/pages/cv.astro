@@ -1,20 +1,16 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../config/site';
 import { loadCvData } from '../lib/cv';
-import { sortPublications } from '../lib/publications';
+import Profiles from '../components/Profiles.astro';
+import { authorship, publicationTitle, sortPublications } from '../lib/publications';
 import { formatAuthorList } from '../lib/bibtex';
 import { buildBreadcrumbJsonLd } from '../lib/seo';
 
-const pdfFsPath = path.join(process.cwd(), 'public', 'cv', 'cv.pdf');
-const hasPdf = fs.existsSync(pdfFsPath);
-const pdfSizeKb = hasPdf ? Math.max(1, Math.round(fs.statSync(pdfFsPath).size / 1024)) : null;
 
 const cv = loadCvData();
-const pubs = sortPublications(await getCollection('publications'));
+const pubs = sortPublications(await getCollection('publications')).filter(pub => ['first', 'co-first'].includes(authorship(pub)));
 const tools = (await getCollection('lab')).sort((a, b) => a.data.order - b.data.order);
 
 const jsonLd = buildBreadcrumbJsonLd([
@@ -24,10 +20,10 @@ const jsonLd = buildBreadcrumbJsonLd([
 ---
 <BaseLayout
   title="CV"
-  description="Curriculum Vitae with print-friendly white-paper inversion and manually maintained PDF download."
+  description="Education, research experience, publications and software by Senmao Tian."
   jsonLd={jsonLd}
 >
-  <section class="mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20 space-y-12">
+  <section class="cv-sheet mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20 space-y-8">
     <header class="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--color-rule)] pb-8">
       <div class="space-y-3">
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Curriculum Vitae</p>
@@ -38,35 +34,24 @@ const jsonLd = buildBreadcrumbJsonLd([
           {siteConfig.role} · {siteConfig.affiliation}
         </p>
         <p class="font-mono text-xs text-[var(--color-ink-muted)]">
-          {siteConfig.siteUrl} · {siteConfig.emailPlaceholder}
+          <a href={siteConfig.siteUrl}>{siteConfig.siteUrl}</a> · <a href={'mailto:' + siteConfig.profiles.email}>{siteConfig.profiles.email}</a>
         </p>
+        <Profiles showEmail={false} />
       </div>
       <div class="flex flex-wrap gap-3 no-print">
-        {hasPdf ? (
-          <a
-            href={siteConfig.cv.pdfPath}
-            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-5 text-xs font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
-          >
-            Download PDF ({pdfSizeKb} KB · {siteConfig.cv.lastUpdated})
-          </a>
-        ) : (
-          <span class="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-rule)] px-5 font-mono text-xs text-[var(--color-ink-muted)]">
-            cv.pdf 待手动上传 ({siteConfig.cv.lastUpdated})
-          </span>
-        )}
         <button
           id="cv-print-btn"
           type="button"
           class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 text-xs font-medium text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
         >
-          Print View
+          Print / Save as PDF
         </button>
       </div>
     </header>
 
     <section class="space-y-3">
       <div class="flex flex-wrap items-center gap-3">
-        <h2 class="font-display text-lg font-medium tracking-[-0.015em]">Summary &amp; Research Interests</h2>
+        <h2 class="font-display text-lg font-medium tracking-[-0.015em]">Research interests</h2>
         {cv.isSampleFixture && (
           <span class="no-print rounded-full border border-[var(--color-amber)]/40 px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--color-amber)]">
             SAMPLE FIXTURE
@@ -77,7 +62,7 @@ const jsonLd = buildBreadcrumbJsonLd([
         {cv.summary}
       </p>
       <p class="font-mono text-xs text-[var(--color-ink-muted)]">
-        {siteConfig.domains.join(' · ')} · Last updated: {cv.lastUpdated}
+        {siteConfig.domains.join(' · ')}
       </p>
     </section>
 
@@ -88,8 +73,8 @@ const jsonLd = buildBreadcrumbJsonLd([
           <div class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
             <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{edu.period}</span>
             <div class="sm:col-span-9 space-y-1">
-              <p class="text-sm font-medium text-[var(--color-ink)]">{edu.degree}</p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">
+              <p class="text-base font-medium text-[var(--color-ink)]">{edu.degree}</p>
+              <p class="text-sm text-[var(--color-ink-secondary)]">
                 {edu.institution}{edu.location ? ` · ${edu.location}` : ''}
               </p>
               {edu.notes && <p class="text-xs text-[var(--color-ink-muted)]">{edu.notes}</p>}
@@ -100,18 +85,19 @@ const jsonLd = buildBreadcrumbJsonLd([
     </section>
 
     <section class="border-t border-[var(--color-rule)] pt-8 space-y-5">
-      <h2 class="font-display text-lg font-medium tracking-[-0.015em]">Research Experience</h2>
+      <h2 class="font-display text-lg font-medium tracking-[-0.015em]">Experience</h2>
       <div class="space-y-5">
         {cv.experience.map((exp) => (
           <div class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
             <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{exp.period}</span>
             <div class="sm:col-span-9 space-y-1.5">
-              <p class="text-sm font-medium text-[var(--color-ink)]">{exp.role}</p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">
+              <p class="text-base font-medium text-[var(--color-ink)]">{exp.role}</p>
+              <p class="text-sm text-[var(--color-ink-secondary)]">
                 {exp.organization}{exp.location ? ` · ${exp.location}` : ''}
               </p>
+              {exp.currentResearch && <p class="text-sm">{siteConfig.researchLocation}</p>}
               {exp.highlights && exp.highlights.length > 0 && (
-                <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--color-ink-secondary)]">
+                <ul class="list-disc pl-4 space-y-1 text-sm text-[var(--color-ink-secondary)]">
                   {exp.highlights.map((h) => <li>{h}</li>)}
                 </ul>
               )}
@@ -121,53 +107,44 @@ const jsonLd = buildBreadcrumbJsonLd([
       </div>
     </section>
 
-    <section class="border-t border-[var(--color-rule)] pt-8 space-y-5">
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 class="font-display text-lg font-medium tracking-[-0.015em]">Publications (Auto-Synced)</h2>
-        <span class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{pubs.length} entries</span>
-      </div>
+    <section class="cv-publications border-t border-[var(--color-rule)] pt-8 space-y-4">
+      <h2>Selected publications</h2>
       <ol class="space-y-4">
-        {pubs.map((pub) => (
+        {pubs.map(pub => (
           <li class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
-            <span class="sm:col-span-1 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{pub.data.year}</span>
-            <div class="sm:col-span-11 space-y-0.5">
-              <p class="text-sm font-medium text-[var(--color-ink)]">{pub.data.title}</p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">
-                {formatAuthorList(pub.data.authors)} · {pub.data.venue}
-                {pub.data.doi ? ` · DOI: ${pub.data.doi}` : ''}
-              </p>
+            <span class="sm:col-span-3 font-mono text-xs text-[var(--color-accent)]">{pub.data.year} · {pub.data.shortVenue ?? pub.data.venue}</span>
+            <div class="sm:col-span-9">
+              <a class="font-medium hover:underline" href={'/publications#' + pub.id}>{publicationTitle(pub)}</a>
+              <p class="text-sm text-[var(--color-ink-secondary)]">{formatAuthorList(pub.data.authors)}</p>
+              <p class="text-xs text-[var(--color-amber)]">{authorship(pub) === 'first' ? 'First author' : 'Co-first author'}{pub.data.oral && ' · Oral presentation'}</p>
             </div>
           </li>
         ))}
       </ol>
+      <a class="action-link" href="/publications">Full list · {siteConfig.siteUrl}/publications</a>
     </section>
 
-    <section class="border-t border-[var(--color-rule)] pt-8 space-y-5">
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 class="font-display text-lg font-medium tracking-[-0.015em]">Research Software &amp; Tools (Auto-Synced)</h2>
-        <span class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{tools.length} entries</span>
-      </div>
-      <ul class="space-y-4">
-        {tools.map((tool) => {
-          const cvMeta = [
-            tool.data.version ? `v${tool.data.version}` : undefined,
-            tool.data.license,
-          ].filter(Boolean);
-          const metaText = cvMeta.length > 0 ? cvMeta.join(' · ') : `${tool.data.category} · ${tool.data.status}`;
-          return (
-            <li class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
-              <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
-                {metaText}
-              </span>
-              <div class="sm:col-span-9 space-y-0.5">
-                <p class="text-sm font-medium text-[var(--color-ink)]">{tool.data.title}</p>
-                <p class="text-xs text-[var(--color-ink-secondary)]">{tool.data.tagline}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    {[
+      { heading: 'Research projects & software', entries: [
+        ...cv.projects,
+        ...tools.map(t => ({period: t.data.stack.join(' · '), title: t.data.title, description: t.data.tagline, href: '/lab/' + t.id})),
+      ] },
+      { heading: 'Honors & awards', entries: cv.awards },
+      { heading: 'Volunteer experience', entries: cv.volunteering },
+    ].map(({heading, entries}) => entries.length > 0 && (
+      <section class="border-t border-[var(--color-rule)] pt-8 space-y-4">
+        <h2>{heading}</h2>
+        {entries.map(entry => (
+          <div class="cv-entry grid gap-2 sm:grid-cols-12 items-baseline">
+            <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)]">{entry.period}</span>
+            <div class="sm:col-span-9">
+              <p class="font-medium">{'href' in entry && typeof entry.href === 'string' ? <a href={entry.href}>{entry.title} ↗</a> : entry.title}</p>
+              <p class="text-sm text-[var(--color-ink-secondary)]">{entry.description}</p>
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
 
     {cv.grants.length > 0 && (
       <section class="border-t border-[var(--color-rule)] pt-8 space-y-4">
@@ -177,7 +154,7 @@ const jsonLd = buildBreadcrumbJsonLd([
             <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{g.year}</span>
             <div class="sm:col-span-9">
               <p class="font-medium text-[var(--color-ink)]">{g.title}</p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">{g.funder}{g.note ? ` · ${g.note}` : ''}</p>
+              <p class="text-sm text-[var(--color-ink-secondary)]">{g.funder}{g.note ? ` · ${g.note}` : ''}</p>
             </div>
           </div>
         ))}
@@ -192,7 +169,7 @@ const jsonLd = buildBreadcrumbJsonLd([
             <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{t.period}</span>
             <div class="sm:col-span-9">
               <p class="font-medium text-[var(--color-ink)]">{t.course}</p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">{t.role} · {t.institution}</p>
+              <p class="text-sm text-[var(--color-ink-secondary)]">{t.role} · {t.institution}</p>
             </div>
           </div>
         ))}
@@ -207,16 +184,13 @@ const jsonLd = buildBreadcrumbJsonLd([
             <span class="sm:col-span-3 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">{s.period}</span>
             <div class="sm:col-span-9">
               <p class="font-medium text-[var(--color-ink)]">{s.role}</p>
-              <p class="text-xs text-[var(--color-ink-secondary)]">{s.venue}</p>
+              <p class="text-sm text-[var(--color-ink-secondary)]">{s.venue}</p>
             </div>
           </div>
         ))}
       </section>
     )}
 
-    <p class="no-print border-t border-[var(--color-rule)] pt-6 text-xs text-[var(--color-ink-muted)]">
-      v1 采用手动维护 <code class="font-mono text-[var(--color-ink-secondary)]">public/cv/cv.pdf</code>（暂缓 Typst CI 自动化）；浏览器打印时（<code class="font-mono text-[var(--color-ink-secondary)]">@media print</code>）自动反转为白底黑字。
-    </p>
   </section>
 
   <script>

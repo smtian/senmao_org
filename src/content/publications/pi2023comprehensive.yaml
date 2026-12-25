@@ -1,0 +1,62 @@
+title: A comprehensive comparison of projections in omnidirectional super-resolution
+authors:
+  - name: Huicheng Pi
+    family: Pi
+    given: Huicheng
+    isSelf: false
+    isCoFirst: true
+    isCorresponding: false
+  - name: Senmao Tian
+    family: Tian
+    given: Senmao
+    isSelf: true
+    isCoFirst: true
+    isCorresponding: false
+  - name: Ming Lu
+    family: Lu
+    given: Ming
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Jiaming Liu
+    family: Liu
+    given: Jiaming
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Yandong Guo
+    family: Guo
+    given: Yandong
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+  - name: Shunli Zhang
+    family: Zhang
+    given: Shunli
+    isSelf: false
+    isCoFirst: false
+    isCorresponding: false
+year: 2023
+venue: ICASSP 2023-2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+shortVenue: ICASSP
+type: conference
+status: published
+openAccess: false
+citationKey: pi2023comprehensive
+bibtexType: inproceedings
+pages: 1–5
+booktitle: ICASSP 2023-2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+rawBibtex: |-
+  @inproceedings{pi2023comprehensive,
+    title={A comprehensive comparison of projections in omnidirectional super-resolution},
+    author={Pi, Huicheng and Tian, Senmao and Lu, Ming and Liu, Jiaming and Guo, Yandong and Zhang, Shunli},
+    booktitle={ICASSP 2023-2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+    pages={1--5},
+    year={2023},
+    organization={IEEE}
+  }
+domains:
+  - CS
+takeaway: ''
+featured: false
+isSampleFixture: false
