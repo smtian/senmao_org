@@ -1,5 +1,7 @@
 # 技术架构、版本锁定与原型验证（`ARCHITECTURE.md`）
 
+**Research** — `/research/gmgc/` 原版本化地址由静态 _redirects 永久跳转至 GMGC 详情页。
+
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
 **当前状态：** Phase 0–7 已完成，Phase 8 进行中
 **部署目标：** **Cloudflare Workers Static Assets**（纯静态 `output: 'static'`，零后端脚本）

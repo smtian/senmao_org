@@ -1,5 +1,7 @@
 # 分阶段实施计划（`TASKS.md`）
 
+**Research** — `/research/gmgc/` 已统一 GMGC 名称并更新首页、研究问题和 CV。
+
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
 **当前状态：** Phase 0–7 已完成，Phase 8 进行中
 **排期原则：** 保留已完成的两项核心科学可视化（`/` 3D B-DNA 与 `/research` 双轨 GSAP），不再增加缺乏实际使用场景的复杂动效，聚焦 **Personal Lab、真实内容入驻、体验精修与强制发布门禁**。阶段编号与 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 严格一致。
@@ -92,7 +94,7 @@
 *目标：仅基于作者提供并确认可公开的真实资料完善全站内容，彻底删除虚构示例数据，并为未填充栏目设计体面的空状态。*
 
 - [x] **P6-01** 更新 `src/config/site.ts` 真实身份信息（全名、职位/身份、所属机构、时区、个人简介、Email、ORCID、Google Scholar、GitHub、真实 Google Calendar Appointment URL），并将 `isSampleProfile` 设为 `false`。
-- [x] **P6-02** 入驻 GMGCv2 和 ResearchLib。按作者要求博客留空，项目无截图时采用纯文字展示。
+- [x] **P6-02** 入驻 GMGC 和 ResearchLib。按作者要求博客留空，项目无截图时采用纯文字展示。
 - [x] **P6-03** 导入 13 篇 CS 论文，核对署名和年份。未提供的摘要、共同一作和通讯标记留空，开放获取默认关闭。
 - [x] **P6-04** 填写真实 `src/data/cv.yaml`（严格核验后公开）并支持网页打印预览导出 PDF。
 - [x] **P6-05** 彻底删除全部 `isSampleFixture: true` 示例文件；为尚未填充或暂时为空的栏目（如暂无博客、暂无某类项目或暂无论文）设计简洁克制的正式空状态；运行 `STRICT_NO_FIXTURES=true pnpm check:fixtures` 确认归零。
@@ -105,7 +107,7 @@
 
 - [x] **P7-01** 统一字号、字重、留白和阅读行宽
 - [x] **P7-02** 首页身份、学术链接和最近四篇独立一作
-- [x] **P7-03** GMGCv2 前置、双轨解说、既往 CS 研究
+- [x] **P7-03** GMGC 前置、双轨解说、既往 CS 研究
 - [x] **P7-04** 论文分类、作者贡献、口头报告、筛选与复制
 - [x] **P7-05** CV 教育、经历、项目、奖项与志愿经历
 - [x] **P7-06** 博客空状态与 RSS 订阅地址复制

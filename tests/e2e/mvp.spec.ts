@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const DETAIL_ROUTES = [
-  '/research/gmgcv2',
+  '/research/gmgc',
 ];
 
 test.describe('Phase 2 Static Academic MVP', () => {
@@ -130,8 +130,9 @@ test.describe('Phase 2 Static Academic MVP', () => {
   test('Research page renders 4 dual-track stages separating physical scale from computational pipeline', async ({ page }) => {
     await page.goto('/research', { waitUntil: 'networkidle' });
     await expect(page.locator('main a[href="/lab/"]')).toHaveCount(0);
-    await expect(page.locator('main a[href="/research/gmgcv2/"]')).toBeInViewport();
+    await expect(page.locator('main a[href="/research/gmgc/"]')).toBeInViewport();
     await expect(page.locator('[data-eco-stage]')).toHaveCount(4);
+    await expect(page.locator('[aria-labelledby="questions"] h3')).toHaveCount(3);
     const bodyText = await page.locator('main').innerText();
     expect(bodyText).toContain('PHYSICAL SPATIAL SCALE');
     expect(bodyText).toContain('NO METRIC UNITS');

@@ -1,5 +1,7 @@
 # 视觉设计系统规范（`DESIGN.md`）
 
+**Research** — `/research/gmgc/` Research 在 GMGC 与双轨图之间用细分隔线排列三个研究问题，移动端单栏。
+
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
 **当前状态：** **已正式批准 — Premium Scientific Minimalism: Pure Space Black（方案二 v3）**  
 **最后更新：** 2026-12-24

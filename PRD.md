@@ -1,5 +1,7 @@
 # 产品需求文档（`PRD.md`）
 
+**Research** — `/research/gmgc/` GMGC 为当前博士项目，研究问题围绕序列多样性、家族定义与生态分布。
+
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
 **当前状态：** Phase 0–7 已完成，Phase 8 进行中
 **最后更新：** 2026-12-24  

@@ -21,8 +21,8 @@ const jsonLd = buildBreadcrumbJsonLd([
   <section class="mx-auto max-w-6xl px-6 sm:px-10 py-12 sm:py-16 space-y-14">
     <header class="space-y-4">
       <p class="eyebrow">Research</p>
-      <h1 class="max-w-[24ch] text-[clamp(2.25rem,4vw,3.45rem)] leading-[1.1] tracking-tight">Global patterns in microbial gene family distribution</h1>
-      <p class="reading">My doctoral research focuses on building GMGCv2 and understanding how microbial gene families are distributed across global microbiomes.</p>
+      <h1 class="max-w-[24ch] text-[clamp(2.25rem,4vw,3.45rem)] leading-[1.1] tracking-tight">Linking microbial gene diversity to ecological patterns</h1>
+      <p class="reading">Some microbial gene families occur in many habitats. Others appear in only a few. I study how these patterns relate to sequence diversity and how reliably we can detect them in metagenomic data.</p>
     </header>
     <section class="border-y border-[var(--color-rule)] py-9 space-y-6">
       <h2 class="eyebrow">01 / Current research</h2>
@@ -30,34 +30,48 @@ const jsonLd = buildBreadcrumbJsonLd([
         <article class="grid gap-6 md:grid-cols-2">
           <div class="space-y-2">
             <h3 class="text-3xl tracking-tight">{project.data.shortTitle ?? project.data.title}</h3>
-            {project.id === 'gmgcv2' && <p>Global Microbial Gene Catalogue, version 2</p>}
+            {project.id === 'gmgc' && <p>Global Microbial Gene Catalog</p>}
             <p class="text-sm text-[var(--color-ink-secondary)]">{project.data.period} · {project.data.status}</p>
             <a class="action-link" href={'/research/' + project.id + '/'}>Explore project →</a>
           </div>
-          {project.id === 'gmgcv2' ? (
+          {project.id === 'gmgc' ? (
             <dl class="reading">
               <dt class="text-[var(--color-ink)] font-medium">Resource construction</dt>
-              <dd>Build a shared reference for comparing microbial genes across diverse environments.</dd>
+              <dd>I help build a shared reference for comparing microbial genes across diverse environments.</dd>
               <dt class="text-[var(--color-ink)] font-medium mt-4">Global analysis</dt>
-              <dd>Identify gene families shared across habitats and those associated with specific ecological niches.</dd>
+              <dd>I study how the distribution of microbial genes across habitats varies with sequence similarity.</dd>
             </dl>
           ) : <p class="reading">{project.data.summary}</p>}
         </article>
       ))}
     </section>
+    <section aria-labelledby="questions" class="space-y-6">
+      <h2 id="questions" class="eyebrow">02 / Research questions</h2>
+      {[
+        ['How does sequence diversity relate to ecological diversity?', 'When do closely related genes occur in different habitats? I want to know whether these differences recur across gene families and independent studies.'],
+        ['How much does the definition of a gene family matter?', 'Grouping sequences more finely can change which families appear widespread. I study which ecological patterns hold across different ways of grouping genes.'],
+        ['What can sequences tell us about ecology?', 'I am interested in which habitat associations we can infer from sequences alone and what we can learn only by observing genes in their environments.'],
+      ].map(([question, detail]) => (
+        <div class="grid gap-4 border-b border-[var(--color-rule)] pb-6 md:grid-cols-2 md:gap-6">
+          <h3 class="text-xl tracking-tight">{question}</h3>
+          <p class="reading">{detail}</p>
+        </div>
+      ))}
+    </section>
     <section aria-labelledby="dual-track-heading" class="space-y-6">
-      <p class="eyebrow">02 / Research framework</p>
+      <p class="eyebrow">03 / Research framework</p>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 id="dual-track-heading" class="text-3xl tracking-tight">From ecosystems to genomes</h2>
         <MotionToggle />
       </div>
       <p class="reading">Follow the physical scale from habitats to molecules alongside the analytical steps that connect environmental samples to gene families.</p>
       <EcoScalePlates />
+      <p class="reading">By tracing sequences back to their samples, we can ask whether members of the same gene family occur in similar environments.</p>
     </section>
     <section class="border-t border-[var(--color-rule)] pt-10 space-y-4">
-      <p class="eyebrow">03 / Previous research</p>
+      <p class="eyebrow">04 / Previous research</p>
       <h2 class="text-3xl tracking-tight">Computer vision and deep learning</h2>
-      <p class="reading">Before moving into computational biology, I studied image restoration, model quantization and semi-supervised learning. My work also explored efficient training for multimodal models.</p>
+      <p class="reading">Before moving into computational biology, I studied image restoration, model quantization and semi-supervised learning. My work also explored efficient training for multimodal models. This work informs my interest in how well models trained on biological sequences generalise to new environments.</p>
       <a class="action-link" href="/publications/?domain=CS">View CS publications →</a>
     </section>
   </section>

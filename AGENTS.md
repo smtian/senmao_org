@@ -1,5 +1,7 @@
 # AI Agent 与维护者开发指南（`AGENTS.md`）
 
+**Research** — `/research/gmgc/` GMGC 不标注版本号，基础模型仅作为探索兴趣。
+
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
 **当前阶段：** Phase 0–7 已完成，Phase 8 进行中
 

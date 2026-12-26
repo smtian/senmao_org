@@ -1,10 +1,12 @@
 # 科学可视化与动效规范（`ANIMATION.md`）
 
+**Research** — `/research/gmgc/` 研究问题使用静态文字，四阶段双轨图保持独立。
+
 **项目：** 个人学术研究主页（`senmao.org` — 仓库：`smtian/senmao_org`）  
 **当前状态：** Phase 0–4 已完成（首页 3D B-DNA Three.js 与 `/research` 桌面端 GSAP ScrollTrigger 均已验证；**Phase 5 已取消必做 `/lab` Canvas2D SSN**）  
 **渲染分工：** **`/` 仅 B-DNA（唯一 WebGL，已完成）** · **`/research` 双轨叙事（GSAP，已完成）** · **`/lab` 零动画库（Personal Lab 门户）**
 
-**Phase 7** — GMGCv2 位于双轨图之前。计算轨由环境元数据、宏基因组数据、基因目录和家族分布组成，不再链接 Lab。物理尺度独立，保留原有动效开关、降级与资源隔离。
+**Phase 7** — GMGC 位于双轨图之前。计算轨由环境元数据、宏基因组数据、基因目录和家族分布组成，不再链接 Lab。物理尺度独立，保留原有动效开关、降级与资源隔离。
 
 ---
 
