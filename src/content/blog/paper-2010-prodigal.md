@@ -133,7 +133,7 @@ $$
 
 ---
 
-## 原文信息与版权说明
+## 原文信息
 
 - **论文标题**：Prodigal: prokaryotic gene recognition and translation initiation site identification
 - **作者与机构**：Doug Hyatt<sup>1,2\*</sup>, Gwo-Liang Chen<sup>1</sup>, Philip F LoCascio<sup>1</sup>, Miriam L Land<sup>1,3</sup>, Frank W Larimer<sup>1,2</sup>, Loren J Hauser<sup>1,3</sup>（橡树岭国家实验室计算生物学与生物信息学组、田纳西大学基因组科学与技术研究生院、美国能源部联合基因组研究所）

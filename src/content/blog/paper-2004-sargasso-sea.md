@@ -103,7 +103,7 @@ isSampleFixture: false
 
 ---
 
-## 原文信息与版权说明
+## 原文信息
 
 - **论文标题**：Environmental Genome Shotgun Sequencing of the Sargasso Sea
 - **主要作者与机构**：J. Craig Venter<sup>1</sup>*、Karin Remington<sup>1</sup>、John F. Heidelberg<sup>3</sup>、Aaron L. Halpern<sup>2</sup>、Doug Rusch<sup>2</sup> 等 23 位作者；完成单位包括生物能源替代研究所（IBEA）、基因组学促进中心、基因组研究所（TIGR）、J. Craig Venter 科学基金会联合技术中心、南加州大学及百慕大生物研究站

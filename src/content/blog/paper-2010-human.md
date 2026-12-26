@@ -108,11 +108,10 @@ isSampleFixture: false
 
 ---
 
-## 原文信息与版权说明
+## 原文信息
 
 - **论文标题**：A human gut microbial gene catalogue established by metagenomic sequencing
 - **作者与机构**：Junjie Qin\*、Ruiqiang Li\* 等（MetaHIT Consortium），Peer Bork、S. Dusko Ehrlich、Jun Wang 等；主要完成机构包括深圳华大基因研究院（BGI-Shenzhen）、欧洲分子生物学实验室（EMBL）、法国国家农业科学研究院（INRA）、哥本哈根大学等
 - **发表信息**：*Nature* 464, 59–65 (2010)（2009 年 8 月 14 日收稿，2009 年 12 月 23 日接收，2010 年 3 月 4 日发表）
 - **原文链接 / DOI**：[https://doi.org/10.1038/nature08821](https://doi.org/10.1038/nature08821)
 - **数据开源**：原始 Illumina 测序读长保藏于 EBI（登录号 `ERA000116`）；重叠群与基因集曾发布于 EMBL 与 BGI 网站
-- **图表来源与许可声明**：本文选用的研究配图（原 Figure 1、Figure 2a、Figure 2c、Figure 6）均引自上述论文原文。原文 `Author Information` 声明采用知识共享署名-非商业性使用-相同方式共享（Creative Commons Attribution-Non-Commercial-Share-Alike, CC BY-NC-SA）许可协议分发（未标明具体版本号）。在微信公众号等平台公开发布前，请确认非商业性使用限制、署名及相同方式共享条款。
