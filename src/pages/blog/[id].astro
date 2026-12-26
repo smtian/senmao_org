@@ -65,10 +65,10 @@ const jsonLd = [
           </span>
         )}
       </div>
-      <h1 class="font-display text-[clamp(1.85rem,3.6vw,2.75rem)] font-light leading-[1.15] tracking-[-0.03em]">
+      <h1 lang={entry.id.startsWith("paper-") ? "zh-CN" : undefined} class="font-display text-[clamp(1.85rem,3.6vw,2.75rem)] font-light leading-[1.15] tracking-[-0.03em]">
         {entry.data.title}
       </h1>
-      <p class="text-[16px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+      <p lang={entry.id.startsWith("paper-") ? "zh-CN" : undefined} class="text-[16px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
         {entry.data.description}
       </p>
       <p class="font-mono text-xs text-[var(--color-ink-muted)]">
@@ -98,7 +98,7 @@ const jsonLd = [
     <div class="mt-10 grid gap-12 lg:grid-cols-12 items-start">
       <div class="lg:col-span-8 min-w-0">
         <p id="code-copy-status" aria-live="polite" class="sr-only"></p>
-        <div class="prose-academic">
+        <div class="prose-academic wrap-anywhere" lang={entry.id.startsWith("paper-") ? "zh-CN" : undefined}>
           <Content />
         </div>
 

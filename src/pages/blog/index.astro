@@ -87,7 +87,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                 </p>
                 <p class="text-[var(--color-ink-secondary)]">{post.data.category}</p>
               </div>
-              <div class="sm:col-span-8 space-y-2">
+              <div class="sm:col-span-8 space-y-2" lang={post.id.startsWith("paper-") ? "zh-CN" : undefined}>
                 <div class="flex flex-wrap items-center gap-2.5">
                   <h2 class="font-display text-xl font-normal tracking-[-0.02em] text-[var(--color-ink)] group-hover:text-[var(--color-accent)] transition-colors">
                     {post.data.title}
