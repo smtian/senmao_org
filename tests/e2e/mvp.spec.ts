@@ -140,7 +140,7 @@ test.describe('Phase 2 Static Academic MVP', () => {
     expect(bodyText).toContain('Reads → Contigs → MAGs');
   });
 
-  test('Lab page renders Personal Lab directory with ResearchLib, no SSN SVG, and zero GitHub API calls', async ({ page }) => {
+  test('Lab page renders Personal Lab directory with research-lib, no SSN SVG, and zero GitHub API calls', async ({ page }) => {
     const ghApiReqs: string[] = [];
     page.on('request', (req) => {
       if (req.url().includes('api.github.com')) ghApiReqs.push(req.url());
@@ -151,7 +151,7 @@ test.describe('Phase 2 Static Academic MVP', () => {
     await expect(page.locator('canvas')).toHaveCount(0);
 
     const text = await page.locator('main').innerText();
-    expect(text).toContain('ResearchLib');
+    expect(text).toContain('research-lib');
     expect(ghApiReqs).toEqual([]);
   });
 
@@ -164,7 +164,7 @@ test.describe('Phase 2 Static Academic MVP', () => {
     expect(cvText).not.toMatch(/GPA|IELTS|Self-learned|Cattle/);
     await expect(page.locator('.cv-publications li')).toHaveCount(6);
     expect(cvText).toContain('QGait');
-    expect(cvText).toContain('ResearchLib');
+    expect(cvText).toContain('research-lib');
     await page.evaluate(() => { window.print = () => document.body.setAttribute('data-printed', 'yes'); });
     await page.click('#cv-print-btn');
     await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');

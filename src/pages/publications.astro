@@ -52,9 +52,9 @@ const jsonLd = [
           <label><input type="radio" name="role" value={value} checked={!value} />{label} ({count})</label>
         ))}
       </fieldset>
-      <div class="flex gap-3 items-start">
+      <div class="flex gap-3 items-center">
         <input id="pub-search" name="q" aria-label="Search publications" type="search"
-          placeholder="Search title, author, venue or DOI" class="min-w-0 flex-1 h-11 rounded-xl border border-white/20 px-3 text-sm" />
+          placeholder="Search title, author, venue or DOI" class="min-w-0 flex-1 h-[46px] rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] px-3.5 text-sm text-[var(--color-ink)]" />
         <button type="button" id="more-filters" aria-controls="advanced" aria-expanded="false">Filters +</button>
       </div>
       <div id="advanced" hidden class="mt-3 grid grid-cols-2 gap-4">
@@ -201,7 +201,7 @@ const jsonLd = [
                         )}
                         <div>
                           <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ink-secondary)] mb-1">BibTeX</p>
-                          <pre class="overflow-x-auto rounded-xl border border-white/10 bg-[var(--color-bg)] p-3.5 font-mono text-xs leading-relaxed text-[var(--color-ink)]"><code>{bibtex}</code></pre>
+                          <pre class="overflow-x-auto rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] p-3.5 font-mono text-xs leading-relaxed text-[var(--color-ink)]"><code>{bibtex}</code></pre>
                         </div>
                       </div>
                     </details>
@@ -221,22 +221,24 @@ const jsonLd = [
 
   <style>
     .choices { display:flex; flex-wrap:wrap; gap:0 clamp(.8rem, 3vw, 2rem); }
-    .choices label, button, select, summary { cursor:pointer; min-height:44px; display:inline-flex; align-items:center; font-size:.875rem; color:var(--color-ink-secondary); }
+    .choices label, button, select, summary { cursor:pointer; min-height:46px; display:inline-flex; align-items:center; font-size:.9rem; color:var(--color-ink-secondary); }
     .choices input { position:absolute; opacity:0; width:1px; height:1px; }
     .choices label:has(:focus-visible) { outline:2px solid var(--color-accent); }
     .choices label:has(:checked) { box-shadow:inset 0 -2px var(--color-accent); color:var(--color-accent); font-weight:600; }
     button:hover, summary:hover, label:hover { color:var(--color-ink); }
-    select { background:var(--color-bg); border:1px solid var(--color-rule); padding:0 12px; border-radius:12px; }
+    #more-filters { border:1px solid var(--color-border-subtle); border-radius:12px; padding:0 1rem; white-space:nowrap; transition:background-color var(--duration-fast), color var(--duration-fast); }
+    #more-filters:hover { background:var(--color-surface-hover); }
+    select { background:var(--color-bg-elevated); border:1px solid var(--color-border-subtle); color:var(--color-ink); padding:0 12px; border-radius:12px; }
     article { scroll-margin-top:6rem; padding-inline:1rem; }
     article a { overflow-wrap:anywhere; }
-    article:target { background:rgba(166,216,220,.055); }
+    article:target { background:rgba(var(--accent-rgb),.08); }
     article[data-credit="first"], article[data-credit="co-first"] { border-left:2px solid var(--color-amber); }
     article strong { color:var(--color-amber); text-transform:uppercase; letter-spacing:.06em; font-weight:500; }
     article h3 { font-size:clamp(1.125rem,2vw,1.3rem); text-wrap:pretty; }
     article[data-credit="coauthor"] h3 { font-size:1.0625rem; font-weight:400; }
     .paper-actions { display:flex; gap:0 1.4rem; flex-wrap:wrap; align-items:start; }
     .paper-actions details[open] { width:100%; min-width:0; }
-    .paper-actions button, .paper-actions summary { font-size:.8125rem; color:var(--color-accent); }
+    .paper-actions button, .paper-actions summary { font-size:.875rem; color:var(--color-accent); }
     summary::after { content:' +'; margin-left:.4rem; }
     details[open] summary::after { content:' −'; }
     #pub-copy-status:not(:empty) { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); background:var(--color-ink); color:var(--color-bg); padding:.75rem 1rem; border-radius:2rem; z-index:5; }

@@ -71,22 +71,22 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
           ))}
         </ul>
 
-        <div class="flex flex-wrap items-center gap-4 pt-2">
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
           <a
             href="/research/"
-            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-4 sm:px-6 text-[13.5px] font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+            class="inline-flex min-h-[48px] items-center rounded-full bg-[var(--color-ink)] px-6 sm:px-7 text-[15px] font-medium text-[var(--color-on-starlight)] hover:bg-[var(--color-cta-hover)] transition-colors"
           >
             Explore Research
           </a>
           <a
             href="/publications/"
-            class="inline-flex min-h-[44px] items-center border-b border-white/25 text-[13.5px] text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
+            class="inline-flex min-h-[48px] items-center rounded-full border border-[var(--color-border-subtle)] px-5 text-[15px] text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-accent)] transition-colors"
           >
             Publications
           </a>
           <a
             href="/cv/"
-            class="inline-flex min-h-[44px] items-center text-[13.5px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors"
+            class="inline-flex min-h-[48px] items-center px-2 text-[15px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors"
           >
             CV ↗
           </a>
@@ -97,7 +97,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         <div
           id="dna-stage"
           data-renderer="svg"
-          class="relative h-[268px] sm:h-[380px] w-full max-w-[440px] bg-[radial-gradient(ellipse_at_center,rgba(235,240,242,0.05)_0%,transparent_66%)] [&>#dna-fallback-svg]:transition-opacity [&>#dna-fallback-svg]:duration-300"
+          class="relative h-[268px] sm:h-[380px] w-full max-w-[440px] bg-[radial-gradient(ellipse_at_center,rgba(var(--ink-rgb),0.045)_0%,transparent_66%)] [&>#dna-fallback-svg]:transition-opacity [&>#dna-fallback-svg]:duration-300"
         >
           <DnaFallback />
         </div>
@@ -165,7 +165,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         {featuredResearch.map((project) => (
           <a
             href={`/research/${project.id}/`}
-            class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
+            class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-[var(--color-surface-hover)] px-2 -mx-2 rounded-xl"
           >
             <span class="sm:col-span-2 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
               {project.data.period}
@@ -302,7 +302,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
         {latestPosts.map((post) => (
           <a
             href={`/blog/${post.id}/`}
-            class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
+            class="group grid gap-2 border-b border-[var(--color-rule)] py-3 sm:py-5 sm:grid-cols-12 items-baseline transition-colors hover:bg-[var(--color-surface-hover)] px-2 -mx-2 rounded-xl"
           >
             <span class="sm:col-span-2 font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
               {post.data.pubDate.toISOString().slice(0, 10)}

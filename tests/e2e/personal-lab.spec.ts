@@ -26,11 +26,11 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('#protein-net-fallback-svg')).toHaveCount(0);
     await expect(page.locator('canvas')).toHaveCount(0);
     await expect(page.locator('[data-lab-category], #lab-status')).toHaveCount(0);
-    await expect(page.locator('[data-lab-item]:visible')).toContainText('ResearchLib');
+    await expect(page.locator('[data-lab-item]:visible')).toContainText('research-lib');
     expect(forbiddenReqs).toEqual([]);
   });
 
-  test('ResearchLib omits missing optional metadata without a license fallback', async ({ page }) => {
+  test('research-lib omits missing optional metadata without a license fallback', async ({ page }) => {
     await page.goto('/lab/research-lib');
     const mainText = await page.locator('main').innerText();
     expect(mainText).toContain('Scientific Software');

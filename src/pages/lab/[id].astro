@@ -84,7 +84,7 @@ if (entry.data.doi) {
         ← Back to Personal Lab
       </a>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-        <span class="rounded-full border border-white/15 px-3 py-0.5 text-[var(--color-ink-secondary)]">
+        <span class="rounded-full border border-[var(--color-border-subtle)] px-3 py-0.5 text-[var(--color-ink-secondary)]">
           {entry.data.category}
         </span>
         <span class="rounded-full border border-[var(--color-accent)]/40 px-3 py-0.5 text-[var(--color-accent)]">
@@ -110,13 +110,13 @@ if (entry.data.doi) {
         {entry.data.tagline}
       </p>
 
-      <div class="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs">
+      <div class="flex flex-wrap items-center gap-4 pt-2 text-sm">
         {entry.data.launchUrl ? (
           <a
             href={entry.data.launchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-5 font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+            class="inline-flex min-h-[48px] items-center rounded-full bg-[var(--color-ink)] px-6 font-medium text-[var(--color-on-starlight)] hover:bg-[var(--color-cta-hover)] transition-colors"
           >
             Launch Project ↗
           </a>
@@ -127,7 +127,7 @@ if (entry.data.doi) {
             href={entry.data.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 text-[var(--color-ink)] hover:bg-white/[0.06] transition-colors"
+            class="inline-flex min-h-[46px] items-center rounded-full border border-[var(--color-border-subtle)] px-5 font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors"
           >
             Source Repository ↗
           </a>
@@ -138,7 +138,7 @@ if (entry.data.doi) {
             href={entry.data.docsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline"
+            class="inline-flex min-h-[46px] items-center text-[var(--color-accent)] hover:underline"
           >
             Docs ↗
           </a>
@@ -149,7 +149,7 @@ if (entry.data.doi) {
             id="tool-copy-citation"
             type="button"
             data-citation={entry.data.citation}
-            class="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-[var(--color-ink-secondary)] hover:bg-white/[0.06] hover:text-[var(--color-ink)] transition-colors"
+            class="inline-flex min-h-[46px] items-center rounded-full border border-[var(--color-border-subtle)] px-5 text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
           >
             Copy Citation
           </button>

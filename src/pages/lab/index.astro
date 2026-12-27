@@ -16,12 +16,12 @@ const statusBadgeClass = (status: string): string => {
     return 'border-[var(--color-accent)]/45 text-[var(--color-accent)]';
   }
   if (status === 'Beta') {
-    return 'border-[var(--color-bio-celadon)]/45 text-[var(--color-bio-celadon)]';
+    return 'border-[var(--color-bio-opal)]/45 text-[var(--color-bio-opal)]';
   }
   if (status === 'In Development' || status === 'Local' || status === 'Concept') {
     return 'border-[var(--color-amber)]/45 text-[var(--color-amber)]';
   }
-  return 'border-white/15 text-[var(--color-ink-secondary)]';
+  return 'border-[var(--color-border-subtle)] text-[var(--color-ink-secondary)]';
 };
 
 const jsonLd = buildBreadcrumbJsonLd([
@@ -57,7 +57,7 @@ const jsonLd = buildBreadcrumbJsonLd([
             <label for="lab-status" class="sr-only">Filter by status</label>
             <select
               id="lab-status"
-              class="min-h-[44px] rounded-xl border border-white/15 bg-[var(--color-bg-elevated)] px-3 text-xs font-mono text-[var(--color-ink)]"
+              class="min-h-[46px] rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] px-3.5 text-sm font-mono text-[var(--color-ink)]"
             >
               <option value="">All statuses</option>
               {statuses.map((st) => (
@@ -72,7 +72,7 @@ const jsonLd = buildBreadcrumbJsonLd([
             type="button"
             data-lab-category=""
             aria-pressed="true"
-            class="lab-cat-btn min-h-[44px] rounded-full border border-[var(--color-accent)] bg-white/[0.06] px-4 font-mono text-xs text-[var(--color-ink)] transition-colors"
+            class="lab-cat-btn min-h-[46px] rounded-full border border-[var(--color-accent)] bg-[var(--color-surface-active)] px-5 font-mono text-xs text-[var(--color-ink)] transition-colors cursor-pointer"
           >
             All ({projects.length})
           </button>
@@ -83,7 +83,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                 type="button"
                 data-lab-category={cat}
                 aria-pressed="false"
-                class="lab-cat-btn min-h-[44px] rounded-full border border-white/15 px-4 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-white/[0.05] hover:text-[var(--color-ink)] transition-colors"
+                class="lab-cat-btn min-h-[46px] rounded-full border border-[var(--color-border-subtle)] px-5 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
               >
                 {cat} ({count})
               </button>
@@ -133,7 +133,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                   )}
 
                   <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span class="rounded-full border border-white/15 px-2.5 py-0.5 text-[var(--color-ink-secondary)]">
+                    <span class="rounded-full border border-[var(--color-border-subtle)] px-2.5 py-0.5 text-[var(--color-ink-secondary)]">
                       {project.data.category}
                     </span>
                     <span class={`rounded-full border px-2.5 py-0.5 ${statusBadgeClass(project.data.status)}`}>
@@ -184,7 +184,7 @@ const jsonLd = buildBreadcrumbJsonLd([
                       href={project.data.launchUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-4 font-medium text-[var(--color-on-starlight)] hover:bg-white transition-colors"
+                      class="inline-flex min-h-[46px] items-center rounded-full bg-[var(--color-ink)] px-5 font-medium text-[var(--color-on-starlight)] hover:bg-[var(--color-cta-hover)] transition-colors"
                     >
                       Launch ↗
                     </a>
@@ -265,9 +265,9 @@ const jsonLd = buildBreadcrumbJsonLd([
           const active = other === btn;
           other.setAttribute('aria-pressed', String(active));
           other.classList.toggle('border-[var(--color-accent)]', active);
-          other.classList.toggle('bg-white/[0.06]', active);
+          other.classList.toggle('bg-[var(--color-surface-active)]', active);
           other.classList.toggle('text-[var(--color-ink)]', active);
-          other.classList.toggle('border-white/15', !active);
+          other.classList.toggle('border-[var(--color-border-subtle)]', !active);
           other.classList.toggle('text-[var(--color-ink-secondary)]', !active);
         }
         applyFilters();

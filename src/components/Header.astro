@@ -18,35 +18,54 @@ function isActive(href: string): boolean {
       <span>{siteConfig.shortName}</span>
     </a>
 
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-[13px] font-medium">
-      {siteConfig.nav.map((item) => {
-        const active = isActive(item.href);
-        return (
-          <a
-            href={item.href}
-            aria-current={active ? 'page' : undefined}
-            class:list={[
-              'inline-flex min-h-[44px] items-center transition-colors duration-[var(--duration-fast)]',
-              active
-                ? 'text-[var(--color-ink)] border-b border-[var(--color-accent)]'
-                : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]',
-            ]}
-          >
-            {item.label}
-          </a>
-        );
-      })}
-    </nav>
+    <div class="flex items-center gap-2.5 md:gap-6">
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium">
+        {siteConfig.nav.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[44px] items-center transition-colors duration-[var(--duration-fast)]',
+                active
+                  ? 'text-[var(--color-ink)] border-b border-[var(--color-accent)]'
+                  : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
 
-    <button
-      id="mobile-menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="mobile-menu-drawer"
-      class="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-end font-mono text-xs text-[var(--color-ink)]"
-    >
-      Menu
-    </button>
+      <button
+        id="theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to light mode"
+        title="Switch to light mode"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border-subtle)] text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-ink)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
+      >
+        <svg class="theme-icon-sun h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg class="theme-icon-moon h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+        </svg>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        class="md:hidden inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--color-border-subtle)] px-4 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
+      >
+        Menu
+      </button>
+    </div>
   </div>
 
   <div
@@ -100,4 +119,41 @@ function isActive(href: string): boolean {
       toggle.focus();
     }
   });
+
+  const themeToggle = document.getElementById('theme-toggle');
+
+  function currentTheme(): 'light' | 'dark' {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function syncThemeButton(): void {
+    if (!themeToggle) return;
+    const isLight = currentTheme() === 'light';
+    const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+  }
+
+  syncThemeButton();
+
+  themeToggle?.addEventListener('click', () => {
+    const next = currentTheme() === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('senmao:theme', next);
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+    syncThemeButton();
+    window.dispatchEvent(new CustomEvent('senmao:theme-change', { detail: next }));
+  });
 </script>
+
+<style>
+  :global(:root[data-theme="light"]) .theme-icon-sun {
+    display: none;
+  }
+  :global(:root:not([data-theme="light"])) .theme-icon-moon {
+    display: none;
+  }
+</style>

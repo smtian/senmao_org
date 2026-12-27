@@ -55,8 +55,8 @@ const stages: EcoStage[] = [
 ];
 ---
 <div class="space-y-8" data-eco-journey data-eco-mode="static">
-  <!-- Sticky Dual-Track HUD (Neutral Space Black + dashed separation) -->
-  <div class="lg:sticky lg:top-[73px] lg:z-20 bg-[#08090B]/92 backdrop-blur-md border-b border-[var(--color-rule)] py-4">
+  <!-- Sticky Dual-Track HUD (Neutral Space Black / Cryo-Porcelain + dashed separation) -->
+  <div class="lg:sticky lg:top-[73px] lg:z-20 bg-[rgba(var(--bg-rgb),0.92)] backdrop-blur-md border-b border-[var(--color-rule)] py-4">
     <div class="grid gap-4 md:grid-cols-2 text-xs font-mono">
       <div class="space-y-2.5 md:pr-8">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -80,12 +80,12 @@ const stages: EcoStage[] = [
             </a>
           ))}
         </div>
-        <div class="h-[2px] w-full bg-white/10 overflow-hidden rounded-full" aria-hidden="true">
+        <div class="h-[2px] w-full bg-[var(--color-rule)] overflow-hidden rounded-full" aria-hidden="true">
           <div data-eco-phys-bar class="h-full w-full origin-left bg-[var(--color-accent)] scale-x-100"></div>
         </div>
       </div>
 
-      <div class="space-y-2.5 border-t border-dashed border-white/15 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-8 flex flex-col justify-between">
+      <div class="space-y-2.5 border-t border-dashed border-[var(--color-border-subtle)] pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 text-[var(--color-amber)]">
             <span class="h-2 w-2 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>
@@ -98,7 +98,7 @@ const stages: EcoStage[] = [
         <p class="hidden md:flex min-h-[44px] items-center text-[11px] text-[var(--color-ink-muted)]">
           Trace each sample from its habitat to the gene families detected there.
         </p>
-        <div class="h-[2px] w-full bg-white/10 overflow-hidden rounded-full" aria-hidden="true">
+        <div class="h-[2px] w-full bg-[var(--color-rule)] overflow-hidden rounded-full" aria-hidden="true">
           <div data-eco-comp-bar class="h-full w-full origin-left bg-[var(--color-amber)] scale-x-100"></div>
         </div>
       </div>
@@ -124,7 +124,7 @@ const stages: EcoStage[] = [
         <div data-eco-plate class="media-seamless media-seamless-sm aspect-[16/7] w-full">
           {stage.num === '01' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Topographic contour lines representing habitat spatial gradients">
-              <rect width="480" height="210" fill="#08090B" />
+              <rect width="480" height="210" fill="transparent" />
               <g data-eco-svg-layer fill="none" stroke-linecap="round">
                 <path d="M58 148 Q138 92 222 118 T422 92" stroke="#6F7F74" stroke-width="1.3" opacity="0.55" />
                 <path d="M58 130 Q148 70 236 100 T422 72" stroke="#9CB5AB" stroke-width="1.5" opacity="0.72" />
@@ -141,7 +141,7 @@ const stages: EcoStage[] = [
           )}
           {stage.num === '02' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Translucent rods, cocci, and filaments representing a microbial community">
-              <rect width="480" height="210" fill="#08090B" />
+              <rect width="480" height="210" fill="transparent" />
               <g data-eco-svg-layer>
                 <g fill="none" stroke="#9CB5AB" stroke-width="1.8" stroke-linecap="round" opacity="0.65">
                   <path d="M98 130 Q148 88 194 114 T288 86" />
@@ -162,7 +162,7 @@ const stages: EcoStage[] = [
           )}
           {stage.num === '03' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Horizontal B-form DNA macromolecule segment at ~2 nanometer width">
-              <rect width="480" height="210" fill="#08090B" />
+              <rect width="480" height="210" fill="transparent" />
               <g data-eco-svg-layer>
                 <g stroke-width="2" stroke-linecap="round">
                   <line x1="126" y1="84" x2="126" y2="126" stroke="#9CB5AB" opacity="0.52" />
@@ -182,7 +182,7 @@ const stages: EcoStage[] = [
           )}
           {stage.num === '04' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Abstract folded protein domain ribbon and angstrom-scale active pocket">
-              <rect width="480" height="210" fill="#08090B" />
+              <rect width="480" height="210" fill="transparent" />
               <g data-eco-svg-layer>
                 <g fill="none" stroke-linecap="round">
                   <path d="M108 134 C132 56, 206 54, 198 118 C192 166, 266 164, 276 98 C286 48, 356 62, 370 128" stroke="#9CB5AB" stroke-width="5" opacity="0.72" />
@@ -208,17 +208,17 @@ const stages: EcoStage[] = [
       </div>
 
       <!-- Track 2: Computational Biology Pipeline (Strictly no metric units) -->
-      <div class="space-y-4 border-t border-dashed border-white/15 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+      <div class="space-y-4 border-t border-dashed border-[var(--color-border-subtle)] pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <span class="font-mono text-xs text-[var(--color-amber)]">PIPELINE {stage.num}</span>
           <span class="font-mono text-[11.5px] text-[var(--color-ink)]">{stage.compUnits}</span>
         </div>
 
-        <div data-eco-plate class="media-seamless media-seamless-sm aspect-[16/7] w-full">
+        <div data-eco-plate data-eco-themed={stage.num === '04' ? '' : undefined} class="media-seamless media-seamless-sm aspect-[16/7] w-full">
           {stage.num === '01' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Sample metadata matrix diagram with no metric units">
-              <rect width="480" height="210" fill="#08090B" />
-              <g data-eco-svg-layer stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="#111216">
+              <rect width="480" height="210" fill="transparent" />
+              <g data-eco-svg-layer stroke="var(--color-border-subtle)" stroke-width="1" fill="var(--color-bg-elevated)">
                 <rect x="92" y="54" width="64" height="26" rx="6" />
                 <rect x="168" y="54" width="64" height="26" rx="6" />
                 <rect x="244" y="54" width="64" height="26" rx="6" />
@@ -236,7 +236,7 @@ const stages: EcoStage[] = [
           )}
           {stage.num === '02' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Reads assembling into contigs and MAGs diagram">
-              <rect width="480" height="210" fill="#08090B" />
+              <rect width="480" height="210" fill="transparent" />
               <g data-eco-svg-layer stroke-linecap="round">
                 <line x1="88" y1="68" x2="128" y2="68" stroke="#9CB5AB" stroke-width="5" opacity="0.7" />
                 <line x1="112" y1="84" x2="152" y2="84" stroke="#A6D8DC" stroke-width="5" opacity="0.68" />
@@ -254,7 +254,7 @@ const stages: EcoStage[] = [
           )}
           {stage.num === '03' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Schematic counts of sequences grouped into gene families">
-              <rect width="480" height="210" fill="#08090B" />
+              <rect width="480" height="210" fill="transparent" />
               <g data-eco-svg-layer>
                 <g fill="#DEC088">
                   <rect x="92" y="124" width="16" height="28" rx="4" opacity="0.52" />
@@ -268,23 +268,23 @@ const stages: EcoStage[] = [
                   <rect x="332" y="102" width="16" height="50" rx="4" opacity="0.7" />
                   <rect x="362" y="128" width="16" height="24" rx="4" opacity="0.48" />
                 </g>
-                <line x1="84" y1="152" x2="394" y2="152" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                <line x1="84" y1="152" x2="394" y2="152" stroke="var(--color-border-subtle)" stroke-width="1" />
               </g>
             </svg>
           )}
           {stage.num === '04' && (
             <svg viewBox="0 0 480 210" class="h-full w-full" role="img" aria-label="Illustrative matrix comparing the presence of gene families across habitats. Rows are families and columns are habitats.">
               <g data-eco-svg-layer>
-                <text x="260" y="27" text-anchor="middle" font-size="15" fill="#A6D8DC">Habitats</text>
-                <text transform="translate(55 108) rotate(-90)" text-anchor="middle" font-size="15" fill="#DEC088">Gene families</text>
+                <text x="260" y="27" text-anchor="middle" font-size="15" fill="var(--color-accent)">Habitats</text>
+                <text transform="translate(55 108) rotate(-90)" text-anchor="middle" font-size="15" fill="var(--color-amber)">Gene families</text>
                 {['111111111111', '111100000000', '001111101110', '000000000011', '011101101111'].map((row, i) =>
                   row.split('').map((present, j) => (
                     <circle cx={96 + j * 29} cy={52 + i * 28} r={present === '1' ? 8 : 3}
-                      fill={present === '1' ? (i === 1 || i === 3 ? '#DEC088' : '#A6D8DC') : '#7D7E84'}
-                      opacity={present === '1' ? 0.85 : 0.45} />
+                      fill={present === '1' ? (i === 1 || i === 3 ? 'var(--color-amber)' : 'var(--color-accent)') : 'var(--color-ink-muted)'}
+                      opacity={present === '1' ? 0.88 : 0.45} />
                   ))
                 )}
-                <text x="258" y="198" text-anchor="middle" font-size="13" fill="#A1A1A6">Illustrative distribution</text>
+                <text x="258" y="198" text-anchor="middle" font-size="13" fill="var(--color-ink-secondary)">Illustrative distribution</text>
               </g>
             </svg>
           )}
@@ -303,12 +303,12 @@ const stages: EcoStage[] = [
 
 <style is:global>
   [data-eco-tick][data-active="true"] {
-    border-color: rgba(166, 216, 220, 0.55);
+    border-color: rgba(var(--accent-rgb), 0.55);
     color: var(--color-ink);
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--color-surface-hover);
   }
 
   [data-eco-mode="gsap"] [data-eco-stage][data-active="true"] {
-    border-bottom-color: rgba(166, 216, 220, 0.35);
+    border-bottom-color: rgba(var(--accent-rgb), 0.35);
   }
 </style>

@@ -48,7 +48,7 @@ const jsonLd = buildBreadcrumbJsonLd([
           type="button"
           data-blog-tag=""
           aria-pressed="true"
-          class="blog-tag-btn min-h-[44px] rounded-full border border-[var(--color-accent)] bg-white/[0.06] px-4 font-mono text-xs text-[var(--color-ink)] transition-colors"
+          class="blog-tag-btn min-h-[46px] rounded-full border border-[var(--color-accent)] bg-[var(--color-surface-active)] px-5 font-mono text-xs text-[var(--color-ink)] transition-colors cursor-pointer"
         >
           All
         </button>
@@ -57,7 +57,7 @@ const jsonLd = buildBreadcrumbJsonLd([
             type="button"
             data-blog-tag={tag}
             aria-pressed="false"
-            class="blog-tag-btn min-h-[44px] rounded-full border border-white/15 px-4 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-white/[0.05] hover:text-[var(--color-ink)] transition-colors"
+            class="blog-tag-btn min-h-[46px] rounded-full border border-[var(--color-border-subtle)] px-5 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
           >
             {tag}
           </button>
@@ -79,7 +79,7 @@ const jsonLd = buildBreadcrumbJsonLd([
           >
             <a
               href={`/blog/${post.id}/`}
-              class="group grid gap-3 sm:grid-cols-12 items-baseline transition-colors hover:bg-white/[0.02] px-2 -mx-2 rounded-xl"
+              class="group grid gap-3 sm:grid-cols-12 items-baseline transition-colors hover:bg-[var(--color-surface-hover)] px-2 -mx-2 rounded-xl"
             >
               <div class="sm:col-span-2 space-y-1 font-mono text-xs">
                 <p class="text-[var(--color-ink-muted)] tabular-nums">
@@ -138,9 +138,9 @@ const jsonLd = buildBreadcrumbJsonLd([
         const active = (btn.dataset.blogTag ?? '') === tag;
         btn.setAttribute('aria-pressed', String(active));
         btn.classList.toggle('border-[var(--color-accent)]', active);
-        btn.classList.toggle('bg-white/[0.06]', active);
+        btn.classList.toggle('bg-[var(--color-surface-active)]', active);
         btn.classList.toggle('text-[var(--color-ink)]', active);
-        btn.classList.toggle('border-white/15', !active);
+        btn.classList.toggle('border-[var(--color-border-subtle)]', !active);
         btn.classList.toggle('text-[var(--color-ink-secondary)]', !active);
       }
       if (countEl) {

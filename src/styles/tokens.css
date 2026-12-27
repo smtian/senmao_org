@@ -32,4 +32,30 @@
 :root {
   color-scheme: dark;
   --bg-rgb: 8, 9, 11;
+  --ink-rgb: 245, 245, 247;
+  --accent-rgb: 166, 216, 220;
+  --color-border-subtle: rgba(255, 255, 255, 0.16);
+  --color-surface-hover: rgba(255, 255, 255, 0.05);
+  --color-surface-active: rgba(255, 255, 255, 0.08);
+  --color-cta-hover: #FFFFFF;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-rgb: 248, 249, 250;
+  --ink-rgb: 17, 19, 24;
+  --accent-rgb: 23, 96, 104;
+  --color-bg: #F8F9FA;
+  --color-bg-elevated: #EEF0F3;
+  --color-rule: rgba(17, 19, 24, 0.10);
+  --color-ink: #111318;
+  --color-ink-secondary: #4A4D57;
+  --color-ink-muted: #5E626E;
+  --color-accent: #176068;
+  --color-amber: #855714;
+  --color-on-starlight: #F8F9FA;
+  --color-border-subtle: rgba(17, 19, 24, 0.18);
+  --color-surface-hover: rgba(17, 19, 24, 0.045);
+  --color-surface-active: rgba(17, 19, 24, 0.08);
+  --color-cta-hover: #252A36;
 }

@@ -15,8 +15,8 @@
     min-height: 100svh;
     background-color: var(--color-bg);
     background-image:
-      radial-gradient(ellipse 60% 42% at 72% 18%, rgba(255, 255, 255, 0.032), transparent 68%),
-      radial-gradient(ellipse 40% 30% at 18% 8%, rgba(255, 255, 255, 0.016), transparent 72%);
+      radial-gradient(ellipse 60% 42% at 72% 18%, rgba(var(--ink-rgb), 0.03), transparent 68%),
+      radial-gradient(ellipse 40% 30% at 18% 8%, rgba(var(--ink-rgb), 0.015), transparent 72%);
     color: var(--color-ink);
     letter-spacing: -0.008em;
     overflow-x: clip;
@@ -28,7 +28,7 @@
   }
 
   ::selection {
-    background-color: rgba(166, 216, 220, 0.28);
+    background-color: rgba(var(--accent-rgb), 0.24);
     color: var(--color-ink);
   }
 
@@ -175,7 +175,7 @@
   border-radius: 9999px;
   overflow: hidden;
   background-color: var(--color-bg);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
 }
 
 .avatar-chip img {
@@ -224,7 +224,8 @@
 }
 
 .prose-academic pre {
-  background-color: var(--color-bg-elevated) !important;
+  background-color: #111216 !important;
+  color: #F5F5F7;
   border: 1px solid var(--color-rule);
   border-radius: 16px;
   padding: 1.15rem 1.25rem;
@@ -239,7 +240,7 @@
   font-family: var(--font-mono);
   font-size: 0.875em;
   color: var(--color-ink);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--color-surface-active);
   padding: 0.12em 0.4em;
   border-radius: 6px;
 }
@@ -317,20 +318,46 @@
   right: 0.5rem;
   min-height: 44px;
   min-width: 44px;
-  padding: 0 0.85rem;
+  padding: 0 1rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background-color: rgba(8, 9, 11, 0.88);
-  color: var(--color-ink);
+  color: #F5F5F7;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-editorial), color var(--duration-fast) var(--ease-editorial);
 }
 
 .code-copy-btn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: #A6D8DC;
+  color: #A6D8DC;
+}
+
+/* Light-mode biological specimen harmonization for dark-ground scientific plates */
+:root[data-theme="light"] [data-eco-plate]:not([data-eco-themed]) svg {
+  filter: brightness(0.74) contrast(1.16) saturate(1.18);
+}
+
+/* Light-mode avatar: crisp rounded frame without milky white edge vignette */
+:root[data-theme="light"] .media-seamless-avatar {
+  box-shadow:
+    inset 0 0 0 1px rgba(17, 19, 24, 0.08),
+    0 10px 28px -10px rgba(17, 19, 24, 0.10);
+}
+
+:root[data-theme="light"] .media-seamless-avatar > img,
+:root[data-theme="light"] .avatar-chip img {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-theme="light"] .media-seamless-avatar::after {
+  display: none;
+}
+
+:root[data-theme="light"] .avatar-grade {
+  filter: saturate(0.84) brightness(0.98) contrast(1.02);
 }
 
 /* Reduced-motion global override */

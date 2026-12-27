@@ -73,6 +73,28 @@ test.describe('Phase 1 Smoke, CSP, and Accessibility', () => {
     await expect(page.locator('[data-motion-toggle]').first()).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('Theme toggle switches between dark and light modes, persists across reload, and passes WCAG 2.2 AA', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const themeBtn = page.locator('[data-theme-toggle]');
+    await expect(themeBtn).toHaveAttribute('aria-label', 'Switch to light mode');
+    await themeBtn.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(themeBtn).toHaveAttribute('aria-label', 'Switch to dark mode');
+
+    const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(lightBg).toBe('rgb(248, 249, 250)');
+
+    const axeLight = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(axeLight.violations).toEqual([]);
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await themeBtn.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  });
+
   test('Mobile navigation drawer opens and closes via Escape', async ({ page, isMobile }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile' && !isMobile, 'Mobile drawer test');
     await page.goto('/', { waitUntil: 'networkidle' });
