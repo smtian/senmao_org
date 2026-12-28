@@ -1,0 +1,37 @@
+---
+title: DevRail
+tagline: Give AI coding agents clear project rules, reusable documentation templates, and a single command to verify changes.
+category: Utility
+status: Local
+runtimeType: Local Script
+repoUrl: https://github.com/smtian/dev-rail
+docsUrl: https://github.com/smtian/dev-rail#readme
+stack: [Python, Git]
+featured: true
+order: 110
+isSampleFixture: false
+---
+
+import LabCommands from '../../components/LabCommands.astro';
+
+## Install
+
+Use Python 3.9+, Git and curl on macOS or Linux. [Review the installer](/devr.py), then run this command to install or update `devr` from the latest GitHub main branch.
+
+<LabCommands commands="curl -fsSL https://senmao.org/devr.py | python3 -" />
+
+DevRail runs offline after installation. If your shell cannot find `devr`, add `~/.local/bin` to your `PATH`.
+
+## Initialize a project
+
+From your project's Git root, preview the changes with `devr --dry-run`. Then run the command below. DevRail skips existing files and may enable a local pre-commit hook if none is configured.
+
+<LabCommands commands="devr" />
+
+## Verify your project
+
+Fill in the goals and boundaries in `AGENTS.md` and describe the first requirement in `docs/DESIGN.md`. Run the checks after each change. A `PARTIAL` result lists skipped checks, including cases where no project tests were detected.
+
+<LabCommands commands={'./scripts/check'} />
+
+For scientific projects, add `--bio` to include an experiment log and data safeguards. Add `--ci` to generate a GitHub Actions workflow. Preview your chosen flags first and run `./scripts/check --strict` before enabling CI.
