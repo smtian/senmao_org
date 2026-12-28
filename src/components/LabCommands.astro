@@ -1,0 +1,8 @@
+---
+import CopyButton from './CopyButton.astro';
+
+interface Props { commands: string }
+const { commands } = Astro.props;
+---
+<pre tabindex="0"><code>{commands}</code></pre>
+<CopyButton value={commands} label="Copy commands" />

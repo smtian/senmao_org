@@ -1,0 +1,37 @@
+---
+title: dev-guidance
+tagline: Give AI coding agents clear project rules, reusable documentation templates, and a single command to verify changes.
+category: Utility
+status: Local
+runtimeType: Local Script
+repoUrl: https://github.com/smtian/dev-guidance
+docsUrl: https://github.com/smtian/dev-guidance#readme
+stack: [Python, Git]
+featured: true
+order: 110
+isSampleFixture: false
+---
+
+import LabCommands from '../../components/LabCommands.astro';
+
+## Quick start
+
+Use Python 3.9+, Git and a POSIX shell. Clone the kit once, outside the project you want to configure.
+
+<LabCommands commands={'git clone https://github.com/smtian/dev-guidance.git "$HOME/dev-guidance"'} />
+
+From the root of your target Git repository, preview the files and hook settings without writing anything.
+
+<LabCommands commands={'python3 "$HOME/dev-guidance/init.py" --dry-run'} />
+
+Review the preview, then initialize the project. Existing files are skipped by default. If no hooks are configured, the initializer may enable a local pre-commit hook.
+
+<LabCommands commands={'python3 "$HOME/dev-guidance/init.py"'} />
+
+## Verify your project
+
+Fill in the goals and boundaries in `AGENTS.md` and describe the first requirement in `docs/DESIGN.md`. Run the checks after each change. A `PARTIAL` result lists skipped checks, including cases where no project tests were detected.
+
+<LabCommands commands={'./scripts/check'} />
+
+For scientific projects, add `--bio` to include an experiment log and data safeguards. Add `--ci` to generate a GitHub Actions workflow. Preview your chosen flags first and run `./scripts/check --strict` before enabling CI.

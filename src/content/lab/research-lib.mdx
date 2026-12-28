@@ -5,11 +5,28 @@ category: Scientific Software
 status: Local
 runtimeType: CLI / Library
 repoUrl: https://github.com/smtian/research-lib
+docsUrl: https://github.com/smtian/research-lib#readme
 stack: [Python, MCP]
 tags: [OpenAlex, Europe PMC, PubMed, Crossref, arXiv]
 featured: true
 isSampleFixture: false
 ---
+
+import LabCommands from '../../components/LabCommands.astro';
+
+## Quick start
+
+On macOS or Linux, use Git and Python 3.11 or later. Install research-lib in a virtual environment.
+
+<LabCommands commands={`git clone https://github.com/smtian/research-lib.git
+cd research-lib
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .`} />
+
+Run your first search in the same terminal. Replace the text in quotes with your own keywords.
+
+<LabCommands commands={'rlib search "protein language model"'} />
 
 ## Literature search
 

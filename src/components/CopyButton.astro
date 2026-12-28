@@ -14,7 +14,7 @@ const { value, label } = Astro.props;
         await navigator.clipboard.writeText(button.dataset.copyValue!);
         status.textContent = 'Copied';
       } catch {
-        status.textContent = 'Select the address to copy it manually.';
+        status.textContent = 'Select the text to copy it manually.';
       }
       setTimeout(() => { status.textContent = ''; }, 3000);
     });
