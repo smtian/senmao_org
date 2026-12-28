@@ -35,3 +35,11 @@ Fill in the goals and boundaries in `AGENTS.md` and describe the first requireme
 <LabCommands commands={'./scripts/check'} />
 
 For scientific projects, add `--bio` to include an experiment log and data safeguards. Add `--ci` to generate a GitHub Actions workflow. Preview your chosen flags first and run `./scripts/check --strict` before enabling CI.
+
+## Update or uninstall
+
+Check the installed revision with `devr --version`. Run `devr update` to fetch the latest main branch. For older installations, rerun the installer first.
+
+<LabCommands commands="devr uninstall" />
+
+This removes the managed checkout and command link. DevRail has no global user settings, so `devr uninstall --purge` has the same effect. Both commands leave project files and Git hooks intact.

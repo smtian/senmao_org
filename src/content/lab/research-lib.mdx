@@ -39,3 +39,13 @@ rlib track preprints -q "protein design" --days 7`} />
 ## Connect an MCP client
 
 Use the absolute path printed by the installer for `rlib-mcp` as your client’s stdio command. ResearchLib queries sources on demand and keeps a temporary cache in memory. It saves no paper library or search history.
+
+## Update or uninstall
+
+Check the installed version with `rlib --version`. Run `rlib update` to install the latest main branch, then restart MCP clients. For older installations, rerun the installer first.
+
+Stop MCP clients before removing both commands and their managed environments.
+
+<LabCommands commands="rlib uninstall" />
+
+This keeps your settings. To also delete `~/.config/researchlib`, including API keys and watchlists, use `rlib uninstall --purge` instead and confirm the prompt.
