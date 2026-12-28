@@ -1,6 +1,6 @@
 ---
-title: research-lib
-tagline: Search scientific literature, explore citations and track new papers from the command line or an MCP client.
+title: ResearchLib
+tagline: Search five scholarly sources at once, follow citations and track new journal articles and preprints from your terminal or MCP client.
 category: Scientific Software
 status: Local
 runtimeType: CLI / Library
@@ -14,28 +14,28 @@ isSampleFixture: false
 
 import LabCommands from '../../components/LabCommands.astro';
 
-## Quick start
+## Install
 
-On macOS or Linux, use Git and Python 3.11 or later. Install research-lib in a virtual environment.
+On macOS or Linux, use Python 3.11+ with venv and pip support, Git and curl. [Review the installer](/rlib.py), then run this command to install or update both tools from GitHub main.
 
-<LabCommands commands={`git clone https://github.com/smtian/research-lib.git
-cd research-lib
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -e .`} />
+<LabCommands commands="curl -fsSL https://senmao.org/rlib.py | python3 -" />
 
-Run your first search in the same terminal. Replace the text in quotes with your own keywords.
+The installer creates an isolated environment. If your shell cannot find `rlib`, add `~/.local/bin` to your `PATH`. Run `rlib doctor` to check your configuration.
 
-<LabCommands commands={'rlib search "protein language model"'} />
+## Find and follow papers
 
-## Literature search
+ResearchLib searches OpenAlex, Europe PMC, PubMed, Crossref and arXiv. It merges duplicate records and ranks results locally. Follow a paper’s references or find newer papers that cite it by replacing the DOI below.
 
-research-lib queries OpenAlex, Europe PMC, PubMed, Crossref and arXiv. It merges duplicate records across sources and ranks papers locally. Start with a keyword search or follow a paper’s references and citations.
+<LabCommands commands={`rlib search "protein language model"
+rlib related 10.1093/nar/gkz1035 -d citations --sort recent`} />
 
-## Tracking new work
+## Check for new work
 
-Define a watchlist of journals, preprint servers and keywords to check for recent papers. research-lib keeps a short-lived cache in memory without storing a local paper library or search history.
+Check the past week of a journal or search preprints on arXiv, bioRxiv and medRxiv. Use `rlib watchlists` to see reusable searches.
 
-## Command line and MCP
+<LabCommands commands={`rlib watch -v "Nature Methods" --days 7
+rlib track preprints -q "protein design" --days 7`} />
 
-Run a search in a terminal or connect an MCP client to use the same search and citation tools in a conversation. The repository includes installation instructions for both options.
+## Connect an MCP client
+
+Use the absolute path printed by the installer for `rlib-mcp` as your client’s stdio command. ResearchLib queries sources on demand and keeps a temporary cache in memory. It saves no paper library or search history.

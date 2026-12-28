@@ -27,13 +27,16 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('#protein-net-fallback-svg')).toHaveCount(0);
     await expect(page.locator('canvas')).toHaveCount(0);
     await expect(page.locator('[data-lab-category], #lab-status')).toHaveCount(0);
-    await expect(page.locator('[data-lab-item]:visible h3')).toHaveText(['research-lib', 'DevRail']);
+    await expect(page.locator('[data-lab-item]:visible h3')).toHaveText(['ResearchLib', 'DevRail']);
     expect(forbiddenReqs).toEqual([]);
   });
 
-  test('research-lib omits missing optional metadata without a license fallback', async ({ page }) => {
+  test('ResearchLib omits missing optional metadata without a license fallback', async ({ page }) => {
     await page.goto('/lab/research-lib');
     const mainText = await page.locator('main').innerText();
+    await expect(page.locator('h1')).toHaveText('ResearchLib');
+    await expect(page.locator('a[href="/rlib.py"]')).toHaveCount(1);
+    expect(mainText).toContain('curl -fsSL https://senmao.org/rlib.py | python3 -');
     expect(mainText).toContain('Scientific Software');
     expect(mainText).toContain('Local');
     expect(mainText).not.toContain('License');
