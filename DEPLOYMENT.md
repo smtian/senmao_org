@@ -53,4 +53,4 @@ done
 
 ## 5. Lab 工具维护
 
-`dev-guidance` 和 `research-lib` 在用户本地运行。站点仅从 `src/content/lab/` 的 MDX 生成详情页、Lab 列表、首页精选（`featured: true`）和 CV，无需拉取工具源码。工具更新后，新用户直接克隆最新版本，已有 dev-guidance 用户可在工具目录执行 `git pull --ff-only`。安装步骤或参数变化时，在对应 MDX 更新 `LabCommands`，执行 `pnpm build` 后按上述流程发布。
+DevRail 和 `research-lib` 在用户本地运行。站点仅从 `src/content/lab/` 的 MDX 生成详情页、Lab 列表、首页精选（`featured: true`）和 CV，无需拉取工具源码。DevRail 安装器 `public/devr.py` 随网站静态发布至 `https://senmao.org/devr.py`。首次安装和重跑安装命令时同步 `smtian/dev-rail` 的 main 分支，日常使用无需联网。仅更新工具时无需重新发布网站。安装步骤或参数变化时，在对应 MDX 更新 `LabCommands`，执行 `pnpm build` 后按上述流程发布。

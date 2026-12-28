@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const LAB_DETAIL_ROUTES = [
   '/lab/research-lib',
-  '/lab/dev-guidance',
+  '/lab/dev-rail',
 ];
 
 test.describe('Phase 5 Personal Lab Portal', () => {
@@ -27,7 +27,7 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('#protein-net-fallback-svg')).toHaveCount(0);
     await expect(page.locator('canvas')).toHaveCount(0);
     await expect(page.locator('[data-lab-category], #lab-status')).toHaveCount(0);
-    await expect(page.locator('[data-lab-item]:visible h3')).toHaveText(['research-lib', 'dev-guidance']);
+    await expect(page.locator('[data-lab-item]:visible h3')).toHaveText(['research-lib', 'DevRail']);
     expect(forbiddenReqs).toEqual([]);
   });
 
