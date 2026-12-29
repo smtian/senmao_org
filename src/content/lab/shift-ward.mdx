@@ -1,0 +1,45 @@
+---
+title: ShiftWard
+tagline: Give AI coding agents a short rulebook, one verification gate, and a pre-commit guard—zero external dependencies, Python 3.7+ stdlib and Git only.
+category: General
+status: Local
+runtimeType: Local Script
+repoUrl: https://github.com/smtian/shift-ward
+docsUrl: https://github.com/smtian/shift-ward#readme
+stack: [Python, Git]
+featured: true
+order: 110
+isSampleFixture: false
+---
+
+import LabCommands from '../../components/LabCommands.astro';
+
+## Install
+
+Use Python 3.7+, Git and curl on macOS or Linux. [Review the installer](/shiftw.py), then run this command to install or update `shiftw` from the latest GitHub main branch.
+
+<LabCommands commands="curl -fsSL https://senmao.org/shiftw.py | python3 -" />
+
+ShiftWard runs offline after installation. If your shell cannot find `shiftw`, add `~/.local/bin` to your `PATH`.
+
+## Initialize a project
+
+From your project's Git root, preview the changes with `shiftw --dry-run`. Then run the command below. ShiftWard skips existing files and configures a local pre-commit hook under `.githooks`.
+
+<LabCommands commands="shiftw" />
+
+## Verify your project
+
+Fill in the goals and boundaries in `AGENTS.md` and describe the first requirement in `docs/DESIGN.md`. Run the gate after each change to execute auto-detected linters, type checks, and tests across Python, Rust, Go, and Node.
+
+<LabCommands commands={'./scripts/check'} />
+
+For scientific projects, add `--bio` to include an experiment log and data safeguards. Add `--ci` to generate a GitHub Actions workflow. Preview your chosen flags first and run `./scripts/check --strict` before enabling CI.
+
+## Update or uninstall
+
+Check the installed revision with `shiftw --version`. Run `shiftw update` to fetch the latest main branch. For older installations, rerun the installer first.
+
+<LabCommands commands="shiftw uninstall" />
+
+This removes the managed checkout and command link. ShiftWard has no global user settings, so `shiftw uninstall --purge` has the same effect. Both commands leave project files and Git hooks intact.

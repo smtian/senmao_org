@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const LAB_DETAIL_ROUTES = [
   '/lab/research-lib',
-  '/lab/dev-rail',
+  '/lab/shift-ward',
 ];
 
 test.describe('Phase 5 Personal Lab Portal', () => {
@@ -30,7 +30,7 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('[data-lab-section="Research"] h2')).toHaveText('Research Software');
     await expect(page.locator('[data-lab-section="Research"] [data-lab-item]:visible h3')).toHaveText(['ResearchLib']);
     await expect(page.locator('[data-lab-section="General"] h2')).toHaveText('Everyday & General Tools');
-    await expect(page.locator('[data-lab-section="General"] [data-lab-item]:visible h3')).toHaveText(['DevRail']);
+    await expect(page.locator('[data-lab-section="General"] [data-lab-item]:visible h3')).toHaveText(['ShiftWard']);
 
     const viewport = page.viewportSize();
     if (viewport && viewport.width >= 1024) {
