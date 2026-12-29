@@ -24,3 +24,7 @@ blob-report/
 .dev.vars
 .dev.vars.*
 .release/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
