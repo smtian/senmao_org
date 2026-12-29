@@ -88,10 +88,8 @@ export function buildBlogPostingJsonLd(
 }
 
 const LAB_CATEGORY_SCHEMA_MAP: Record<CollectionEntry<'lab'>['data']['category'], string> = {
-  Website: 'WebApplication',
-  'Scientific Software': 'ScientificApplication',
-  Utility: 'UtilitiesApplication',
-  Experiment: 'DeveloperApplication',
+  Research: 'ScientificApplication',
+  General: 'UtilitiesApplication',
 };
 
 export function buildSoftwareApplicationJsonLd(

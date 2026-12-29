@@ -27,7 +27,28 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('#protein-net-fallback-svg')).toHaveCount(0);
     await expect(page.locator('canvas')).toHaveCount(0);
     await expect(page.locator('[data-lab-category], #lab-status')).toHaveCount(0);
-    await expect(page.locator('[data-lab-item]:visible h3')).toHaveText(['ResearchLib', 'DevRail']);
+    await expect(page.locator('[data-lab-section="Research"] h2')).toHaveText('Research Software');
+    await expect(page.locator('[data-lab-section="Research"] [data-lab-item]:visible h3')).toHaveText(['ResearchLib']);
+    await expect(page.locator('[data-lab-section="General"] h2')).toHaveText('Everyday & General Tools');
+    await expect(page.locator('[data-lab-section="General"] [data-lab-item]:visible h3')).toHaveText(['DevRail']);
+
+    const viewport = page.viewportSize();
+    if (viewport && viewport.width >= 1024) {
+      const researchBox = await page.locator('[data-lab-section="Research"]').boundingBox();
+      const generalBox = await page.locator('[data-lab-section="General"]').boundingBox();
+      expect(researchBox).not.toBeNull();
+      expect(generalBox).not.toBeNull();
+      expect(Math.abs((researchBox?.y ?? 0) - (generalBox?.y ?? 0))).toBeLessThan(4);
+      expect(generalBox!.x).toBeGreaterThanOrEqual(researchBox!.x + researchBox!.width - 1);
+
+      const researchCard = await page.locator('[data-lab-section="Research"] [data-lab-item]').first().boundingBox();
+      const generalCard = await page.locator('[data-lab-section="General"] [data-lab-item]').first().boundingBox();
+      expect(researchCard).not.toBeNull();
+      expect(generalCard).not.toBeNull();
+      expect(Math.abs(researchCard!.width - generalCard!.width)).toBeLessThan(2);
+      expect(Math.abs(researchCard!.y - generalCard!.y)).toBeLessThan(2);
+      expect(Math.abs(researchCard!.height - generalCard!.height)).toBeLessThan(2);
+    }
     expect(forbiddenReqs).toEqual([]);
   });
 
@@ -37,7 +58,7 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('h1')).toHaveText('ResearchLib');
     await expect(page.locator('a[href="/rlib.py"]')).toHaveCount(1);
     expect(mainText).toContain('curl -fsSL https://senmao.org/rlib.py | python3 -');
-    expect(mainText).toContain('Scientific Software');
+    expect(mainText).toContain('Research');
     expect(mainText).toContain('Local');
     expect(mainText).not.toContain('License');
     expect(mainText).not.toContain('MIT');

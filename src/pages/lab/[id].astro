@@ -84,10 +84,17 @@ if (entry.data.doi) {
         ← Back to Personal Lab
       </a>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-        <span class="rounded-full border border-[var(--color-border-subtle)] px-3 py-0.5 text-[var(--color-ink-secondary)]">
+        <span
+          class:list={[
+            'rounded-full border px-3 py-0.5',
+            entry.data.category === 'Research'
+              ? 'border-[var(--color-accent)]/40 bg-[var(--color-accent)]/10 text-[var(--color-accent)]'
+              : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-active)] text-[var(--color-ink)]',
+          ]}
+        >
           {entry.data.category}
         </span>
-        <span class="rounded-full border border-[var(--color-accent)]/40 px-3 py-0.5 text-[var(--color-accent)]">
+        <span class="rounded-full border border-[var(--color-border-subtle)] px-3 py-0.5 text-[var(--color-ink-secondary)]">
           {entry.data.status}
         </span>
         {entry.data.version && (

@@ -94,7 +94,7 @@
 - **内容与媒体能力**：支持项目**封面图（`coverImage`）与实际截图画廊（`screenshots`）**（通过 `astro:assets` 优化并套用 `.media-seamless` 圆角羽化）、简介、上线状态、在线地址、源码仓库与文档链接。
 - **包容性与弹性 Schema**：
   - **允许未部署、非开源（闭源/私有）及非科研类项目存在**，不强制填写所有元数据。
-  - 核心必填字段：`title`、`tagline`、`category`（`Website | Scientific Software | Utility | Experiment`）、`status`（`Live | Beta | In Development | Local | Concept | Archived`）、`isSampleFixture`。
+  - 核心必填字段：`title`、`tagline`、`category`（`Research | General`）、`status`（`Live | Beta | In Development | Local | Concept | Archived`）、`isSampleFixture`。
   - 可选字段：`coverImage`、`coverAlt`、`screenshots`、`launchUrl`、`repoUrl`、`docsUrl`、`runtimeType`、`version`、`lastUpdated`、`domains`、`tags`、`stack`、**`license`（可选，但严禁默认 `MIT`，仅显式填写时展示）**、`paperId`、`doi`、`citation`、`featured`、`order`。
 - **独立性与主题自由**：保留独立仓库部署与可选子域名接入（`https://<tool>.senmao.org`）能力，**不强制所有项目使用相同技术栈或视觉主题**；主站 `public/shared/tokens.css` 仅作为可选参考变量。
 - 禁止在浏览器端实时请求 GitHub REST API，禁止在主站仓库打包外部应用源码。

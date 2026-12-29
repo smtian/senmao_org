@@ -7,21 +7,52 @@ import { siteConfig } from '../../config/site';
 
 const projects = (await getCollection('lab')).sort((a, b) => a.data.order - b.data.order);
 
-const CATEGORY_ORDER = ['Website', 'Scientific Software', 'Utility', 'Experiment'] as const;
-const categories = CATEGORY_ORDER.filter((cat) => projects.some((p) => p.data.category === cat));
-const statuses = [...new Set(projects.map((p) => p.data.status))];
+const LAB_SECTIONS = [
+  {
+    category: 'Research' as const,
+    id: 'research-software',
+    index: '01',
+    label: 'Research',
+    title: 'Research Software',
+    description: 'Tools and libraries built for scholarly literature, computational analysis, and research workflows.',
+    topRuleClass: 'border-t-[var(--color-accent)]',
+    indexClass: 'text-[var(--color-accent)]',
+    pillClass: 'border-[var(--color-accent)]/40 bg-[var(--color-accent)]/10 text-[var(--color-accent)]',
+  },
+  {
+    category: 'General' as const,
+    id: 'general-tools',
+    index: '02',
+    label: 'General',
+    title: 'Everyday & General Tools',
+    description: 'Developer utilities, workflow scripts, and independent software for everyday engineering work.',
+    topRuleClass: 'border-t-[var(--color-ink)]/80',
+    indexClass: 'text-[var(--color-ink)]',
+    pillClass: 'border-[var(--color-border-subtle)] bg-[var(--color-surface-active)] text-[var(--color-ink)]',
+  },
+] as const;
 
-const statusBadgeClass = (status: string): string => {
+const sections = LAB_SECTIONS.map((sec) => ({
+  ...sec,
+  items: projects.filter((p) => p.data.category === sec.category),
+})).filter((sec) => sec.items.length > 0);
+
+const statuses = [...new Set(projects.map((p) => p.data.status))];
+const showCategoryFilter = projects.length >= 4 && sections.length > 1;
+const showStatusFilter = statuses.length > 1;
+const showFilterBar = showCategoryFilter || showStatusFilter;
+
+const statusDotClass = (status: string): string => {
   if (status === 'Live') {
-    return 'border-[var(--color-accent)]/45 text-[var(--color-accent)]';
+    return 'bg-[var(--color-accent)]';
   }
   if (status === 'Beta') {
-    return 'border-[var(--color-bio-opal)]/45 text-[var(--color-bio-opal)]';
+    return 'bg-[var(--color-bio-opal)]';
   }
   if (status === 'In Development' || status === 'Local' || status === 'Concept') {
-    return 'border-[var(--color-amber)]/45 text-[var(--color-amber)]';
+    return 'bg-[var(--color-amber)]';
   }
-  return 'border-[var(--color-border-subtle)] text-[var(--color-ink-secondary)]';
+  return 'bg-[var(--color-ink-muted)]';
 };
 
 const jsonLd = buildBreadcrumbJsonLd([
@@ -31,17 +62,17 @@ const jsonLd = buildBreadcrumbJsonLd([
 ---
 <BaseLayout
   title="Personal Lab – Software & Projects"
-  description="Portal for independently built websites, scientific software, utilities, and experimental projects."
+  description="Portal for research software and everyday general-purpose tools."
   jsonLd={jsonLd}
 >
-  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-20 space-y-12">
-    <header class="space-y-4 border-b border-[var(--color-rule)] pb-8">
+  <section class="mx-auto max-w-6xl px-6 sm:px-10 py-10 sm:py-14 space-y-8">
+    <header class="space-y-3 border-b border-[var(--color-rule)] pb-6">
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--color-accent)]">Personal Lab</p>
-      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-light tracking-[-0.035em]">
+      <h1 class="font-display text-[clamp(1.85rem,3.4vw,2.65rem)] font-light tracking-[-0.035em]">
         Software &amp; independent projects
       </h1>
-      <p class="max-w-[66ch] text-[15.5px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
-        Software and independent projects I build for research and everyday work.
+      <p class="max-w-[66ch] text-[15px] font-light leading-relaxed text-[var(--color-ink-secondary)]">
+        Software built for scientific research alongside general-purpose utilities for everyday work.
       </p>
     </header>
 
@@ -50,190 +81,237 @@ const jsonLd = buildBreadcrumbJsonLd([
         <p>No projects published yet.</p>
       </div>
     ) : (
-      <section aria-label="Projects" class="space-y-5">
-        <h2 class="sr-only">Projects</h2>
-        {statuses.length > 1 && (
-          <div class="flex flex-wrap items-center gap-3">
-            <label for="lab-status" class="sr-only">Filter by status</label>
-            <select
-              id="lab-status"
-              class="min-h-[46px] rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] px-3.5 text-sm font-mono text-[var(--color-ink)]"
-            >
-              <option value="">All statuses</option>
-              {statuses.map((st) => (
-                <option value={st}>{st}</option>
-              ))}
-            </select>
+      <div class="space-y-8">
+        {showFilterBar && (
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              {showCategoryFilter && (
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by project category">
+                  <button
+                    type="button"
+                    data-lab-category=""
+                    aria-pressed="true"
+                    class="lab-cat-btn min-h-[46px] rounded-full border border-[var(--color-accent)] bg-[var(--color-surface-active)] px-5 font-mono text-xs text-[var(--color-ink)] transition-colors cursor-pointer"
+                  >
+                    All ({projects.length})
+                  </button>
+                  {sections.map((sec) => (
+                    <button
+                      type="button"
+                      data-lab-category={sec.category}
+                      aria-pressed="false"
+                      class="lab-cat-btn min-h-[46px] rounded-full border border-[var(--color-border-subtle)] px-5 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                    >
+                      {sec.category} ({sec.items.length})
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {showStatusFilter && (
+                <div>
+                  <label for="lab-status" class="sr-only">Filter by status</label>
+                  <select
+                    id="lab-status"
+                    class="min-h-[46px] rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] px-3.5 text-sm font-mono text-[var(--color-ink)]"
+                  >
+                    <option value="">All statuses</option>
+                    {statuses.map((st) => (
+                      <option value={st}>{st}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+
+            <p id="lab-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
+              Showing {projects.length} of {projects.length} projects
+            </p>
           </div>
         )}
-        {projects.length >= 4 && categories.length > 1 && (
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by project category">
-          <button
-            type="button"
-            data-lab-category=""
-            aria-pressed="true"
-            class="lab-cat-btn min-h-[46px] rounded-full border border-[var(--color-accent)] bg-[var(--color-surface-active)] px-5 font-mono text-xs text-[var(--color-ink)] transition-colors cursor-pointer"
-          >
-            All ({projects.length})
-          </button>
-          {categories.map((cat) => {
-            const count = projects.filter((p) => p.data.category === cat).length;
-            return (
-              <button
-                type="button"
-                data-lab-category={cat}
-                aria-pressed="false"
-                class="lab-cat-btn min-h-[46px] rounded-full border border-[var(--color-border-subtle)] px-5 font-mono text-xs text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+
+        <div
+          data-lab-tracks
+          class:list={[
+            'grid gap-8 items-start',
+            sections.length > 1 && 'lg:grid-cols-2 lg:gap-10 xl:gap-12',
+          ]}
+        >
+          {sections.map((section) => (
+            <section
+              id={section.id}
+              data-lab-section={section.category}
+              aria-labelledby={`${section.id}-heading`}
+              class="min-w-0 space-y-5"
+            >
+              <div
+                class={`rounded-b-2xl border-x border-b border-[var(--color-rule)] border-t-2 ${section.topRuleClass} bg-[var(--color-bg-elevated)] px-5 py-5 sm:px-6 space-y-3 lg:min-h-[152px] flex flex-col justify-between`}
               >
-                {cat} ({count})
-              </button>
-            );
-          })}
-        </div>
-
-        )}
-        {(projects.length >= 4 || statuses.length > 1) && <p id="lab-count" aria-live="polite" class="font-mono text-xs text-[var(--color-ink-muted)] tabular-nums">
-          Showing {projects.length} of {projects.length} projects
-        </p>}
-
-        <div class:list={["grid gap-10", projects.length > 1 && "md:grid-cols-2", projects.length === 1 && "solo"]}>
-          {projects.map((project) => {
-            const metaLine = [
-              project.data.runtimeType,
-              project.data.lastUpdated
-                ? `Updated ${project.data.lastUpdated.toISOString().slice(0, 10)}`
-                : undefined,
-            ].filter(Boolean);
-            const topicTags = [...project.data.stack, ...project.data.domains, ...project.data.tags].slice(0, projects.length === 1 ? undefined : 5);
-
-            return (
-              <article
-                data-lab-item
-                data-category={project.data.category}
-                data-status={project.data.status}
-                class="flex flex-col justify-between gap-6 border-b border-[var(--color-rule)] pb-9"
-              >
-                <div class="space-y-4">
-                  {project.data.coverImage && (
-                    <a
-                      href={`/lab/${project.id}/`}
-                      class="block group"
-                      aria-label={`View details for ${project.data.title}`}
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span
+                      class={`font-mono text-2xl sm:text-[1.75rem] font-medium leading-none tracking-tight tabular-nums ${section.indexClass}`}
                     >
-                      <div class="media-seamless media-seamless-screenshot aspect-[16/9] w-full">
-                        <Image
-                          src={project.data.coverImage}
-                          alt={project.data.coverAlt ?? `${project.data.title} preview`}
-                          widths={[480, 800]}
-                          sizes="(min-width: 768px) 46vw, 92vw"
-                          class="transition-transform duration-300 group-hover:scale-[1.015]"
-                        />
-                      </div>
-                    </a>
-                  )}
-
-                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span class="rounded-full border border-[var(--color-border-subtle)] px-2.5 py-0.5 text-[var(--color-ink-secondary)]">
-                      {project.data.category}
+                      {section.index}
                     </span>
-                    <span class={`rounded-full border px-2.5 py-0.5 ${statusBadgeClass(project.data.status)}`}>
-                      {project.data.status}
+                    <span
+                      class={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em] ${section.pillClass}`}
+                    >
+                      {section.label}
                     </span>
-                    {project.data.version && (
-                      <span class="text-[var(--color-ink-muted)] tabular-nums">v{project.data.version}</span>
-                    )}
-                    {project.data.isSampleFixture && (
-                      <span class="rounded-full border border-[var(--color-amber)]/40 px-2.5 py-0.5 text-[var(--color-amber)]">
-                        SAMPLE
-                      </span>
-                    )}
                   </div>
-
-                  <div class="space-y-2">
-                    <h3 class="font-display text-xl font-normal tracking-[-0.02em]">
-                      <a
-                        href={`/lab/${project.id}/`}
-                        class="text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
-                      >
-                        {project.data.title}
-                      </a>
-                    </h3>
-                    <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)]">
-                      {project.data.tagline}
-                    </p>
-                  </div>
-
-                  <div class="space-y-1.5 font-mono text-[11px]">
-                    {project.data.license && (
-                      <p class="text-[var(--color-ink-secondary)]">
-                        License: <span class="text-[var(--color-ink)]">{project.data.license}</span>
-                      </p>
-                    )}
-                    {metaLine.length > 0 && (
-                      <p class="text-[var(--color-ink-muted)] tabular-nums">{metaLine.join(' · ')}</p>
-                    )}
-                    {topicTags.length > 0 && (
-                      <p class="text-[var(--color-ink-muted)]">{topicTags.join(' · ')}</p>
-                    )}
-                  </div>
+                  <span class="rounded-full border border-[var(--color-rule)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--color-ink-secondary)] tabular-nums">
+                    {section.items.length} {section.items.length === 1 ? 'project' : 'projects'}
+                  </span>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs">
-                  {project.data.launchUrl ? (
-                    <a
-                      href={project.data.launchUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex min-h-[46px] items-center rounded-full bg-[var(--color-ink)] px-5 font-medium text-[var(--color-on-starlight)] hover:bg-[var(--color-cta-hover)] transition-colors"
-                    >
-                      Launch ↗
-                    </a>
-                  ) : null}
-
-                  {project.data.repoUrl && (
-                    <a
-                      href={project.data.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-                    >
-                      {project.data.repoUrl.startsWith("https://github.com/") ? "GitHub" : "Source"} ↗
-                    </a>
-                  )}
-
-                  {project.data.docsUrl && (
-                    <a
-                      href={project.data.docsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-                    >
-                      Docs ↗
-                    </a>
-                  )}
-
-                  <a
-                    href={`/lab/${project.id}/`}
-                    class="inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline ml-auto"
+                <div class="space-y-1">
+                  <h2
+                    id={`${section.id}-heading`}
+                    class="font-display text-xl sm:text-2xl font-medium tracking-[-0.025em] text-[var(--color-ink)]"
                   >
-                    View project →
-                  </a>
+                    {section.title}
+                  </h2>
+                  <p class="text-sm font-light leading-relaxed text-[var(--color-ink-secondary)] line-clamp-2">
+                    {section.description}
+                  </p>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+
+              <div data-lab-list class="grid gap-5">
+                {section.items.map((project) => {
+                  const stackItems = project.data.stack.slice(0, 4);
+
+                  return (
+                    <article
+                      data-lab-item
+                      data-category={project.data.category}
+                      data-status={project.data.status}
+                      class="min-w-0 w-full h-full min-h-[256px] flex flex-col justify-between gap-5 rounded-2xl border border-[var(--color-rule)] p-5 sm:p-6 transition-colors hover:border-[var(--color-border-subtle)]"
+                    >
+                      <div class="space-y-4">
+                        {project.data.coverImage && (
+                          <a
+                            href={`/lab/${project.id}/`}
+                            class="block group"
+                            aria-label={`View details for ${project.data.title}`}
+                          >
+                            <div class="media-seamless media-seamless-screenshot aspect-[16/9] w-full">
+                              <Image
+                                src={project.data.coverImage}
+                                alt={project.data.coverAlt ?? `${project.data.title} preview`}
+                                widths={[480, 800]}
+                                sizes="(min-width: 1024px) 44vw, 92vw"
+                                class="transition-transform duration-300 group-hover:scale-[1.015]"
+                              />
+                            </div>
+                          </a>
+                        )}
+
+                        <div class="flex min-h-[24px] flex-wrap items-center gap-2.5 font-mono text-[11px]">
+                          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border-subtle)] px-2.5 py-0.5 text-[var(--color-ink-secondary)]">
+                            <span
+                              aria-hidden="true"
+                              class={`h-1.5 w-1.5 rounded-full ${statusDotClass(project.data.status)}`}
+                            />
+                            {project.data.status}
+                          </span>
+                          {project.data.runtimeType && (
+                            <span class="text-[var(--color-ink-secondary)]">{project.data.runtimeType}</span>
+                          )}
+                          {project.data.version && (
+                            <span class="text-[var(--color-ink-muted)] tabular-nums">v{project.data.version}</span>
+                          )}
+                          {project.data.isSampleFixture && (
+                            <span class="rounded-full border border-[var(--color-amber)]/40 px-2.5 py-0.5 text-[var(--color-amber)]">
+                              SAMPLE
+                            </span>
+                          )}
+                        </div>
+
+                        <div class="space-y-2">
+                          <h3 class="font-display text-lg sm:text-xl font-normal tracking-[-0.02em] truncate">
+                            <a
+                              href={`/lab/${project.id}/`}
+                              class="text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
+                            >
+                              {project.data.title}
+                            </a>
+                          </h3>
+                          <p class="min-h-[4.25rem] text-sm font-light leading-relaxed text-[var(--color-ink-secondary)] line-clamp-3">
+                            {project.data.tagline}
+                          </p>
+                        </div>
+
+                        <div class="flex min-h-[26px] flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                          {stackItems.map((tech) => (
+                            <span class="rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] px-2.5 py-0.5 text-[var(--color-ink-secondary)]">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--color-rule)] pt-3 font-mono text-xs">
+                        {project.data.launchUrl ? (
+                          <a
+                            href={project.data.launchUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-ink)] px-5 font-medium text-[var(--color-on-starlight)] hover:bg-[var(--color-cta-hover)] transition-colors"
+                          >
+                            Launch ↗
+                          </a>
+                        ) : null}
+
+                        {project.data.repoUrl && (
+                          <a
+                            href={project.data.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+                          >
+                            {project.data.repoUrl.startsWith('https://github.com/') ? 'GitHub' : 'Source'} ↗
+                          </a>
+                        )}
+
+                        {project.data.docsUrl && (
+                          <a
+                            href={project.data.docsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+                          >
+                            Docs ↗
+                          </a>
+                        )}
+
+                        <a
+                          href={`/lab/${project.id}/`}
+                          class="ml-auto inline-flex min-h-[44px] items-center text-[var(--color-accent)] hover:underline"
+                        >
+                          View project →
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
         </div>
 
         <p id="lab-empty-filter" hidden class="py-10 text-center text-sm font-light text-[var(--color-ink-secondary)]">
           No projects match the selected category and status.
         </p>
-      </section>
+      </div>
     )}
   </section>
 
   <script>
     const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lab-category]'));
     const statusSel = document.getElementById('lab-status') as HTMLSelectElement | null;
+    const labSections = Array.from(document.querySelectorAll<HTMLElement>('[data-lab-section]'));
     const labItems = Array.from(document.querySelectorAll<HTMLElement>('[data-lab-item]'));
     const labCount = document.getElementById('lab-count');
     const emptyState = document.getElementById('lab-empty-filter');
@@ -243,13 +321,35 @@ const jsonLd = buildBreadcrumbJsonLd([
     function applyFilters(): void {
       const st = statusSel?.value ?? '';
       let visible = 0;
-      for (const el of labItems) {
-        const matchCat = !activeCategory || el.dataset.category === activeCategory;
-        const matchStatus = !st || el.dataset.status === st;
-        const show = matchCat && matchStatus;
-        el.hidden = !show;
-        if (show) visible++;
+      const visibleSections: HTMLElement[] = [];
+
+      for (const section of labSections) {
+        const items = Array.from(section.querySelectorAll<HTMLElement>('[data-lab-item]'));
+        let sectionVisible = 0;
+        for (const el of items) {
+          const matchCat = !activeCategory || el.dataset.category === activeCategory;
+          const matchStatus = !st || el.dataset.status === st;
+          const show = matchCat && matchStatus;
+          el.hidden = !show;
+          if (show) {
+            visible++;
+            sectionVisible++;
+          }
+        }
+        section.hidden = sectionVisible === 0;
+        if (sectionVisible > 0) {
+          visibleSections.push(section);
+        }
       }
+
+      const singleTrack = visibleSections.length === 1;
+      for (const section of labSections) {
+        section.classList.toggle('lg:col-span-2', singleTrack && !section.hidden);
+        const list = section.querySelector<HTMLElement>('[data-lab-list]');
+        list?.classList.toggle('md:grid-cols-2', singleTrack && !section.hidden);
+        list?.classList.toggle('md:gap-6', singleTrack && !section.hidden);
+      }
+
       if (labCount) {
         labCount.textContent = `Showing ${visible} of ${labItems.length} projects`;
       }
@@ -277,11 +377,3 @@ const jsonLd = buildBreadcrumbJsonLd([
     statusSel?.addEventListener('change', applyFilters);
   </script>
 </BaseLayout>
-
-<style>
-  .solo article {gap:1rem}
-  .solo h3 {font-size:2rem; letter-spacing:-.035em}
-  .solo h3 + p {font-size:1.1rem; max-width:58ch}
-  .solo article > div:last-child {max-width:32rem}
-  .solo article > div:last-child a:last-child {margin-left:0}
-</style>

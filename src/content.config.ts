@@ -110,7 +110,7 @@ const lab = defineCollection({
       // Core required fields for Personal Lab portal
       title: z.string(),
       tagline: z.string(),
-      category: z.enum(['Website', 'Scientific Software', 'Utility', 'Experiment']),
+      category: z.enum(['Research', 'General']),
       status: z.enum(['Live', 'Beta', 'In Development', 'Local', 'Concept', 'Archived']),
       isSampleFixture: z.boolean().default(false),
       // Optional visual media (astro:assets)

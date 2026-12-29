@@ -186,7 +186,7 @@ senmao_org/
 - **`research`**：`title`、`shortTitle?`、`summary`、`status`、`period`、`domains[]`、`order`、`featured`、`collaborators[]`、`funding[]`、`repoUrl?`、`dataUrl?`、`relatedPublicationIds[]`、`relatedToolIds[]`、**`isSampleFixture`**
 - **`publications`**：`title`、`authors[]`（含 `name`/`family?`/`given?`/`isSelf`/`isCoFirst`/`isCorresponding`）、`year`、`month?`、`venue`、`shortVenue?`、`oral?`、`type`、`status`、**`openAccess: z.boolean().default(false)`**、完整结构化 BibTeX 字段（`citationKey?`、`bibtexType?`、`volume?`、`issue?`、`pages?`、`publisher?`、`booktitle?`、`editor?`、`eprint?`、`archivePrefix?`、`issn?`、`isbn?`、`url?`、`doi?`、`rawBibtex?`）、`domains[]`、`takeaway`、`abstract?`、`pdfUrl?`、`preprintUrl?`、`codeUrl?`、`dataUrl?`、`featured`、**`isSampleFixture`**
 - **`lab`（Phase 5 弹性 Schema，已生效）**：
-  - 核心必填：`title`、`tagline`、`category`（`'Website' | 'Scientific Software' | 'Utility' | 'Experiment'`）、`status`（`'Live' | 'Beta' | 'In Development' | 'Local' | 'Concept' | 'Archived'`）、**`isSampleFixture`**
+  - 核心必填：`title`、`tagline`、`category`（`'Research' | 'General'`）、`status`（`'Live' | 'Beta' | 'In Development' | 'Local' | 'Concept' | 'Archived'`）、**`isSampleFixture`**
   - 全部可选：`coverImage?`、`coverAlt?`、`screenshots?`（含 `src`/`alt`/`caption?`）、`launchUrl?`、`repoUrl?`、`docsUrl?`、`runtimeType?`、`version?`、`lastUpdated?`、`domains[]`、`tags[]`、`stack[]`、**`license?`（可选，但严禁默认 `MIT`，仅显式填写时展示）**、`paperId?`、`doi?`、`citation?`、`featured`、`order`
 
 ### `public/_headers`（严格 CSP）
