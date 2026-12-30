@@ -1,6 +1,6 @@
 ---
 title: ResearchLib
-tagline: Search five scholarly sources at once, follow citations and track new journal articles and preprints from your terminal or MCP client.
+tagline: Query five scholarly databases directly from your terminal or AI assistant—stateless, transparent, and ranked locally without an LLM or local database.
 category: Research
 status: Local
 runtimeType: CLI / Library
@@ -14,38 +14,51 @@ isSampleFixture: false
 
 import LabCommands from '../../components/LabCommands.astro';
 
+ResearchLib queries OpenAlex, PubMed, Europe PMC, Crossref, and arXiv directly from a shared stateless core. It merges matching records conservatively by identifier, shows which sources returned each paper, flags partial or failed coverage, and links preprints to published journal articles when metadata supplies a published DOI. Search and ranking run deterministically on your machine—no LLM, no local paper database, and no stored search history or PDFs.
+
 ## Install
 
-On macOS or Linux, use Python 3.11+ with venv and pip support, Git and curl. [Review the installer](/rlib.py), then run this command to install or update both tools from GitHub main.
+Requires Python 3.11+ and Git on macOS, Linux, or Windows PowerShell. [Review the installer](/rlib.py), then run the command for your platform to install or update `rlib` and `rlib-mcp` in an isolated environment without `sudo`.
 
-<LabCommands commands="curl -fsSL https://senmao.org/rlib.py | python3 -" />
+<LabCommands commands={`# macOS / Linux
+curl -fsSL https://senmao.org/rlib.py | python3 -
 
-The installer creates an isolated environment. If your shell cannot find `rlib`, add `~/.local/bin` to your `PATH`. Run `rlib doctor` to check your configuration.
+# Windows PowerShell
+curl.exe -fsSL https://senmao.org/rlib.py | py -`} />
 
-## Find and follow papers
+Open a new terminal (or ensure `~/.local/bin` is on your `PATH`). Run `rlib setup` to configure optional OpenAlex and NCBI API keys or a Crossref contact email, and `rlib doctor` to verify your setup.
 
-ResearchLib searches OpenAlex, Europe PMC, PubMed, Crossref and arXiv. It merges duplicate records and ranks results locally. Follow a paper’s references or find newer papers that cite it by replacing the DOI below.
+## Search, inspect, and follow citations
 
-<LabCommands commands={`rlib search "protein language model"
-rlib related 10.1093/nar/gkz1035 -d citations --sort recent`} />
+Run `rlib` with no arguments for an interactive menu (English or 中文), or query directly from the terminal. Add `--explain` to inspect why papers ranked where they did, fetch verified metadata with `rlib get`, follow citation graphs with `rlib related`, and export selected records as BibTeX, Markdown, or JSON.
 
-## Check for new work
+<LabCommands commands={`rlib search "protein language model" -n 5 --explain
+rlib get 10.1038/s41586-021-03819-2 -f bibtex > alphafold.bib
+rlib related 10.1038/s41586-021-03819-2 -d citations --sort recent -n 10`} />
 
-Check the past week of a journal or search preprints on arXiv, bioRxiv and medRxiv. Use `rlib watchlists` to see reusable searches.
+## Track journals, preprints, and watchlists
 
-<LabCommands commands={`rlib watch -v "Nature Methods" --days 7
-rlib track preprints -q "protein design" --days 7`} />
+Check a journal and preprint servers over an explicit date window, or save reusable searches to `~/.config/researchlib/watchlists.yml` with `rlib watchlists add` or `rlib watch --save <slug>`.
 
-## Connect an MCP client
+<LabCommands commands={`rlib watch -v "Nature Methods" -q "protein language model" --days 7
+rlib track preprints -s biorxiv -q "protein language model" --days 7
+rlib watchlists add`} />
 
-Use the absolute path printed by the installer for `rlib-mcp` as your client’s stdio command. ResearchLib queries sources on demand and keeps a temporary cache in memory. It saves no paper library or search history.
+## Connect an AI assistant (MCP)
+
+Register `rlib-mcp` automatically for Claude Code, Codex, Antigravity, Cursor, or Claude Desktop, then restart the client.
+
+<LabCommands commands={`rlib mcp install
+rlib mcp status`} />
+
+The MCP contract is intentionally two-stage: start with `search_papers` for a compact shortlist without abstract bloat, then call `get_papers` only for the papers you pick, or `get_related_papers` and `manage_watchlist` on demand. Responses are cached briefly in memory only.
 
 ## Update or uninstall
 
-Check the installed version with `rlib --version`. Run `rlib update` to install the latest main branch, then restart MCP clients. For older installations, rerun the installer first.
+Check the installed version with `rlib --version`. Run `rlib update` to install the latest main branch cleanly, then restart MCP clients.
 
-Stop MCP clients before removing both commands and their managed environments.
+Stop MCP clients before removing both commands and their managed environments:
 
 <LabCommands commands="rlib uninstall" />
 
-This keeps your settings. To also delete `~/.config/researchlib`, including API keys and watchlists, use `rlib uninstall --purge` instead and confirm the prompt.
+This preserves `~/.config/researchlib`. To also remove API keys and watchlists, run `rlib uninstall --purge` and confirm the prompt.

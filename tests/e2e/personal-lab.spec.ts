@@ -58,6 +58,7 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('h1')).toHaveText('ResearchLib');
     await expect(page.locator('a[href="/rlib.py"]')).toHaveCount(1);
     expect(mainText).toContain('curl -fsSL https://senmao.org/rlib.py | python3 -');
+    expect(mainText).toContain('rlib mcp install');
     expect(mainText).toContain('Research');
     expect(mainText).toContain('Local');
     expect(mainText).not.toContain('License');
@@ -66,6 +67,19 @@ test.describe('Phase 5 Personal Lab Portal', () => {
     await expect(page.locator('a', { hasText: 'Launch Project' })).toHaveCount(0);
     await expect(page.locator('a', { hasText: 'Source Repository' })).toHaveCount(1);
     await expect(page.locator('#screenshots-heading')).toHaveCount(0);
+  });
+
+  test('ShiftWard reflects shift-left philosophy and updated subcommands', async ({ page }) => {
+    await page.goto('/lab/shift-ward');
+    const mainText = await page.locator('main').innerText();
+    await expect(page.locator('h1')).toHaveText('ShiftWard');
+    await expect(page.locator('a[href="/shiftw.py"]')).toHaveCount(1);
+    expect(mainText).toContain('curl -fsSL https://senmao.org/shiftw.py | python3 -');
+    expect(mainText).toContain('Catch it in review once. Let your repo catch it next time.');
+    expect(mainText).toContain('shiftw init --dry-run');
+    expect(mainText).toContain('./scripts/check --strict');
+    expect(mainText).toContain('shiftw update-gate');
+    await expect(page.locator('a', { hasText: 'Source Repository' })).toHaveCount(1);
   });
 
   for (const route of LAB_DETAIL_ROUTES) {
